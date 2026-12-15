@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "FOLIO Token Sync for ICAT",
+  "version": "1.0",
+  "description": "Instant 1-click FOLIO session token sync to ICAT",
+  "permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "*://*.ebsco.com/*",
+    "*://*.folio.ebsco.com/*",
+    "http://localhost:8765/*"
+  ],
+  "action": {
+    "default_title": "Sync FOLIO Token to ICAT",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

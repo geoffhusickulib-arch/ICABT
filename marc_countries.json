@@ -1,0 +1,2857 @@
+{
+  "aa": {
+    "code": "aa",
+    "padded": "aa ",
+    "name": "Albania",
+    "status": "current",
+    "region": "Europe"
+  },
+  "abc": {
+    "code": "abc",
+    "padded": "abc",
+    "name": "Alberta",
+    "status": "current",
+    "region": "North America"
+  },
+  "ac": {
+    "code": "ac",
+    "padded": "ac ",
+    "name": "Ashmore and Cartier Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "aca": {
+    "code": "aca",
+    "padded": "aca",
+    "name": "Australian Capital Territory",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "ae": {
+    "code": "ae",
+    "padded": "ae ",
+    "name": "Algeria",
+    "status": "current",
+    "region": "Africa"
+  },
+  "af": {
+    "code": "af",
+    "padded": "af ",
+    "name": "Afghanistan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ag": {
+    "code": "ag",
+    "padded": "ag ",
+    "name": "Argentina",
+    "status": "current",
+    "region": "South America"
+  },
+  "ai": {
+    "code": "ai",
+    "padded": "ai ",
+    "name": "Armenia (Republic)",
+    "status": "current",
+    "region": "Asia"
+  },
+  "air": {
+    "code": "air",
+    "padded": "air",
+    "name": "Armenian S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "aj": {
+    "code": "aj",
+    "padded": "aj ",
+    "name": "Azerbaijan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ajr": {
+    "code": "ajr",
+    "padded": "ajr",
+    "name": "Azerbaijan S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "aku": {
+    "code": "aku",
+    "padded": "aku",
+    "name": "Alaska",
+    "status": "current",
+    "region": "North America"
+  },
+  "alu": {
+    "code": "alu",
+    "padded": "alu",
+    "name": "Alabama",
+    "status": "current",
+    "region": "North America"
+  },
+  "am": {
+    "code": "am",
+    "padded": "am ",
+    "name": "Anguilla",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "an": {
+    "code": "an",
+    "padded": "an ",
+    "name": "Andorra",
+    "status": "current",
+    "region": "Europe"
+  },
+  "ao": {
+    "code": "ao",
+    "padded": "ao ",
+    "name": "Angola",
+    "status": "current",
+    "region": "Africa"
+  },
+  "aq": {
+    "code": "aq",
+    "padded": "aq ",
+    "name": "Antigua and Barbuda",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "aru": {
+    "code": "aru",
+    "padded": "aru",
+    "name": "Arkansas",
+    "status": "current",
+    "region": "North America"
+  },
+  "as": {
+    "code": "as",
+    "padded": "as ",
+    "name": "American Samoa",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "at": {
+    "code": "at",
+    "padded": "at ",
+    "name": "Australia",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "au": {
+    "code": "au",
+    "padded": "au ",
+    "name": "Austria",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Österreich",
+      "Osterreich"
+    ]
+  },
+  "aw": {
+    "code": "aw",
+    "padded": "aw ",
+    "name": "Aruba",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "ay": {
+    "code": "ay",
+    "padded": "ay ",
+    "name": "Antarctica",
+    "status": "current",
+    "region": "Other"
+  },
+  "azu": {
+    "code": "azu",
+    "padded": "azu",
+    "name": "Arizona",
+    "status": "current",
+    "region": "North America"
+  },
+  "ba": {
+    "code": "ba",
+    "padded": "ba ",
+    "name": "Bahrain",
+    "status": "current",
+    "region": "Asia"
+  },
+  "bb": {
+    "code": "bb",
+    "padded": "bb ",
+    "name": "Barbados",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "bcc": {
+    "code": "bcc",
+    "padded": "bcc",
+    "name": "British Columbia",
+    "status": "current",
+    "region": "North America"
+  },
+  "bd": {
+    "code": "bd",
+    "padded": "bd ",
+    "name": "Burundi",
+    "status": "current",
+    "region": "Africa"
+  },
+  "be": {
+    "code": "be",
+    "padded": "be ",
+    "name": "Belgium",
+    "status": "current",
+    "region": "Europe"
+  },
+  "bf": {
+    "code": "bf",
+    "padded": "bf ",
+    "name": "Bahamas",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "bg": {
+    "code": "bg",
+    "padded": "bg ",
+    "name": "Bangladesh",
+    "status": "current",
+    "region": "Asia"
+  },
+  "bh": {
+    "code": "bh",
+    "padded": "bh ",
+    "name": "Belize",
+    "status": "current",
+    "region": "Central America"
+  },
+  "bi": {
+    "code": "bi",
+    "padded": "bi ",
+    "name": "British Indian Ocean Territory",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "bl": {
+    "code": "bl",
+    "padded": "bl ",
+    "name": "Brazil",
+    "status": "current",
+    "region": "South America",
+    "aliases": [
+      "Brasil"
+    ]
+  },
+  "bm": {
+    "code": "bm",
+    "padded": "bm ",
+    "name": "Bermuda Islands",
+    "status": "current",
+    "region": "Atlantic Ocean"
+  },
+  "bn": {
+    "code": "bn",
+    "padded": "bn ",
+    "name": "Bosnia and Herzegovina",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Bosnia",
+      "Bosnia and Herzegovina"
+    ]
+  },
+  "bo": {
+    "code": "bo",
+    "padded": "bo ",
+    "name": "Bolivia",
+    "status": "current",
+    "region": "South America"
+  },
+  "bp": {
+    "code": "bp",
+    "padded": "bp ",
+    "name": "Solomon Islands",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "br": {
+    "code": "br",
+    "padded": "br ",
+    "name": "Burma",
+    "status": "current",
+    "region": "Asia"
+  },
+  "bs": {
+    "code": "bs",
+    "padded": "bs ",
+    "name": "Botswana",
+    "status": "current",
+    "region": "Africa"
+  },
+  "bt": {
+    "code": "bt",
+    "padded": "bt ",
+    "name": "Bhutan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "bu": {
+    "code": "bu",
+    "padded": "bu ",
+    "name": "Bulgaria",
+    "status": "current",
+    "region": "Europe"
+  },
+  "bv": {
+    "code": "bv",
+    "padded": "bv ",
+    "name": "Bouvet Island",
+    "status": "current",
+    "region": "Atlantic Ocean"
+  },
+  "bw": {
+    "code": "bw",
+    "padded": "bw ",
+    "name": "Belarus",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Belorussia"
+    ]
+  },
+  "bwr": {
+    "code": "bwr",
+    "padded": "bwr",
+    "name": "Byelorussian S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "Byelorussian SSR"
+    ]
+  },
+  "bx": {
+    "code": "bx",
+    "padded": "bx ",
+    "name": "Brunei",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ca": {
+    "code": "ca",
+    "padded": "ca ",
+    "name": "Caribbean Netherlands",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "cau": {
+    "code": "cau",
+    "padded": "cau",
+    "name": "California",
+    "status": "current",
+    "region": "North America"
+  },
+  "cb": {
+    "code": "cb",
+    "padded": "cb ",
+    "name": "Cambodia",
+    "status": "current",
+    "region": "Asia"
+  },
+  "cc": {
+    "code": "cc",
+    "padded": "cc ",
+    "name": "China",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "PRC",
+      "People's Republic of China",
+      "Mainland China"
+    ]
+  },
+  "cd": {
+    "code": "cd",
+    "padded": "cd ",
+    "name": "Chad",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ce": {
+    "code": "ce",
+    "padded": "ce ",
+    "name": "Sri Lanka",
+    "status": "current",
+    "region": "Asia"
+  },
+  "cf": {
+    "code": "cf",
+    "padded": "cf ",
+    "name": "Congo (Brazzaville)",
+    "status": "current",
+    "region": "Africa"
+  },
+  "cg": {
+    "code": "cg",
+    "padded": "cg ",
+    "name": "Congo (Democratic Republic)",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ch": {
+    "code": "ch",
+    "padded": "ch ",
+    "name": "China (Republic : 1949- )",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "Taiwan",
+      "Republic of China",
+      "ROC"
+    ]
+  },
+  "ci": {
+    "code": "ci",
+    "padded": "ci ",
+    "name": "Croatia",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Hrvatska"
+    ]
+  },
+  "cj": {
+    "code": "cj",
+    "padded": "cj ",
+    "name": "Cayman Islands",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "ck": {
+    "code": "ck",
+    "padded": "ck ",
+    "name": "Colombia",
+    "status": "current",
+    "region": "South America"
+  },
+  "cl": {
+    "code": "cl",
+    "padded": "cl ",
+    "name": "Chile",
+    "status": "current",
+    "region": "South America"
+  },
+  "cm": {
+    "code": "cm",
+    "padded": "cm ",
+    "name": "Cameroon",
+    "status": "current",
+    "region": "Africa"
+  },
+  "cn": {
+    "code": "cn",
+    "padded": "cn ",
+    "name": "Canada",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "co": {
+    "code": "co",
+    "padded": "co ",
+    "name": "Curaçao",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "cou": {
+    "code": "cou",
+    "padded": "cou",
+    "name": "Colorado",
+    "status": "current",
+    "region": "North America"
+  },
+  "cp": {
+    "code": "cp",
+    "padded": "cp ",
+    "name": "Canton and Enderbury Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "cq": {
+    "code": "cq",
+    "padded": "cq ",
+    "name": "Comoros",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "cr": {
+    "code": "cr",
+    "padded": "cr ",
+    "name": "Costa Rica",
+    "status": "current",
+    "region": "Central America"
+  },
+  "cs": {
+    "code": "cs",
+    "padded": "cs ",
+    "name": "Czechoslovakia",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "Czechoslovakia"
+    ]
+  },
+  "ctu": {
+    "code": "ctu",
+    "padded": "ctu",
+    "name": "Connecticut",
+    "status": "current",
+    "region": "North America"
+  },
+  "cu": {
+    "code": "cu",
+    "padded": "cu ",
+    "name": "Cuba",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "cv": {
+    "code": "cv",
+    "padded": "cv ",
+    "name": "Cabo Verde",
+    "status": "current",
+    "region": "Atlantic Ocean"
+  },
+  "cw": {
+    "code": "cw",
+    "padded": "cw ",
+    "name": "Cook Islands",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "cx": {
+    "code": "cx",
+    "padded": "cx ",
+    "name": "Central African Republic",
+    "status": "current",
+    "region": "Africa"
+  },
+  "cy": {
+    "code": "cy",
+    "padded": "cy ",
+    "name": "Cyprus",
+    "status": "current",
+    "region": "Asia"
+  },
+  "cz": {
+    "code": "cz",
+    "padded": "cz ",
+    "name": "Canal Zone",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "dcu": {
+    "code": "dcu",
+    "padded": "dcu",
+    "name": "District of Columbia",
+    "status": "current",
+    "region": "North America"
+  },
+  "deu": {
+    "code": "deu",
+    "padded": "deu",
+    "name": "Delaware",
+    "status": "current",
+    "region": "North America"
+  },
+  "dk": {
+    "code": "dk",
+    "padded": "dk ",
+    "name": "Denmark",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Danmark"
+    ]
+  },
+  "dm": {
+    "code": "dm",
+    "padded": "dm ",
+    "name": "Benin",
+    "status": "current",
+    "region": "Africa"
+  },
+  "dq": {
+    "code": "dq",
+    "padded": "dq ",
+    "name": "Dominica",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "dr": {
+    "code": "dr",
+    "padded": "dr ",
+    "name": "Dominican Republic",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "ea": {
+    "code": "ea",
+    "padded": "ea ",
+    "name": "Eritrea",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ec": {
+    "code": "ec",
+    "padded": "ec ",
+    "name": "Ecuador",
+    "status": "current",
+    "region": "South America"
+  },
+  "eg": {
+    "code": "eg",
+    "padded": "eg ",
+    "name": "Equatorial Guinea",
+    "status": "current",
+    "region": "Africa"
+  },
+  "em": {
+    "code": "em",
+    "padded": "em ",
+    "name": "Timor-Leste",
+    "status": "current",
+    "region": "Asia"
+  },
+  "enk": {
+    "code": "enk",
+    "padded": "enk",
+    "name": "England",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "UK",
+      "United Kingdom",
+      "Great Britain",
+      "Britain"
+    ]
+  },
+  "er": {
+    "code": "er",
+    "padded": "er ",
+    "name": "Estonia",
+    "status": "current",
+    "region": "Europe"
+  },
+  "err": {
+    "code": "err",
+    "padded": "err",
+    "name": "Estonia",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "es": {
+    "code": "es",
+    "padded": "es ",
+    "name": "El Salvador",
+    "status": "current",
+    "region": "Central America"
+  },
+  "et": {
+    "code": "et",
+    "padded": "et ",
+    "name": "Ethiopia",
+    "status": "current",
+    "region": "Africa"
+  },
+  "fa": {
+    "code": "fa",
+    "padded": "fa ",
+    "name": "Faroe Islands",
+    "status": "current",
+    "region": "Atlantic Ocean"
+  },
+  "fg": {
+    "code": "fg",
+    "padded": "fg ",
+    "name": "French Guiana",
+    "status": "current",
+    "region": "South America"
+  },
+  "fi": {
+    "code": "fi",
+    "padded": "fi ",
+    "name": "Finland",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Suomi"
+    ]
+  },
+  "fj": {
+    "code": "fj",
+    "padded": "fj ",
+    "name": "Fiji",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "fk": {
+    "code": "fk",
+    "padded": "fk ",
+    "name": "Falkland Islands",
+    "status": "current",
+    "region": "Atlantic Ocean"
+  },
+  "flu": {
+    "code": "flu",
+    "padded": "flu",
+    "name": "Florida",
+    "status": "current",
+    "region": "North America"
+  },
+  "fm": {
+    "code": "fm",
+    "padded": "fm ",
+    "name": "Micronesia (Federated States)",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "fp": {
+    "code": "fp",
+    "padded": "fp ",
+    "name": "French Polynesia",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "fr": {
+    "code": "fr",
+    "padded": "fr ",
+    "name": "France",
+    "status": "current",
+    "region": "Europe"
+  },
+  "fs": {
+    "code": "fs",
+    "padded": "fs ",
+    "name": "Terres australes et antarctiques françaises",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "ft": {
+    "code": "ft",
+    "padded": "ft ",
+    "name": "Djibouti",
+    "status": "current",
+    "region": "Africa"
+  },
+  "gau": {
+    "code": "gau",
+    "padded": "gau",
+    "name": "Georgia",
+    "status": "current",
+    "region": "North America"
+  },
+  "gb": {
+    "code": "gb",
+    "padded": "gb ",
+    "name": "Kiribati",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "gd": {
+    "code": "gd",
+    "padded": "gd ",
+    "name": "Grenada",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "ge": {
+    "code": "ge",
+    "padded": "ge ",
+    "name": "Germany (East)",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "East Germany",
+      "GDR",
+      "DDR"
+    ]
+  },
+  "gg": {
+    "code": "gg",
+    "padded": "gg ",
+    "name": "Guernsey",
+    "status": "current",
+    "region": "Europe"
+  },
+  "gh": {
+    "code": "gh",
+    "padded": "gh ",
+    "name": "Ghana",
+    "status": "current",
+    "region": "Africa"
+  },
+  "gi": {
+    "code": "gi",
+    "padded": "gi ",
+    "name": "Gibraltar",
+    "status": "current",
+    "region": "Europe"
+  },
+  "gl": {
+    "code": "gl",
+    "padded": "gl ",
+    "name": "Greenland",
+    "status": "current",
+    "region": "North America"
+  },
+  "gm": {
+    "code": "gm",
+    "padded": "gm ",
+    "name": "Gambia",
+    "status": "current",
+    "region": "Africa"
+  },
+  "gn": {
+    "code": "gn",
+    "padded": "gn ",
+    "name": "Gilbert and Ellice Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "go": {
+    "code": "go",
+    "padded": "go ",
+    "name": "Gabon",
+    "status": "current",
+    "region": "Africa"
+  },
+  "gp": {
+    "code": "gp",
+    "padded": "gp ",
+    "name": "Guadeloupe",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "gr": {
+    "code": "gr",
+    "padded": "gr ",
+    "name": "Greece",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Hellas"
+    ]
+  },
+  "gs": {
+    "code": "gs",
+    "padded": "gs ",
+    "name": "Georgia (Republic)",
+    "status": "current",
+    "region": "Asia"
+  },
+  "gsr": {
+    "code": "gsr",
+    "padded": "gsr",
+    "name": "Georgian S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "gt": {
+    "code": "gt",
+    "padded": "gt ",
+    "name": "Guatemala",
+    "status": "current",
+    "region": "Central America"
+  },
+  "gu": {
+    "code": "gu",
+    "padded": "gu ",
+    "name": "Guam",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "gv": {
+    "code": "gv",
+    "padded": "gv ",
+    "name": "Guinea",
+    "status": "current",
+    "region": "Africa"
+  },
+  "gw": {
+    "code": "gw",
+    "padded": "gw ",
+    "name": "Germany",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "West Germany",
+      "Deutschland"
+    ]
+  },
+  "gy": {
+    "code": "gy",
+    "padded": "gy ",
+    "name": "Guyana",
+    "status": "current",
+    "region": "South America"
+  },
+  "gz": {
+    "code": "gz",
+    "padded": "gz ",
+    "name": "Gaza Strip",
+    "status": "current",
+    "region": "Asia"
+  },
+  "hiu": {
+    "code": "hiu",
+    "padded": "hiu",
+    "name": "Hawaii",
+    "status": "current",
+    "region": "North America"
+  },
+  "hk": {
+    "code": "hk",
+    "padded": "hk ",
+    "name": "Hong Kong",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "Hong Kong"
+    ]
+  },
+  "hm": {
+    "code": "hm",
+    "padded": "hm ",
+    "name": "Heard and McDonald Islands",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "ho": {
+    "code": "ho",
+    "padded": "ho ",
+    "name": "Honduras",
+    "status": "current",
+    "region": "Central America"
+  },
+  "ht": {
+    "code": "ht",
+    "padded": "ht ",
+    "name": "Haiti",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "hu": {
+    "code": "hu",
+    "padded": "hu ",
+    "name": "Hungary",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Magyarország"
+    ]
+  },
+  "iau": {
+    "code": "iau",
+    "padded": "iau",
+    "name": "Iowa",
+    "status": "current",
+    "region": "North America"
+  },
+  "ic": {
+    "code": "ic",
+    "padded": "ic ",
+    "name": "Iceland",
+    "status": "current",
+    "region": "Europe"
+  },
+  "idu": {
+    "code": "idu",
+    "padded": "idu",
+    "name": "Idaho",
+    "status": "current",
+    "region": "North America"
+  },
+  "ie": {
+    "code": "ie",
+    "padded": "ie ",
+    "name": "Ireland",
+    "status": "current",
+    "region": "Europe"
+  },
+  "ii": {
+    "code": "ii",
+    "padded": "ii ",
+    "name": "India",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "Bharat"
+    ]
+  },
+  "ilu": {
+    "code": "ilu",
+    "padded": "ilu",
+    "name": "Illinois",
+    "status": "current",
+    "region": "North America"
+  },
+  "im": {
+    "code": "im",
+    "padded": "im ",
+    "name": "Isle of Man",
+    "status": "current",
+    "region": "Europe"
+  },
+  "inu": {
+    "code": "inu",
+    "padded": "inu",
+    "name": "Indiana",
+    "status": "current",
+    "region": "North America"
+  },
+  "io": {
+    "code": "io",
+    "padded": "io ",
+    "name": "Indonesia",
+    "status": "current",
+    "region": "Asia"
+  },
+  "iq": {
+    "code": "iq",
+    "padded": "iq ",
+    "name": "Iraq",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ir": {
+    "code": "ir",
+    "padded": "ir ",
+    "name": "Iran",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "Persia"
+    ]
+  },
+  "is": {
+    "code": "is",
+    "padded": "is ",
+    "name": "Israel",
+    "status": "current",
+    "region": "Asia"
+  },
+  "it": {
+    "code": "it",
+    "padded": "it ",
+    "name": "Italy",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Italia"
+    ]
+  },
+  "iu": {
+    "code": "iu",
+    "padded": "iu ",
+    "name": "Israel-Syria Demilitarized Zones",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "iv": {
+    "code": "iv",
+    "padded": "iv ",
+    "name": "Côte d'Ivoire",
+    "status": "current",
+    "region": "Africa"
+  },
+  "iw": {
+    "code": "iw",
+    "padded": "iw ",
+    "name": "Israel-Jordan Demilitarized Zones",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "iy": {
+    "code": "iy",
+    "padded": "iy ",
+    "name": "Iraq-Saudi Arabia Neutral Zone",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ja": {
+    "code": "ja",
+    "padded": "ja ",
+    "name": "Japan",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "Nippon"
+    ]
+  },
+  "je": {
+    "code": "je",
+    "padded": "je ",
+    "name": "Jersey",
+    "status": "current",
+    "region": "Europe"
+  },
+  "ji": {
+    "code": "ji",
+    "padded": "ji ",
+    "name": "Johnston Atoll",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "jm": {
+    "code": "jm",
+    "padded": "jm ",
+    "name": "Jamaica",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "jn": {
+    "code": "jn",
+    "padded": "jn ",
+    "name": "Jan Mayen",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "jo": {
+    "code": "jo",
+    "padded": "jo ",
+    "name": "Jordan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ke": {
+    "code": "ke",
+    "padded": "ke ",
+    "name": "Kenya",
+    "status": "current",
+    "region": "Africa"
+  },
+  "kg": {
+    "code": "kg",
+    "padded": "kg ",
+    "name": "Kyrgyzstan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "kgr": {
+    "code": "kgr",
+    "padded": "kgr",
+    "name": "Kirghiz S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "kn": {
+    "code": "kn",
+    "padded": "kn ",
+    "name": "Korea (North)",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "North Korea",
+      "DPRK"
+    ]
+  },
+  "ko": {
+    "code": "ko",
+    "padded": "ko ",
+    "name": "Korea (South)",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "South Korea",
+      "Republic of Korea"
+    ]
+  },
+  "ksu": {
+    "code": "ksu",
+    "padded": "ksu",
+    "name": "Kansas",
+    "status": "current",
+    "region": "North America"
+  },
+  "ku": {
+    "code": "ku",
+    "padded": "ku ",
+    "name": "Kuwait",
+    "status": "current",
+    "region": "Asia"
+  },
+  "kv": {
+    "code": "kv",
+    "padded": "kv ",
+    "name": "Kosovo",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Kosova"
+    ]
+  },
+  "kyu": {
+    "code": "kyu",
+    "padded": "kyu",
+    "name": "Kentucky",
+    "status": "current",
+    "region": "North America"
+  },
+  "kz": {
+    "code": "kz",
+    "padded": "kz ",
+    "name": "Kazakhstan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "kzr": {
+    "code": "kzr",
+    "padded": "kzr",
+    "name": "Kazakh S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "lau": {
+    "code": "lau",
+    "padded": "lau",
+    "name": "Louisiana",
+    "status": "current",
+    "region": "North America"
+  },
+  "lb": {
+    "code": "lb",
+    "padded": "lb ",
+    "name": "Liberia",
+    "status": "current",
+    "region": "Africa"
+  },
+  "le": {
+    "code": "le",
+    "padded": "le ",
+    "name": "Lebanon",
+    "status": "current",
+    "region": "Asia"
+  },
+  "lh": {
+    "code": "lh",
+    "padded": "lh ",
+    "name": "Liechtenstein",
+    "status": "current",
+    "region": "Europe"
+  },
+  "li": {
+    "code": "li",
+    "padded": "li ",
+    "name": "Lithuania",
+    "status": "current",
+    "region": "Europe"
+  },
+  "lir": {
+    "code": "lir",
+    "padded": "lir",
+    "name": "Lithuania",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "ln": {
+    "code": "ln",
+    "padded": "ln ",
+    "name": "Central and Southern Line Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "lo": {
+    "code": "lo",
+    "padded": "lo ",
+    "name": "Lesotho",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ls": {
+    "code": "ls",
+    "padded": "ls ",
+    "name": "Laos",
+    "status": "current",
+    "region": "Asia"
+  },
+  "lu": {
+    "code": "lu",
+    "padded": "lu ",
+    "name": "Luxembourg",
+    "status": "current",
+    "region": "Europe"
+  },
+  "lv": {
+    "code": "lv",
+    "padded": "lv ",
+    "name": "Latvia",
+    "status": "current",
+    "region": "Europe"
+  },
+  "lvr": {
+    "code": "lvr",
+    "padded": "lvr",
+    "name": "Latvia",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "ly": {
+    "code": "ly",
+    "padded": "ly ",
+    "name": "Libya",
+    "status": "current",
+    "region": "Africa"
+  },
+  "mau": {
+    "code": "mau",
+    "padded": "mau",
+    "name": "Massachusetts",
+    "status": "current",
+    "region": "North America"
+  },
+  "mbc": {
+    "code": "mbc",
+    "padded": "mbc",
+    "name": "Manitoba",
+    "status": "current",
+    "region": "North America"
+  },
+  "mc": {
+    "code": "mc",
+    "padded": "mc ",
+    "name": "Monaco",
+    "status": "current",
+    "region": "Europe"
+  },
+  "mdu": {
+    "code": "mdu",
+    "padded": "mdu",
+    "name": "Maryland",
+    "status": "current",
+    "region": "North America"
+  },
+  "meu": {
+    "code": "meu",
+    "padded": "meu",
+    "name": "Maine",
+    "status": "current",
+    "region": "North America"
+  },
+  "mf": {
+    "code": "mf",
+    "padded": "mf ",
+    "name": "Mauritius",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "mg": {
+    "code": "mg",
+    "padded": "mg ",
+    "name": "Madagascar",
+    "status": "current",
+    "region": "Africa"
+  },
+  "mh": {
+    "code": "mh",
+    "padded": "mh ",
+    "name": "Macao",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "miu": {
+    "code": "miu",
+    "padded": "miu",
+    "name": "Michigan",
+    "status": "current",
+    "region": "North America"
+  },
+  "mj": {
+    "code": "mj",
+    "padded": "mj ",
+    "name": "Montserrat",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "mk": {
+    "code": "mk",
+    "padded": "mk ",
+    "name": "Oman",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ml": {
+    "code": "ml",
+    "padded": "ml ",
+    "name": "Mali",
+    "status": "current",
+    "region": "Africa"
+  },
+  "mm": {
+    "code": "mm",
+    "padded": "mm ",
+    "name": "Malta",
+    "status": "current",
+    "region": "Europe"
+  },
+  "mnu": {
+    "code": "mnu",
+    "padded": "mnu",
+    "name": "Minnesota",
+    "status": "current",
+    "region": "North America"
+  },
+  "mo": {
+    "code": "mo",
+    "padded": "mo ",
+    "name": "Montenegro",
+    "status": "current",
+    "region": "Europe"
+  },
+  "mou": {
+    "code": "mou",
+    "padded": "mou",
+    "name": "Missouri",
+    "status": "current",
+    "region": "North America"
+  },
+  "mp": {
+    "code": "mp",
+    "padded": "mp ",
+    "name": "Mongolia",
+    "status": "current",
+    "region": "Asia"
+  },
+  "mq": {
+    "code": "mq",
+    "padded": "mq ",
+    "name": "Martinique",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "mr": {
+    "code": "mr",
+    "padded": "mr ",
+    "name": "Morocco",
+    "status": "current",
+    "region": "Africa"
+  },
+  "msu": {
+    "code": "msu",
+    "padded": "msu",
+    "name": "Mississippi",
+    "status": "current",
+    "region": "North America"
+  },
+  "mtu": {
+    "code": "mtu",
+    "padded": "mtu",
+    "name": "Montana",
+    "status": "current",
+    "region": "North America"
+  },
+  "mu": {
+    "code": "mu",
+    "padded": "mu ",
+    "name": "Mauritania",
+    "status": "current",
+    "region": "Africa"
+  },
+  "mv": {
+    "code": "mv",
+    "padded": "mv ",
+    "name": "Moldova",
+    "status": "current",
+    "region": "Europe"
+  },
+  "mvr": {
+    "code": "mvr",
+    "padded": "mvr",
+    "name": "Moldavian S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "mw": {
+    "code": "mw",
+    "padded": "mw ",
+    "name": "Malawi",
+    "status": "current",
+    "region": "Africa"
+  },
+  "mx": {
+    "code": "mx",
+    "padded": "mx ",
+    "name": "Mexico",
+    "status": "current",
+    "region": "North America"
+  },
+  "my": {
+    "code": "my",
+    "padded": "my ",
+    "name": "Malaysia",
+    "status": "current",
+    "region": "Asia"
+  },
+  "mz": {
+    "code": "mz",
+    "padded": "mz ",
+    "name": "Mozambique",
+    "status": "current",
+    "region": "Africa"
+  },
+  "na": {
+    "code": "na",
+    "padded": "na ",
+    "name": "Netherlands Antilles",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "nbu": {
+    "code": "nbu",
+    "padded": "nbu",
+    "name": "Nebraska",
+    "status": "current",
+    "region": "North America"
+  },
+  "ncu": {
+    "code": "ncu",
+    "padded": "ncu",
+    "name": "North Carolina",
+    "status": "current",
+    "region": "North America"
+  },
+  "ndu": {
+    "code": "ndu",
+    "padded": "ndu",
+    "name": "North Dakota",
+    "status": "current",
+    "region": "North America"
+  },
+  "ne": {
+    "code": "ne",
+    "padded": "ne ",
+    "name": "Netherlands",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Holland"
+    ]
+  },
+  "nfc": {
+    "code": "nfc",
+    "padded": "nfc",
+    "name": "Newfoundland and Labrador",
+    "status": "current",
+    "region": "North America"
+  },
+  "ng": {
+    "code": "ng",
+    "padded": "ng ",
+    "name": "Niger",
+    "status": "current",
+    "region": "Africa"
+  },
+  "nhu": {
+    "code": "nhu",
+    "padded": "nhu",
+    "name": "New Hampshire",
+    "status": "current",
+    "region": "North America"
+  },
+  "nik": {
+    "code": "nik",
+    "padded": "nik",
+    "name": "Northern Ireland",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "UK",
+      "United Kingdom"
+    ]
+  },
+  "nju": {
+    "code": "nju",
+    "padded": "nju",
+    "name": "New Jersey",
+    "status": "current",
+    "region": "North America"
+  },
+  "nkc": {
+    "code": "nkc",
+    "padded": "nkc",
+    "name": "New Brunswick",
+    "status": "current",
+    "region": "North America"
+  },
+  "nl": {
+    "code": "nl",
+    "padded": "nl ",
+    "name": "New Caledonia",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "nm": {
+    "code": "nm",
+    "padded": "nm ",
+    "name": "Northern Mariana Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "nmu": {
+    "code": "nmu",
+    "padded": "nmu",
+    "name": "New Mexico",
+    "status": "current",
+    "region": "North America"
+  },
+  "nn": {
+    "code": "nn",
+    "padded": "nn ",
+    "name": "Vanuatu",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "no": {
+    "code": "no",
+    "padded": "no ",
+    "name": "Norway",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Norge"
+    ]
+  },
+  "np": {
+    "code": "np",
+    "padded": "np ",
+    "name": "Nepal",
+    "status": "current",
+    "region": "Asia"
+  },
+  "nq": {
+    "code": "nq",
+    "padded": "nq ",
+    "name": "Nicaragua",
+    "status": "current",
+    "region": "Central America"
+  },
+  "nr": {
+    "code": "nr",
+    "padded": "nr ",
+    "name": "Nigeria",
+    "status": "current",
+    "region": "Africa"
+  },
+  "nsc": {
+    "code": "nsc",
+    "padded": "nsc",
+    "name": "Nova Scotia",
+    "status": "current",
+    "region": "North America"
+  },
+  "ntc": {
+    "code": "ntc",
+    "padded": "ntc",
+    "name": "Northwest Territories",
+    "status": "current",
+    "region": "North America"
+  },
+  "nu": {
+    "code": "nu",
+    "padded": "nu ",
+    "name": "Nauru",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "nuc": {
+    "code": "nuc",
+    "padded": "nuc",
+    "name": "Nunavut",
+    "status": "current",
+    "region": "North America"
+  },
+  "nvu": {
+    "code": "nvu",
+    "padded": "nvu",
+    "name": "Nevada",
+    "status": "current",
+    "region": "North America"
+  },
+  "nw": {
+    "code": "nw",
+    "padded": "nw ",
+    "name": "Northern Mariana Islands",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "nx": {
+    "code": "nx",
+    "padded": "nx ",
+    "name": "Norfolk Island",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "nyu": {
+    "code": "nyu",
+    "padded": "nyu",
+    "name": "New York (State)",
+    "status": "current",
+    "region": "North America"
+  },
+  "nz": {
+    "code": "nz",
+    "padded": "nz ",
+    "name": "New Zealand",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "ohu": {
+    "code": "ohu",
+    "padded": "ohu",
+    "name": "Ohio",
+    "status": "current",
+    "region": "North America"
+  },
+  "oku": {
+    "code": "oku",
+    "padded": "oku",
+    "name": "Oklahoma",
+    "status": "current",
+    "region": "North America"
+  },
+  "onc": {
+    "code": "onc",
+    "padded": "onc",
+    "name": "Ontario",
+    "status": "current",
+    "region": "North America"
+  },
+  "oru": {
+    "code": "oru",
+    "padded": "oru",
+    "name": "Oregon",
+    "status": "current",
+    "region": "North America"
+  },
+  "ot": {
+    "code": "ot",
+    "padded": "ot ",
+    "name": "Mayotte",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "pau": {
+    "code": "pau",
+    "padded": "pau",
+    "name": "Pennsylvania",
+    "status": "current",
+    "region": "North America"
+  },
+  "pc": {
+    "code": "pc",
+    "padded": "pc ",
+    "name": "Pitcairn Island",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "pe": {
+    "code": "pe",
+    "padded": "pe ",
+    "name": "Peru",
+    "status": "current",
+    "region": "South America"
+  },
+  "pf": {
+    "code": "pf",
+    "padded": "pf ",
+    "name": "Paracel Islands",
+    "status": "current",
+    "region": "Asia"
+  },
+  "pg": {
+    "code": "pg",
+    "padded": "pg ",
+    "name": "Guinea-Bissau",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ph": {
+    "code": "ph",
+    "padded": "ph ",
+    "name": "Philippines",
+    "status": "current",
+    "region": "Asia"
+  },
+  "pic": {
+    "code": "pic",
+    "padded": "pic",
+    "name": "Prince Edward Island",
+    "status": "current",
+    "region": "North America"
+  },
+  "pk": {
+    "code": "pk",
+    "padded": "pk ",
+    "name": "Pakistan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "pl": {
+    "code": "pl",
+    "padded": "pl ",
+    "name": "Poland",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Polska"
+    ]
+  },
+  "pn": {
+    "code": "pn",
+    "padded": "pn ",
+    "name": "Panama",
+    "status": "current",
+    "region": "Central America"
+  },
+  "po": {
+    "code": "po",
+    "padded": "po ",
+    "name": "Portugal",
+    "status": "current",
+    "region": "Europe"
+  },
+  "pp": {
+    "code": "pp",
+    "padded": "pp ",
+    "name": "Papua New Guinea",
+    "status": "current",
+    "region": "Asia"
+  },
+  "pr": {
+    "code": "pr",
+    "padded": "pr ",
+    "name": "Puerto Rico",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "pt": {
+    "code": "pt",
+    "padded": "pt ",
+    "name": "Portuguese Timor",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "pw": {
+    "code": "pw",
+    "padded": "pw ",
+    "name": "Palau",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "py": {
+    "code": "py",
+    "padded": "py ",
+    "name": "Paraguay",
+    "status": "current",
+    "region": "South America"
+  },
+  "qa": {
+    "code": "qa",
+    "padded": "qa ",
+    "name": "Qatar",
+    "status": "current",
+    "region": "Asia"
+  },
+  "qea": {
+    "code": "qea",
+    "padded": "qea",
+    "name": "Queensland",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "quc": {
+    "code": "quc",
+    "padded": "quc",
+    "name": "Québec (Province)",
+    "status": "current",
+    "region": "North America"
+  },
+  "rb": {
+    "code": "rb",
+    "padded": "rb ",
+    "name": "Serbia",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Serbia",
+      "Srbija"
+    ]
+  },
+  "re": {
+    "code": "re",
+    "padded": "re ",
+    "name": "Réunion",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "rh": {
+    "code": "rh",
+    "padded": "rh ",
+    "name": "Zimbabwe",
+    "status": "current",
+    "region": "Africa"
+  },
+  "riu": {
+    "code": "riu",
+    "padded": "riu",
+    "name": "Rhode Island",
+    "status": "current",
+    "region": "North America"
+  },
+  "rm": {
+    "code": "rm",
+    "padded": "rm ",
+    "name": "Romania",
+    "status": "current",
+    "region": "Europe"
+  },
+  "ru": {
+    "code": "ru",
+    "padded": "ru ",
+    "name": "Russia (Federation)",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Russia",
+      "Russian Federation"
+    ]
+  },
+  "rur": {
+    "code": "rur",
+    "padded": "rur",
+    "name": "Russian S.F.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "Russian SFSR",
+      "RSFSR",
+      "Soviet Russia"
+    ]
+  },
+  "rw": {
+    "code": "rw",
+    "padded": "rw ",
+    "name": "Rwanda",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ry": {
+    "code": "ry",
+    "padded": "ry ",
+    "name": "Ryukyu Islands, Southern",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "sa": {
+    "code": "sa",
+    "padded": "sa ",
+    "name": "South Africa",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sb": {
+    "code": "sb",
+    "padded": "sb ",
+    "name": "Svalbard",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "sc": {
+    "code": "sc",
+    "padded": "sc ",
+    "name": "Saint-Barthélemy",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "scu": {
+    "code": "scu",
+    "padded": "scu",
+    "name": "South Carolina",
+    "status": "current",
+    "region": "North America"
+  },
+  "sd": {
+    "code": "sd",
+    "padded": "sd ",
+    "name": "South Sudan",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sdu": {
+    "code": "sdu",
+    "padded": "sdu",
+    "name": "South Dakota",
+    "status": "current",
+    "region": "North America"
+  },
+  "se": {
+    "code": "se",
+    "padded": "se ",
+    "name": "Seychelles",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "sf": {
+    "code": "sf",
+    "padded": "sf ",
+    "name": "Sao Tome and Principe",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sg": {
+    "code": "sg",
+    "padded": "sg ",
+    "name": "Senegal",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sh": {
+    "code": "sh",
+    "padded": "sh ",
+    "name": "Spanish North Africa",
+    "status": "current",
+    "region": "Africa"
+  },
+  "si": {
+    "code": "si",
+    "padded": "si ",
+    "name": "Singapore",
+    "status": "current",
+    "region": "Asia"
+  },
+  "sj": {
+    "code": "sj",
+    "padded": "sj ",
+    "name": "Sudan",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sk": {
+    "code": "sk",
+    "padded": "sk ",
+    "name": "Sikkim",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "sl": {
+    "code": "sl",
+    "padded": "sl ",
+    "name": "Sierra Leone",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sm": {
+    "code": "sm",
+    "padded": "sm ",
+    "name": "San Marino",
+    "status": "current",
+    "region": "Europe"
+  },
+  "sn": {
+    "code": "sn",
+    "padded": "sn ",
+    "name": "Sint Maarten",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "snc": {
+    "code": "snc",
+    "padded": "snc",
+    "name": "Saskatchewan",
+    "status": "current",
+    "region": "North America"
+  },
+  "so": {
+    "code": "so",
+    "padded": "so ",
+    "name": "Somalia",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sp": {
+    "code": "sp",
+    "padded": "sp ",
+    "name": "Spain",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "España",
+      "Espana"
+    ]
+  },
+  "sq": {
+    "code": "sq",
+    "padded": "sq ",
+    "name": "Eswatini",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sr": {
+    "code": "sr",
+    "padded": "sr ",
+    "name": "Surinam",
+    "status": "current",
+    "region": "South America"
+  },
+  "ss": {
+    "code": "ss",
+    "padded": "ss ",
+    "name": "Western Sahara",
+    "status": "current",
+    "region": "Africa"
+  },
+  "st": {
+    "code": "st",
+    "padded": "st ",
+    "name": "Saint-Martin",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "stk": {
+    "code": "stk",
+    "padded": "stk",
+    "name": "Scotland",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "UK",
+      "United Kingdom"
+    ]
+  },
+  "su": {
+    "code": "su",
+    "padded": "su ",
+    "name": "Saudi Arabia",
+    "status": "current",
+    "region": "Asia"
+  },
+  "sv": {
+    "code": "sv",
+    "padded": "sv ",
+    "name": "Swan Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "sw": {
+    "code": "sw",
+    "padded": "sw ",
+    "name": "Sweden",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Sverige"
+    ]
+  },
+  "sx": {
+    "code": "sx",
+    "padded": "sx ",
+    "name": "Namibia",
+    "status": "current",
+    "region": "Africa"
+  },
+  "sy": {
+    "code": "sy",
+    "padded": "sy ",
+    "name": "Syria",
+    "status": "current",
+    "region": "Asia"
+  },
+  "sz": {
+    "code": "sz",
+    "padded": "sz ",
+    "name": "Switzerland",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Schweiz",
+      "Suisse"
+    ]
+  },
+  "ta": {
+    "code": "ta",
+    "padded": "ta ",
+    "name": "Tajikistan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "tar": {
+    "code": "tar",
+    "padded": "tar",
+    "name": "Tajik S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "tc": {
+    "code": "tc",
+    "padded": "tc ",
+    "name": "Turks and Caicos Islands",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "tg": {
+    "code": "tg",
+    "padded": "tg ",
+    "name": "Togo",
+    "status": "current",
+    "region": "Africa"
+  },
+  "th": {
+    "code": "th",
+    "padded": "th ",
+    "name": "Thailand",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ti": {
+    "code": "ti",
+    "padded": "ti ",
+    "name": "Tunisia",
+    "status": "current",
+    "region": "Africa"
+  },
+  "tk": {
+    "code": "tk",
+    "padded": "tk ",
+    "name": "Turkmenistan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "tkr": {
+    "code": "tkr",
+    "padded": "tkr",
+    "name": "Turkmen S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "tl": {
+    "code": "tl",
+    "padded": "tl ",
+    "name": "Tokelau",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "tma": {
+    "code": "tma",
+    "padded": "tma",
+    "name": "Tasmania",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "tnu": {
+    "code": "tnu",
+    "padded": "tnu",
+    "name": "Tennessee",
+    "status": "current",
+    "region": "North America"
+  },
+  "to": {
+    "code": "to",
+    "padded": "to ",
+    "name": "Tonga",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "tr": {
+    "code": "tr",
+    "padded": "tr ",
+    "name": "Trinidad and Tobago",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "ts": {
+    "code": "ts",
+    "padded": "ts ",
+    "name": "United Arab Emirates",
+    "status": "current",
+    "region": "Asia"
+  },
+  "tt": {
+    "code": "tt",
+    "padded": "tt ",
+    "name": "Trust Territory of the Pacific Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "tu": {
+    "code": "tu",
+    "padded": "tu ",
+    "name": "Turkey",
+    "status": "current",
+    "region": "Asia",
+    "aliases": [
+      "Türkiye",
+      "Turkiye"
+    ]
+  },
+  "tv": {
+    "code": "tv",
+    "padded": "tv ",
+    "name": "Tuvalu",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "txu": {
+    "code": "txu",
+    "padded": "txu",
+    "name": "Texas",
+    "status": "current",
+    "region": "North America"
+  },
+  "tz": {
+    "code": "tz",
+    "padded": "tz ",
+    "name": "Tanzania",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ua": {
+    "code": "ua",
+    "padded": "ua ",
+    "name": "Egypt",
+    "status": "current",
+    "region": "Africa"
+  },
+  "uc": {
+    "code": "uc",
+    "padded": "uc ",
+    "name": "United States Misc. Caribbean Islands",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "ug": {
+    "code": "ug",
+    "padded": "ug ",
+    "name": "Uganda",
+    "status": "current",
+    "region": "Africa"
+  },
+  "ui": {
+    "code": "ui",
+    "padded": "ui ",
+    "name": "United Kingdom Misc. Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "uik": {
+    "code": "uik",
+    "padded": "uik",
+    "name": "United Kingdom Misc. Islands",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "uk": {
+    "code": "uk",
+    "padded": "uk ",
+    "name": "United Kingdom",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "un": {
+    "code": "un",
+    "padded": "un ",
+    "name": "Ukraine",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Ukrayina"
+    ]
+  },
+  "unr": {
+    "code": "unr",
+    "padded": "unr",
+    "name": "Ukraine",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "Ukrainian SSR"
+    ]
+  },
+  "up": {
+    "code": "up",
+    "padded": "up ",
+    "name": "United States Misc. Pacific Islands",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "ur": {
+    "code": "ur",
+    "padded": "ur ",
+    "name": "Soviet Union",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "USSR",
+      "Soviet Union"
+    ]
+  },
+  "us": {
+    "code": "us",
+    "padded": "us ",
+    "name": "United States",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "utu": {
+    "code": "utu",
+    "padded": "utu",
+    "name": "Utah",
+    "status": "current",
+    "region": "North America"
+  },
+  "uv": {
+    "code": "uv",
+    "padded": "uv ",
+    "name": "Burkina Faso",
+    "status": "current",
+    "region": "Africa"
+  },
+  "uy": {
+    "code": "uy",
+    "padded": "uy ",
+    "name": "Uruguay",
+    "status": "current",
+    "region": "South America"
+  },
+  "uz": {
+    "code": "uz",
+    "padded": "uz ",
+    "name": "Uzbekistan",
+    "status": "current",
+    "region": "Asia"
+  },
+  "uzr": {
+    "code": "uzr",
+    "padded": "uzr",
+    "name": "Uzbek S.S.R.",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "vau": {
+    "code": "vau",
+    "padded": "vau",
+    "name": "Virginia",
+    "status": "current",
+    "region": "North America"
+  },
+  "vb": {
+    "code": "vb",
+    "padded": "vb ",
+    "name": "British Virgin Islands",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "vc": {
+    "code": "vc",
+    "padded": "vc ",
+    "name": "Vatican City",
+    "status": "current",
+    "region": "Europe"
+  },
+  "ve": {
+    "code": "ve",
+    "padded": "ve ",
+    "name": "Venezuela",
+    "status": "current",
+    "region": "South America"
+  },
+  "vi": {
+    "code": "vi",
+    "padded": "vi ",
+    "name": "Virgin Islands of the United States",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "vm": {
+    "code": "vm",
+    "padded": "vm ",
+    "name": "Vietnam",
+    "status": "current",
+    "region": "Asia"
+  },
+  "vn": {
+    "code": "vn",
+    "padded": "vn ",
+    "name": "Vietnam, North",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "vp": {
+    "code": "vp",
+    "padded": "vp ",
+    "name": "Various places",
+    "status": "current",
+    "region": "Other",
+    "aliases": [
+      "Various places"
+    ]
+  },
+  "vra": {
+    "code": "vra",
+    "padded": "vra",
+    "name": "Victoria",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "vs": {
+    "code": "vs",
+    "padded": "vs ",
+    "name": "Vietnam, South",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "vtu": {
+    "code": "vtu",
+    "padded": "vtu",
+    "name": "Vermont",
+    "status": "current",
+    "region": "North America"
+  },
+  "wau": {
+    "code": "wau",
+    "padded": "wau",
+    "name": "Washington (State)",
+    "status": "current",
+    "region": "North America"
+  },
+  "wb": {
+    "code": "wb",
+    "padded": "wb ",
+    "name": "West Berlin",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "wea": {
+    "code": "wea",
+    "padded": "wea",
+    "name": "Western Australia",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "wf": {
+    "code": "wf",
+    "padded": "wf ",
+    "name": "Wallis and Futuna",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "wiu": {
+    "code": "wiu",
+    "padded": "wiu",
+    "name": "Wisconsin",
+    "status": "current",
+    "region": "North America"
+  },
+  "wj": {
+    "code": "wj",
+    "padded": "wj ",
+    "name": "West Bank of the Jordan River",
+    "status": "current",
+    "region": "Asia"
+  },
+  "wk": {
+    "code": "wk",
+    "padded": "wk ",
+    "name": "Wake Island",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "wlk": {
+    "code": "wlk",
+    "padded": "wlk",
+    "name": "Wales",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "UK",
+      "United Kingdom"
+    ]
+  },
+  "ws": {
+    "code": "ws",
+    "padded": "ws ",
+    "name": "Samoa",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "wvu": {
+    "code": "wvu",
+    "padded": "wvu",
+    "name": "West Virginia",
+    "status": "current",
+    "region": "North America"
+  },
+  "wyu": {
+    "code": "wyu",
+    "padded": "wyu",
+    "name": "Wyoming",
+    "status": "current",
+    "region": "North America"
+  },
+  "xa": {
+    "code": "xa",
+    "padded": "xa ",
+    "name": "Christmas Island (Indian Ocean)",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "xb": {
+    "code": "xb",
+    "padded": "xb ",
+    "name": "Cocos (Keeling) Islands",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "xc": {
+    "code": "xc",
+    "padded": "xc ",
+    "name": "Maldives",
+    "status": "current",
+    "region": "Indian Ocean"
+  },
+  "xd": {
+    "code": "xd",
+    "padded": "xd ",
+    "name": "Saint Kitts-Nevis",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "xe": {
+    "code": "xe",
+    "padded": "xe ",
+    "name": "Marshall Islands",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "xf": {
+    "code": "xf",
+    "padded": "xf ",
+    "name": "Midway Islands",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "xga": {
+    "code": "xga",
+    "padded": "xga",
+    "name": "Coral Sea Islands Territory",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "xh": {
+    "code": "xh",
+    "padded": "xh ",
+    "name": "Niue",
+    "status": "current",
+    "region": "Pacific Ocean"
+  },
+  "xi": {
+    "code": "xi",
+    "padded": "xi ",
+    "name": "Saint Kitts-Nevis-Anguilla",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "xj": {
+    "code": "xj",
+    "padded": "xj ",
+    "name": "Saint Helena",
+    "status": "current",
+    "region": "Atlantic Ocean"
+  },
+  "xk": {
+    "code": "xk",
+    "padded": "xk ",
+    "name": "Saint Lucia",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "xl": {
+    "code": "xl",
+    "padded": "xl ",
+    "name": "Saint Pierre and Miquelon",
+    "status": "current",
+    "region": "North America"
+  },
+  "xm": {
+    "code": "xm",
+    "padded": "xm ",
+    "name": "Saint Vincent and the Grenadines",
+    "status": "current",
+    "region": "West Indies"
+  },
+  "xn": {
+    "code": "xn",
+    "padded": "xn ",
+    "name": "North Macedonia",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Macedonia",
+      "North Macedonia"
+    ]
+  },
+  "xna": {
+    "code": "xna",
+    "padded": "xna",
+    "name": "New South Wales",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "xo": {
+    "code": "xo",
+    "padded": "xo ",
+    "name": "Slovakia",
+    "status": "current",
+    "region": "Europe"
+  },
+  "xoa": {
+    "code": "xoa",
+    "padded": "xoa",
+    "name": "Northern Territory",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "xp": {
+    "code": "xp",
+    "padded": "xp ",
+    "name": "Spratly Island",
+    "status": "current",
+    "region": "Asia"
+  },
+  "xr": {
+    "code": "xr",
+    "padded": "xr ",
+    "name": "Czech Republic",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Czechia"
+    ]
+  },
+  "xra": {
+    "code": "xra",
+    "padded": "xra",
+    "name": "South Australia",
+    "status": "current",
+    "region": "Australasia"
+  },
+  "xs": {
+    "code": "xs",
+    "padded": "xs ",
+    "name": "South Georgia and the South Sandwich Islands",
+    "status": "current",
+    "region": "Atlantic Ocean"
+  },
+  "xv": {
+    "code": "xv",
+    "padded": "xv ",
+    "name": "Slovenia",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "Slovenija"
+    ]
+  },
+  "xx": {
+    "code": "xx",
+    "padded": "xx ",
+    "name": "No place, unknown, or undetermined",
+    "status": "current",
+    "region": "Other",
+    "aliases": [
+      "Unknown",
+      "No place",
+      "Undetermined"
+    ]
+  },
+  "xxc": {
+    "code": "xxc",
+    "padded": "xxc",
+    "name": "Canada",
+    "status": "current",
+    "region": "North America",
+    "aliases": [
+      "Canada"
+    ]
+  },
+  "xxk": {
+    "code": "xxk",
+    "padded": "xxk",
+    "name": "United Kingdom",
+    "status": "current",
+    "region": "Europe",
+    "aliases": [
+      "UK",
+      "Great Britain",
+      "Britain"
+    ]
+  },
+  "xxr": {
+    "code": "xxr",
+    "padded": "xxr",
+    "name": "Soviet Union",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "xxu": {
+    "code": "xxu",
+    "padded": "xxu",
+    "name": "United States",
+    "status": "current",
+    "region": "North America",
+    "aliases": [
+      "USA",
+      "US",
+      "America"
+    ]
+  },
+  "ye": {
+    "code": "ye",
+    "padded": "ye ",
+    "name": "Yemen",
+    "status": "current",
+    "region": "Asia"
+  },
+  "ykc": {
+    "code": "ykc",
+    "padded": "ykc",
+    "name": "Yukon Territory",
+    "status": "current",
+    "region": "North America"
+  },
+  "ys": {
+    "code": "ys",
+    "padded": "ys ",
+    "name": "Yemen (People's Democratic Republic)",
+    "status": "discontinued",
+    "region": "Historical / Discontinued"
+  },
+  "yu": {
+    "code": "yu",
+    "padded": "yu ",
+    "name": "Serbia and Montenegro",
+    "status": "discontinued",
+    "region": "Historical / Discontinued",
+    "aliases": [
+      "Yugoslavia",
+      "Serbia and Montenegro",
+      "Former Yugoslavia"
+    ]
+  },
+  "za": {
+    "code": "za",
+    "padded": "za ",
+    "name": "Zambia",
+    "status": "current",
+    "region": "Africa"
+  }
+}
