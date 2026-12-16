@@ -22,13 +22,44 @@ import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
+import shutil
 import config as icabt_config
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "eresources_data")
+SHARED_DATA_DIR = os.path.join(BASE_DIR, "eresources_data")
+SHARED_REPORTS_DIR = os.path.join(BASE_DIR, "reports")
 PILOT_DIR = os.path.join(BASE_DIR, "eresources_pilot")
-BUDGET_DATA_DIR = os.path.join(BASE_DIR, "budget_data")
-REPORTS_DIR = os.path.join(BASE_DIR, "reports")
+
+
+def _is_cloud_synced_dir(path):
+    low = os.path.abspath(path).lower()
+    return any(tok in low for tok in ("onedrive", "sharepoint", "dropbox", "google drive", "cloudstorage"))
+
+
+USE_LOCAL_CACHE = _is_cloud_synced_dir(BASE_DIR) or os.environ.get("ICABT_LOCAL_CACHE") == "1"
+if USE_LOCAL_CACHE:
+    _CACHE_ROOT = os.path.join(os.path.expanduser("~"), ".icabt_local_cache")
+    DATA_DIR = os.path.join(_CACHE_ROOT, "eresources_data")
+    REPORTS_DIR = os.path.join(_CACHE_ROOT, "eresources_reports")
+    BUDGET_DATA_DIR = os.path.join(_CACHE_ROOT, "budget_data")
+    os.makedirs(DATA_DIR, exist_ok=True)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    for _src_dir, _dst_dir in ((SHARED_DATA_DIR, DATA_DIR), (SHARED_REPORTS_DIR, REPORTS_DIR)):
+        if os.path.isdir(_src_dir):
+            for _fn in os.listdir(_src_dir):
+                _sp = os.path.join(_src_dir, _fn)
+                _dp = os.path.join(_dst_dir, _fn)
+                if os.path.isfile(_sp) and not os.path.exists(_dp):
+                    try:
+                        shutil.copy2(_sp, _dp)
+                    except Exception:
+                        pass
+    if not os.path.isdir(BUDGET_DATA_DIR):
+        BUDGET_DATA_DIR = os.path.join(BASE_DIR, "budget_data")
+else:
+    DATA_DIR = SHARED_DATA_DIR
+    REPORTS_DIR = SHARED_REPORTS_DIR
+    BUDGET_DATA_DIR = os.path.join(BASE_DIR, "budget_data")
 
 RAW_EHOLDINGS_FILE = os.path.join(DATA_DIR, "raw_eholdings_erm.json")
 RAW_CENTRAL_FILE = os.path.join(DATA_DIR, "raw_central_eresources.json")
