@@ -38,6 +38,9 @@
     bannerMsg: "",
     bannerKind: "info",
     showLogs: false,
+    showPublish: false,
+    busyPublish: false,
+    publishSettings: null,
     job: null,
     // Title drill-down modal state
     modalOpen: false,
@@ -232,7 +235,15 @@
     document.head.appendChild(style);
   }
 
+  async function loadPublishSettings() {
+    try {
+      const r = await fetch("/api/budget/publish-settings");
+      if (r.ok) state.publishSettings = await r.json();
+    } catch (e) {}
+  }
+
   async function loadData(force = false) {
+    if (!state.publishSettings) loadPublishSettings();
     if (DATA && !force) return DATA;
     if (LOAD_PROMISE && !force) return LOAD_PROMISE;
     LOAD_PROMISE = fetch("/api/eresources/data")
@@ -784,6 +795,50 @@
     `;
   }
 
+  function renderPublishPanel() {
+    if (!state.showPublish) return "";
+    const ps = state.publishSettings || {};
+    const files = ps.publish_files || ["html", "pdf", "xlsx"];
+    const incDate = ps.include_date !== false;
+    const defaultWeb = ps.publish_web_url || "https://kansas-my.sharepoint.com/:f:/g/personal/husic_home_ku_edu/IgACd4NmnP5oSokgT3nzc4Z0AW6j17qz_KyiB9G8grpXNvE?e=4rDQYa";
+
+    return `<div class="er-card" style="border-top:3px solid #059669;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;">📤 Publish &amp; Share Electronic Resources Reports to OneDrive / Synced Folder</h3>
+          <div class="er-note" style="margin:2px 0 0;">Shares your saved ICABT OneDrive/synced folder settings with Tab 4 (Budget Analysis).</div>
+        </div>
+        <button class="er-action-btn" onclick="window.ICABTEresources.togglePublish()">✕ Close</button>
+      </div>
+      <div class="er-grid-2" style="margin-bottom:0;">
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+          <div style="font-weight:800;font-size:13px;color:#0f172a;margin-bottom:6px;">Option A: 1-Click Publish to Local Synced Folder</div>
+          <label style="display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px;">Local OneDrive / Dropbox Folder Path</label>
+          <input id="erPubFolderInp" class="er-input" style="max-width:100%;width:100%;margin-bottom:8px;" type="text" placeholder="/Users/you/Library/CloudStorage/OneDrive-UniversityofKansas/ICABT" value="${esc(ps.publish_folder || "")}" />
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+            <label class="er-check"><input id="erPubHtml" type="checkbox" ${files.includes("html") ? "checked" : ""} /> Shareable HTML</label>
+            <label class="er-check"><input id="erPubPdf" type="checkbox" ${files.includes("pdf") ? "checked" : ""} /> PDF Report</label>
+            <label class="er-check"><input id="erPubXlsx" type="checkbox" ${files.includes("xlsx") ? "checked" : ""} /> Excel (.xlsx)</label>
+            <label class="er-check"><input id="erPubDate" type="checkbox" ${incDate ? "checked" : ""} /> Append Date</label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="er-btn er-btn-emerald" style="border-color:#047857;" ${state.busyPublish ? "disabled" : ""} onclick="window.ICABTEresources.publishNow()">
+              ${state.busyPublish ? "⏳ Publishing..." : "📤 Publish Selected Now"}
+            </button>
+            <button class="er-action-btn" style="padding:7px 12px;" onclick="window.ICABTEresources.savePublishSettings()">💾 Save Settings</button>
+          </div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+          <div style="font-weight:800;font-size:13px;color:#0f172a;margin-bottom:6px;">Option B: OneDrive Web Upload (Edge / Chrome)</div>
+          <label style="display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px;">KU OneDrive Folder URL</label>
+          <input id="erPubWebUrlInp" class="er-input" style="max-width:100%;width:100%;margin-bottom:8px;" type="text" value="${esc(defaultWeb)}" />
+          <div class="er-note" style="margin-bottom:10px;">Download any file using the buttons above (Excel, PDF, or Shareable HTML), then open your OneDrive folder and drag-and-drop it in.</div>
+          <button class="er-action-btn" style="padding:7px 12px;background:#0051ba;color:#ffffff;border-color:#0051ba;" onclick="window.ICABTEresources.openOneDriveWeb()">☁️ Open OneDrive Folder</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
   function render() {
     injectStyles();
     const root = document.getElementById(ROOT_ID);
@@ -837,18 +892,23 @@
           <button class="er-btn er-btn-gold" ${isRunning ? "disabled" : ""} onclick="window.ICABTEresources.startRefresh()">
             🔄 Refresh from FOLIO (~25s)
           </button>
-          <button class="er-btn er-btn-emerald" onclick="window.ICABTEresources.exportExcel()">
-            📥 Export 7-Tab Excel (.xlsx)
-          </button>
           <div class="er-spacer"></div>
           <button class="er-btn" onclick="if(typeof switchMainTab==='function') switchMainTab('budget')">
             💰 View Central E-Spend in Tab 4 &rarr;
           </button>
         </div>
+        <div class="er-controls" style="margin-top:8px;padding-top:10px;">
+          <button class="er-btn" onclick="window.ICABTEresources.downloadExport('xlsx')">📥 Excel (.xlsx)</button>
+          <button class="er-btn" onclick="window.ICABTEresources.downloadExport('pdf')">📄 PDF Report</button>
+          <button class="er-btn" onclick="window.ICABTEresources.downloadExport('html')">🌐 Shareable HTML</button>
+          <button class="er-btn" onclick="window.ICABTEresources.togglePublish()">📤 Publish / OneDrive</button>
+          <button class="er-btn" onclick="window.ICABTEresources.openOneDriveWeb()">☁️ OneDrive</button>
+        </div>
       </div>
 
       ${progressHtml}
       ${bannerHtml}
+      ${renderPublishPanel()}
 
       <div class="er-subtabs">
         <button class="er-subtab ${state.subtab === "overview" ? "active" : ""}" onclick="window.ICABTEresources.setSubtab('overview')">📊 Regional Overview</button>
@@ -1022,6 +1082,95 @@
     },
     exportExcel: function () {
       window.location.href = "/api/eresources/export/xlsx";
+    },
+    downloadExport: function (kind) {
+      if (kind === "pdf") {
+        state.bannerKind = "info";
+        state.bannerMsg = "📄 Compiling KU-branded Electronic Resources PDF report — your download will start in a few seconds...";
+        render();
+      }
+      window.location.href = "/api/eresources/export/" + encodeURIComponent(kind);
+    },
+    togglePublish: async function () {
+      state.showPublish = !state.showPublish;
+      if (state.showPublish && !state.publishSettings) await loadPublishSettings();
+      render();
+    },
+    savePublishSettings: async function () {
+      const files = [];
+      if (document.getElementById("erPubHtml")?.checked) files.push("html");
+      if (document.getElementById("erPubPdf")?.checked) files.push("pdf");
+      if (document.getElementById("erPubXlsx")?.checked) files.push("xlsx");
+      const body = {
+        publish_folder: (document.getElementById("erPubFolderInp")?.value || "").trim(),
+        publish_web_url: (document.getElementById("erPubWebUrlInp")?.value || "").trim(),
+        publish_files: files.length ? files : ["html", "pdf", "xlsx"],
+        include_date: document.getElementById("erPubDate")?.checked !== false,
+      };
+      try {
+        const r = await fetch("/api/budget/publish-settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const j = await r.json();
+        if (!r.ok || j.error) throw new Error(j.error || "Save failed");
+        state.publishSettings = j.publish_settings;
+        state.bannerKind = "success";
+        state.bannerMsg = "✅ Publish & OneDrive settings saved (shared across Tab 4 & Tab 5).";
+        render();
+      } catch (e) {
+        state.bannerKind = "error";
+        state.bannerMsg = "Could not save publish settings: " + e.message;
+        render();
+      }
+    },
+    publishNow: async function () {
+      const files = [];
+      if (document.getElementById("erPubHtml")?.checked) files.push("html");
+      if (document.getElementById("erPubPdf")?.checked) files.push("pdf");
+      if (document.getElementById("erPubXlsx")?.checked) files.push("xlsx");
+      const body = {
+        publish_folder: (document.getElementById("erPubFolderInp")?.value || "").trim(),
+        publish_web_url: (document.getElementById("erPubWebUrlInp")?.value || "").trim(),
+        publish_files: files.length ? files : ["html", "pdf", "xlsx"],
+        include_date: document.getElementById("erPubDate")?.checked !== false,
+      };
+      state.busyPublish = true;
+      state.bannerMsg = "";
+      render();
+      try {
+        const r = await fetch("/api/eresources/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const j = await r.json();
+        state.busyPublish = false;
+        if (!r.ok || j.error) {
+          state.bannerKind = "error";
+          state.bannerMsg = j.error || "Publish failed.";
+          render();
+          return;
+        }
+        if (j.result && j.result.publish_settings) state.publishSettings = j.result.publish_settings;
+        const names = ((j.result && j.result.copied) || []).map((c) => c.filename).join(", ");
+        state.bannerKind = "success";
+        state.bannerMsg = `✅ Published to ${j.result.target_folder}: ${names}`;
+        render();
+      } catch (e) {
+        state.busyPublish = false;
+        state.bannerKind = "error";
+        state.bannerMsg = "Publish error: " + e.message;
+        render();
+      }
+    },
+    openOneDriveWeb: async function () {
+      if (!state.publishSettings) await loadPublishSettings();
+      const inp = document.getElementById("erPubWebUrlInp");
+      const ps = state.publishSettings || {};
+      const url = (inp && inp.value.trim()) || ps.publish_web_url || "https://kansas-my.sharepoint.com/:f:/g/personal/husic_home_ku_edu/IgACd4NmnP5oSokgT3nzc4Z0AW6j17qz_KyiB9G8grpXNvE?e=4rDQYa";
+      window.open(url, "_blank", "noopener,noreferrer");
     },
     openTitlesModal: function (pkgId) {
       const pkg = (DATA.eholdings_all || []).find((x) => x.id === pkgId);

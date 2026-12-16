@@ -35,6 +35,9 @@ RAW_CENTRAL_FILE = os.path.join(DATA_DIR, "raw_central_eresources.json")
 OVERRIDES_FILE = os.path.join(DATA_DIR, "tag_overrides.json")
 MASTER_FILE = os.path.join(DATA_DIR, "eresources_master_data.json")
 EXPORT_XLSX_FILE = os.path.join(REPORTS_DIR, "KU_International_EResources_FOLIO_Audit.xlsx")
+EXPORT_HTML_FILE = os.path.join(REPORTS_DIR, "KU_International_EResources_Dashboard.html")
+EXPORT_PDF_HTML_FILE = os.path.join(REPORTS_DIR, "KU_International_EResources_FOLIO_Report.html")
+EXPORT_PDF_FILE = os.path.join(REPORTS_DIR, "KU_International_EResources_FOLIO_Report.pdf")
 
 os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(REPORTS_DIR, exist_ok=True)
@@ -1427,6 +1430,467 @@ def export_excel_workbook():
     wb.save(EXPORT_XLSX_FILE)
     fname = f"KU_International_EResources_FOLIO_Audit_{time.strftime('%Y-%m-%d')}.xlsx"
     return EXPORT_XLSX_FILE, fname, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+# ---------------------------------------------------------------------------
+# SHAREABLE STANDALONE INTERACTIVE HTML DASHBOARD
+# ---------------------------------------------------------------------------
+def _html_esc(s):
+    return (
+        str("" if s is None else s)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&#39;")
+    )
+
+
+def export_shareable_html(include_date=True):
+    """Build a standalone, offline-ready KU-branded interactive HTML dashboard."""
+    master = get_eresources_payload()
+    # Keep embedded JSON lean (omit the 1,129-row full KB dump to keep emailed HTML compact & snappy;
+    # keep all 145 intl packages, 74 central intl orders, 125 subject e-orders, 51 ERM records, and summaries)
+    slim = {
+        "generated_at": master.get("generated_at", ""),
+        "fiscal_year": master.get("fiscal_year", "FY2027"),
+        "regions": master.get("regions", ALL_REGIONS),
+        "kpis": master.get("kpis", {}),
+        "regions_summary": master.get("regions_summary", []),
+        "content_types": master.get("content_types", []),
+        "central_funds_context": master.get("central_funds_context", []),
+        "eholdings_intl": master.get("eholdings_intl", []),
+        "central_intl_orders": master.get("central_intl_orders", []),
+        "subject_e_orders": master.get("subject_e_orders", []),
+        "erm_intl": master.get("erm_intl", []),
+    }
+    data_json = json.dumps(slim).replace("</", "<\\/")
+    ts = _html_esc(slim["generated_at"] or time.strftime("%Y-%m-%d %H:%M:%S"))
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KU Libraries — International Electronic Resources Dashboard</title>
+<style>
+  :root {{ --ku-blue:#0051ba; --ku-dark:#003478; --bg:#f8fafc; --card:#ffffff; --border:#e2e8f0; --text:#1e293b; --muted:#64748b; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }}
+  .wrap {{ max-width:1320px; margin:0 auto; padding:20px; }}
+  .hero {{ background:linear-gradient(135deg,#003478 0%,#0051ba 58%,#0369a1 100%); color:#fff; border-radius:12px; padding:22px 26px; margin-bottom:16px; box-shadow:0 4px 16px rgba(0,52,120,.18); }}
+  .kicker {{ font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#bae6fd; font-weight:700; }}
+  .hero h1 {{ margin:4px 0; font-size:23px; font-weight:800; }}
+  .hero-sub {{ font-size:13px; color:#dbeafe; }}
+  .tabs {{ display:flex; flex-wrap:wrap; gap:6px; background:#e2e8f0; padding:6px; border-radius:10px; margin-bottom:16px; }}
+  .tab {{ border:none; background:transparent; color:#334155; font-weight:700; font-size:13px; padding:8px 14px; border-radius:7px; cursor:pointer; }}
+  .tab.active {{ background:var(--ku-blue); color:#fff; }}
+  .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }}
+  .kpi {{ background:#fff; border:1px solid var(--border); border-top:3px solid var(--ku-blue); border-radius:10px; padding:13px 15px; }}
+  .kpi-lbl {{ font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; }}
+  .kpi-val {{ font-size:22px; font-weight:800; color:var(--ku-dark); margin:4px 0 2px; }}
+  .kpi-sub {{ font-size:11.5px; color:var(--muted); }}
+  .card {{ background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:16px; }}
+  .card h2 {{ margin:0 0 4px; font-size:16px; font-weight:800; color:#0f172a; }}
+  .note {{ font-size:12.5px; color:var(--muted); margin-bottom:12px; }}
+  .grid-2 {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; }}
+  .bar-row {{ display:grid; grid-template-columns:200px 1fr 78px; gap:10px; align-items:center; margin-bottom:7px; font-size:12.5px; }}
+  .bar-track {{ background:#f1f5f9; border-radius:6px; height:14px; overflow:hidden; }}
+  .bar-fill {{ height:100%; border-radius:6px; }}
+  .bar-val {{ text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }}
+  .filters {{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid var(--border); }}
+  input, select {{ border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; font-size:12.5px; background:#fff; }}
+  input {{ min-width:230px; flex:1; max-width:360px; }}
+  .twrap {{ overflow-x:auto; border:1px solid var(--border); border-radius:8px; }}
+  table {{ width:100%; border-collapse:collapse; font-size:12.5px; }}
+  th {{ background:#003459; color:#fff; text-align:left; padding:9px 10px; white-space:nowrap; }}
+  th.num, td.num {{ text-align:right; font-variant-numeric:tabular-nums; }}
+  td {{ padding:8px 10px; border-bottom:1px solid var(--border); }}
+  tbody tr:nth-child(even) {{ background:#f8fafc; }}
+  tr.tot td {{ background:#dcebff; font-weight:800; color:#003459; border-top:2px solid var(--ku-blue); }}
+  .pill {{ display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:#dbeafe; color:#1e40af; }}
+  .callout {{ background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid var(--ku-blue); border-radius:8px; padding:12px 15px; margin-bottom:16px; font-size:13px; color:#1e3a8a; }}
+  .footer {{ text-align:center; font-size:12px; color:var(--muted); margin:20px 0 10px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">University of Kansas Libraries · International Collections Analysis &amp; Budget Tool (ICABT)</div>
+    <h1>🌐 International Electronic Holdings &amp; Central E-Resource Support</h1>
+    <div class="hero-sub">Standalone Shareable Dashboard · Snapshot: {ts} · Live FOLIO eHoldings (EBSCO KB) + Orders/Invoices + ERM Licenses &amp; Agreements</div>
+  </div>
+  <div class="tabs" id="tabBar"></div>
+  <div id="app"></div>
+  <div class="footer">Generated by KU Libraries ICABT · Standalone offline HTML dashboard (no server or FOLIO login required to view).</div>
+</div>
+<script>
+const DATA = {data_json};
+let curTab = "overview", q = "", reg = "ALL";
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmtI = n => Math.round(Number(n||0)).toLocaleString("en-US");
+const fmtU = n => "$"+Number(n||0).toLocaleString("en-US",{{minimumFractionDigits:2,maximumFractionDigits:2}});
+const barList = (pairs, color, suf) => {{
+  const m = Math.max(...pairs.map(p=>p[1]), 1);
+  return pairs.map(([l,v])=>`<div class="bar-row"><div title="${{esc(l)}}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">${{esc(l)}}</div><div class="bar-track"><div class="bar-fill" style="width:${{Math.max(2,Math.round(v/m*100))}}%;background:${{color}}"></div></div><div class="bar-val">${{fmtI(v)}}${{suf}}</div></div>`).join("");
+}};
+function renderTabs() {{
+  const k = DATA.kpis;
+  const defs = [
+    ["overview","📊 Regional Overview"],
+    ["packages",`📦 eHoldings Packages (${{fmtI(k.ehIntlPackages)}})`],
+    ["central",`🏛️ Central-Fund Intl Orders (${{fmtI(k.centralIntlPols)}})`],
+    ["subject",`💳 Subject-Fund E-Orders (${{fmtI(k.subjIntlEPols)}})`],
+    ["erm",`📜 ERM Licenses & Agreements (${{fmtI(k.ermIntlLicenses+k.ermIntlAgreements)}})`],
+  ];
+  document.getElementById("tabBar").innerHTML = defs.map(([id,lbl])=>`<button class="tab ${{curTab===id?"active":""}}" onclick="curTab='${{id}}';q='';reg='ALL';render()">${{lbl}}</button>`).join("");
+}}
+function filterBar() {{
+  return `<div class="filters"><input placeholder="Search title, vendor, provider, or ID..." value="${{esc(q)}}" oninput="q=this.value;renderBody()" /><select onchange="reg=this.value;renderBody()"><option value="ALL">All World Regions</option>${{DATA.regions.map(r=>`<option value="${{esc(r)}}" ${{reg===r?"selected":""}}>${{esc(r)}}</option>`).join("")}}</select></div>`;
+}}
+function renderBody() {{
+  const k = DATA.kpis, app = document.getElementById("app");
+  if (curTab === "overview") {{
+    const rows = DATA.regions_summary.map(r=>`<tr><td><strong>${{esc(r.region)}}</strong></td><td class="num"><strong>${{fmtI(r.ehPackages)}}</strong></td><td class="num">${{fmtI(r.ehTitles)}}</td><td class="num">${{fmtI(r.subjPols)}}</td><td class="num">${{fmtI(r.centralPols)}}</td><td class="num">${{fmtU(r.centralFy27Paid)}}</td><td class="num">${{fmtU(r.centralFy27Pending+r.subjFy27Pending)}}</td><td class="num">${{r.licenses}} / ${{r.agreements}}</td></tr>`).join("");
+    const cfRows = DATA.central_funds_context.map(c=>`<tr><td><strong>${{esc(c.code)}}</strong></td><td>${{esc(c.name)}}</td><td class="num">${{fmtU(c.allocated)}}</td><td class="num">${{fmtI(c.totalPols)}}</td><td class="num"><strong>${{fmtI(c.intlPols)}}</strong></td><td style="font-size:11.5px;color:#475569">${{esc(c.note)}}</td></tr>`).join("");
+    app.innerHTML = `
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-lbl">Intl eHoldings Packages</div><div class="kpi-val">${{fmtI(k.ehIntlPackages)}}</div><div class="kpi-sub">of ${{fmtI(k.ehTotalPackages)}} KU KB packages</div></div>
+        <div class="kpi"><div class="kpi-lbl">Intl Selected E-Titles</div><div class="kpi-val">${{fmtI(k.ehIntlTitles)}}</div><div class="kpi-sub">KU total: ${{fmtI(k.ehTotalTitlesExclPrint)}} (excl. print link-resolver)</div></div>
+        <div class="kpi"><div class="kpi-lbl">Central-Fund Intl Orders</div><div class="kpi-val">${{fmtI(k.centralIntlPols)}}</div><div class="kpi-sub">DBASE · JRNLPKG · STREAM · GENPER</div></div>
+        <div class="kpi"><div class="kpi-lbl">Subject-Fund E-Orders</div><div class="kpi-val">${{fmtI(k.subjIntlEPols)}}</div><div class="kpi-sub">Inside 9-area budgets</div></div>
+        <div class="kpi"><div class="kpi-lbl">FY27 Central Intl Paid</div><div class="kpi-val">${{fmtU(k.centralFy27Paid)}}</div><div class="kpi-sub">+ ${{fmtU(k.centralFy27Pending)}} pending</div></div>
+        <div class="kpi"><div class="kpi-lbl">ERM Licenses / Agrmts</div><div class="kpi-val">${{k.ermIntlLicenses}} / ${{k.ermIntlAgreements}}</div><div class="kpi-sub">Active &amp; historical contracts</div></div>
+      </div>
+      <div class="callout"><strong>FOLIO Architecture Note:</strong> KU's subscribed electronic collections are administered via <strong>EBSCO Knowledge Base (FOLIO eHoldings)</strong> rather than FOLIO Inventory. KU launched FOLIO at the start of FY2027 (July 2026); annual central databases whose FY27 renewal invoices have not yet posted show $0.00 YTD Paid. COUNTER usage statistics are not installed in KU's FOLIO and remain in EBSCOadmin / vendor portals.</div>
+      <div class="card"><h2>International Electronic Resources by World Region</h2><div class="twrap"><table><thead><tr><th>World Region</th><th class="num">eHoldings Pkgs</th><th class="num">Selected Titles</th><th class="num">Subj. E-POs</th><th class="num">Central Intl POs</th><th class="num">Central FY27 Paid</th><th class="num">FY27 Pending</th><th class="num">Lic / Agrmt</th></tr></thead><tbody>${{rows}}<tr class="tot"><td>TOTAL</td><td class="num">${{fmtI(k.ehIntlPackages)}}</td><td class="num">${{fmtI(k.ehIntlTitles)}}</td><td class="num">${{fmtI(k.subjIntlEPols)}}</td><td class="num">${{fmtI(k.centralIntlPols)}}</td><td class="num">${{fmtU(k.centralFy27Paid)}}</td><td class="num">${{fmtU(k.centralFy27Pending+k.subjFy27Pending)}}</td><td class="num">${{k.ermIntlLicenses}} / ${{k.ermIntlAgreements}}</td></tr></tbody></table></div></div>
+      <div class="grid-2">
+        <div class="card"><h2>Selected eHoldings Packages by Region</h2>${{barList(DATA.regions_summary.filter(r=>r.ehPackages>0).map(r=>[r.region,r.ehPackages]),"#0051ba"," pkgs")}}</div>
+        <div class="card"><h2>Content Types Across Intl Packages</h2>${{barList(DATA.content_types.map(c=>[c.contentType,c.packages]),"#0369a1"," pkgs")}}</div>
+      </div>
+      <div class="card"><h2>KU Central E-Resource Funds Context (FY2027)</h2><div class="twrap"><table><thead><tr><th>Fund</th><th>Fund Name</th><th class="num">FY27 Allocated</th><th class="num">Total POs</th><th class="num">Intl POs</th><th>Notes</th></tr></thead><tbody>${{cfRows}}</tbody></table></div></div>`;
+  }} else if (curTab === "packages") {{
+    const ql = q.toLowerCase();
+    const list = DATA.eholdings_intl.filter(p=>(reg==="ALL"||p.region===reg)&&(!ql||`${{p.name}} ${{p.provider}} ${{p.region}}`.toLowerCase().includes(ql)));
+    app.innerHTML = `<div class="card"><h2>eHoldings International Packages (${{fmtI(list.length)}})</h2>${{filterBar()}}<div class="twrap"><table><thead><tr><th>World Region</th><th>Package Name</th><th>Provider</th><th>Type</th><th class="num">Selected</th><th class="num">KB Total</th></tr></thead><tbody>${{list.map(p=>`<tr><td>${{esc(p.region)}}</td><td><strong>${{esc(p.name)}}</strong></td><td>${{esc(p.provider)}}</td><td><span class="pill">${{esc(p.contentType)}}</span></td><td class="num"><strong>${{fmtI(p.selectedCount)}}</strong></td><td class="num">${{fmtI(p.titleCount)}}</td></tr>`).join("")}}</tbody></table></div></div>`;
+  }} else if (curTab === "central") {{
+    const ql = q.toLowerCase();
+    const list = DATA.central_intl_orders.filter(o=>(reg==="ALL"||o.region===reg)&&(!ql||`${{o.title}} ${{o.vendor}} ${{o.fund}} ${{o.region}}`.toLowerCase().includes(ql)));
+    app.innerHTML = `<div class="card"><h2>Centrally Funded International E-Resources (${{fmtI(list.length)}})</h2>${{filterBar()}}<div class="twrap"><table><thead><tr><th>World Region</th><th>Fund</th><th>PO Line</th><th>Title / Database</th><th>Vendor</th><th class="num">FY27 Paid</th><th class="num">FY27 Pending</th></tr></thead><tbody>${{list.map(o=>`<tr><td>${{esc(o.region)}}</td><td><span class="pill">${{esc(o.fund)}}</span></td><td style="font-family:monospace">${{esc(o.poLineNumber)}}</td><td><strong>${{esc(o.title)}}</strong></td><td>${{esc(o.vendor||"—")}}</td><td class="num">${{fmtU(o.fy27Paid)}}</td><td class="num">${{fmtU(o.fy27Pending)}}</td></tr>`).join("")}}</tbody></table></div></div>`;
+  }} else if (curTab === "subject") {{
+    const ql = q.toLowerCase();
+    const list = DATA.subject_e_orders.filter(o=>(reg==="ALL"||o.region===reg)&&(!ql||`${{o.title}} ${{o.vendor}} ${{o.fund}} ${{o.region}}`.toLowerCase().includes(ql)));
+    app.innerHTML = `<div class="card"><h2>International Subject-Fund Electronic &amp; P/E Mix Orders (${{fmtI(list.length)}})</h2>${{filterBar()}}<div class="twrap"><table><thead><tr><th>World Region</th><th>Fund</th><th>PO Line</th><th>Title / Package</th><th>Format</th><th>Vendor</th><th class="num">FY27 Paid</th><th class="num">FY27 Pending</th></tr></thead><tbody>${{list.map(o=>`<tr><td>${{esc(o.region)}}</td><td><span class="pill">${{esc(o.fund)}}</span></td><td style="font-family:monospace">${{esc(o.poLineNumber)}}</td><td><strong>${{esc(o.title)}}</strong></td><td>${{esc(o.orderFormat)}}</td><td>${{esc(o.vendor||"—")}}</td><td class="num">${{fmtU(o.fy27Paid)}}</td><td class="num">${{fmtU(o.fy27Pending)}}</td></tr>`).join("")}}</tbody></table></div></div>`;
+  }} else if (curTab === "erm") {{
+    const ql = q.toLowerCase();
+    const list = DATA.erm_intl.filter(x=>(reg==="ALL"||x.region===reg)&&(!ql||`${{x.name}} ${{x.orgs}} ${{x.region}}`.toLowerCase().includes(ql)));
+    app.innerHTML = `<div class="card"><h2>FOLIO ERM — International Licenses &amp; Agreements (${{fmtI(list.length)}})</h2>${{filterBar()}}<div class="twrap"><table><thead><tr><th>Module</th><th>World Region</th><th>Name</th><th>Status</th><th>Term</th><th>Vendor / Consortium</th></tr></thead><tbody>${{list.map(x=>`<tr><td><span class="pill">${{esc(x.module)}}</span></td><td>${{esc(x.region)}}</td><td><strong>${{esc(x.name)}}</strong></td><td>${{esc(x.status||"—")}}</td><td>${{esc(x.startDate||"—")}} → ${{esc(x.endDate||"Open")}}</td><td>${{esc(x.orgs||"—")}}</td></tr>`).join("")}}</tbody></table></div></div>`;
+  }}
+}}
+function render() {{ renderTabs(); renderBody(); }}
+render();
+</script>
+</body>
+</html>"""
+    with open(EXPORT_HTML_FILE, "w", encoding="utf-8") as f:
+        f.write(html)
+    date_sfx = f"_{time.strftime('%Y-%m-%d')}" if include_date else ""
+    fname = f"KU_International_EResources_Dashboard{date_sfx}.html"
+    return EXPORT_HTML_FILE, fname, "text/html; charset=utf-8"
+
+
+# ---------------------------------------------------------------------------
+# KU-BRANDED MULTI-PAGE EXECUTIVE PDF REPORT (via Headless Chrome / Edge)
+# ---------------------------------------------------------------------------
+def _build_pdf_report_html(master):
+    k = master["kpis"]
+    ts = _html_esc(master.get("generated_at") or time.strftime("%Y-%m-%d"))
+    regs = master["regions_summary"]
+    cfunds = master["central_funds_context"]
+    eh_intl = master["eholdings_intl"]
+    cent_intl = master["central_intl_orders"]
+    erm_intl = master["erm_intl"]
+    subj_e = master["subject_e_orders"]
+
+    def usd(v):
+        return f"${float(v or 0):,.2f}"
+
+    reg_rows = "".join(
+        f"<tr><td><strong>{_html_esc(r['region'])}</strong></td>"
+        f"<td class='num'>{r['ehPackages']:,}</td><td class='num'>{r['ehTitles']:,}</td>"
+        f"<td class='num'>{r['subjPols']:,}</td><td class='num'>{r['centralPols']:,}</td>"
+        f"<td class='num'>{usd(r['centralFy27Paid'])}</td>"
+        f"<td class='num'>{usd(r['centralFy27Pending'] + r['subjFy27Pending'])}</td>"
+        f"<td class='num'>{r['licenses']} / {r['agreements']}</td></tr>"
+        for r in regs
+    )
+
+    max_pkgs = max((r["ehPackages"] for r in regs), default=1) or 1
+    bar_rows = "".join(
+        f"<div class='bar-row'><div class='bar-lbl'>{_html_esc(r['region'])}</div>"
+        f"<div class='bar-track'><div class='bar-fill' style='width:{max(3, int(r['ehPackages']/max_pkgs*100))}%'></div></div>"
+        f"<div class='bar-val'>{r['ehPackages']} pkgs ({r['ehTitles']:,})</div></div>"
+        for r in regs if r["ehPackages"] > 0
+    )
+
+    # Top packages grouped by region (top 8 per region for concise executive PDF)
+    pkg_sections = []
+    for r in regs:
+        r_pkgs = [p for p in eh_intl if p["region"] == r["region"]]
+        if not r_pkgs:
+            continue
+        top = r_pkgs[:8]
+        extra = len(r_pkgs) - len(top)
+        trows = "".join(
+            f"<tr><td><strong>{_html_esc(p['name'])}</strong></td><td>{_html_esc(p['provider'])}</td>"
+            f"<td>{_html_esc(p['contentType'])}</td><td class='num'>{p['selectedCount']:,}</td><td class='num'>{p['titleCount']:,}</td></tr>"
+            for p in top
+        )
+        more_note = f"<div class='muted'>+ {extra} additional packages in full Excel workbook / ICABT Tab 5.</div>" if extra > 0 else ""
+        pkg_sections.append(
+            f"<div class='reg-block'><h3>{_html_esc(r['region'])} — {len(r_pkgs)} Packages ({r['ehTitles']:,} Selected Titles)</h3>"
+            f"<table><thead><tr><th>Package Name</th><th>Provider</th><th>Content Type</th><th class='num'>Selected</th><th class='num'>KB Total</th></tr></thead>"
+            f"<tbody>{trows}</tbody></table>{more_note}</div>"
+        )
+
+    cf_rows = "".join(
+        f"<tr><td><strong>{_html_esc(c['code'])}</strong></td><td>{_html_esc(c['name'])}</td>"
+        f"<td class='num'>{usd(c['allocated'])}</td><td class='num'>{c['totalPols']:,}</td>"
+        f"<td class='num'><strong>{c['intlPols']:,}</strong></td><td class='small'>{_html_esc(c['note'])}</td></tr>"
+        for c in cfunds
+    )
+
+    cent_rows = "".join(
+        f"<tr><td>{_html_esc(o['region'])}</td><td><strong>{_html_esc(o['fund'])}</strong></td>"
+        f"<td>{_html_esc(o['title'])}</td><td>{_html_esc(o['vendor'] or '—')}</td>"
+        f"<td class='num'>{usd(o['fy27Paid'])}</td><td class='num'>{usd(o['fy27Pending'])}</td></tr>"
+        for o in cent_intl
+    )
+
+    erm_rows = "".join(
+        f"<tr><td><strong>{_html_esc(x['module'])}</strong></td><td>{_html_esc(x['region'])}</td>"
+        f"<td>{_html_esc(x['name'])}</td><td>{_html_esc(x['status'] or '—')}</td>"
+        f"<td>{_html_esc(x['startDate'] or '—')} → {_html_esc(x['endDate'] or 'Open')}</td>"
+        f"<td>{_html_esc(x['orgs'] or '—')}</td></tr>"
+        for x in erm_intl
+    )
+
+    # Subject-fund E-Orders summary by fund
+    by_fund = defaultdict(lambda: {"cnt": 0, "paid": 0.0, "pend": 0.0, "region": ""})
+    for o in subj_e:
+        bf = by_fund[o["fund"]]
+        bf["cnt"] += 1
+        bf["paid"] += o["fy27Paid"]
+        bf["pend"] += o["fy27Pending"]
+        if not bf["region"]:
+            bf["region"] = o["region"]
+    subj_fund_rows = "".join(
+        f"<tr><td><strong>{_html_esc(fc)}</strong></td><td>{_html_esc(v['region'])}</td>"
+        f"<td class='num'>{v['cnt']}</td><td class='num'>{usd(v['paid'])}</td><td class='num'>{usd(v['pend'])}</td></tr>"
+        for fc, v in sorted(by_fund.items())
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>KU Libraries — International Electronic Resources FOLIO Report</title>
+<style>
+  @page {{ size: letter landscape; margin: 0.45in 0.5in; }}
+  * {{ box-sizing:border-box; }}
+  body {{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:#1e293b; font-size:9.5pt; line-height:1.38; margin:0; }}
+  .banner {{ background:linear-gradient(135deg,#003478 0%,#0051ba 62%,#0369a1 100%); color:#fff; padding:16px 20px; border-radius:8px; margin-bottom:14px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  .kicker {{ font-size:8pt; text-transform:uppercase; letter-spacing:.08em; color:#bae6fd; font-weight:700; }}
+  .banner h1 {{ margin:3px 0; font-size:17pt; font-weight:800; }}
+  .banner-sub {{ font-size:9pt; color:#dbeafe; }}
+  .kpis {{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-bottom:12px; }}
+  .kpi {{ border:1px solid #cbd5e1; border-top:3px solid #0051ba; border-radius:6px; padding:8px 10px; background:#f8fafc; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  .kpi-l {{ font-size:7pt; text-transform:uppercase; font-weight:700; color:#64748b; }}
+  .kpi-v {{ font-size:14pt; font-weight:800; color:#003478; margin:2px 0; }}
+  .kpi-s {{ font-size:7pt; color:#64748b; }}
+  .callout {{ background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #0051ba; border-radius:6px; padding:9px 12px; margin-bottom:12px; font-size:8.5pt; color:#1e3a8a; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  h2 {{ font-size:12pt; font-weight:800; color:#003478; border-bottom:2px solid #0051ba; padding-bottom:3px; margin:14px 0 8px; page-break-after:avoid; }}
+  h3 {{ font-size:10pt; font-weight:800; color:#0f172a; margin:10px 0 5px; page-break-after:avoid; }}
+  table {{ width:100%; border-collapse:collapse; font-size:8pt; margin-bottom:10px; }}
+  th {{ background:#003459; color:#fff; text-align:left; padding:5px 7px; font-weight:700; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  th.num, td.num {{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }}
+  td {{ padding:4.5px 7px; border-bottom:1px solid #e2e8f0; vertical-align:top; }}
+  tbody tr:nth-child(even) {{ background:#f8fafc; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  tr.tot td {{ background:#dcebff !important; font-weight:800; color:#003459; border-top:1.5px solid #0051ba; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  .bar-row {{ display:grid; grid-template-columns:185px 1fr 130px; gap:8px; align-items:center; margin-bottom:5px; font-size:8.5pt; }}
+  .bar-lbl {{ font-weight:600; }}
+  .bar-track {{ background:#e2e8f0; height:11px; border-radius:4px; overflow:hidden; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  .bar-fill {{ height:100%; background:#0051ba; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
+  .bar-val {{ text-align:right; font-weight:700; font-size:8pt; }}
+  .page-break {{ page-break-before:always; }}
+  .reg-block {{ break-inside:avoid; margin-bottom:10px; }}
+  .muted {{ font-size:7.5pt; color:#64748b; font-style:italic; margin-bottom:6px; }}
+  .small {{ font-size:7.5pt; color:#475569; }}
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="kicker">University of Kansas Libraries · International Collections Analysis &amp; Budget Tool (ICABT)</div>
+    <h1>International Electronic Resources &amp; Central Support Report</h1>
+    <div class="banner-sub">Live FOLIO Audit: eHoldings (EBSCO KB) · Orders &amp; FY2027 Invoices · ERM Licenses &amp; Agreements · Generated {ts}</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-l">Intl eHoldings Pkgs</div><div class="kpi-v">{k['ehIntlPackages']:,}</div><div class="kpi-s">of {k['ehTotalPackages']:,} total KU KB pkgs</div></div>
+    <div class="kpi"><div class="kpi-l">Intl Selected Titles</div><div class="kpi-v">{k['ehIntlTitles']:,}</div><div class="kpi-s">KU total: {k['ehTotalTitlesExclPrint']:,}</div></div>
+    <div class="kpi"><div class="kpi-l">Central Intl POs</div><div class="kpi-v">{k['centralIntlPols']:,}</div><div class="kpi-s">DBASE · JRNLPKG · STREAM · GENPER</div></div>
+    <div class="kpi"><div class="kpi-l">Subject E-POs</div><div class="kpi-v">{k['subjIntlEPols']:,}</div><div class="kpi-s">Included in 9-area budgets</div></div>
+    <div class="kpi"><div class="kpi-l">FY27 Central Paid</div><div class="kpi-v">{usd(k['centralFy27Paid'])}</div><div class="kpi-s">+ {usd(k['centralFy27Pending'])} pending</div></div>
+    <div class="kpi"><div class="kpi-l">ERM Contracts</div><div class="kpi-v">{k['ermIntlLicenses']} / {k['ermIntlAgreements']}</div><div class="kpi-s">Licenses / Agreements</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>Executive Context &amp; Methodology:</strong> KU Libraries administers subscribed e-resources in EBSCO Knowledge Base (exposed inside FOLIO's <code>eHoldings</code> module and feeding EDS) rather than FOLIO Inventory. KU's 123,389-title <em>KU Libraries Print Holdings</em> link-resolver custom package is excluded from e-resource title totals. Financial figures reflect FY2027 FOLIO invoices (Cancelled invoices strictly excluded); because KU launched FOLIO in July 2026 (FY2027), annual databases awaiting FY27 invoicing show $0.00 YTD Paid. COUNTER usage statistics remain in EBSCOadmin / vendor portals (FOLIO eUsage not installed).
+  </div>
+
+  <h2>1. International Electronic Resources by World Region</h2>
+  <table>
+    <thead><tr><th>World Region / Collection Area</th><th class="num">eHoldings Pkgs</th><th class="num">Selected Titles</th><th class="num">Subject E-POs</th><th class="num">Central Intl POs</th><th class="num">Central FY27 Paid</th><th class="num">FY27 Pending</th><th class="num">Lic / Agrmt</th></tr></thead>
+    <tbody>
+      {reg_rows}
+      <tr class="tot"><td>TOTAL INTERNATIONAL E-RESOURCES</td><td class="num">{k['ehIntlPackages']:,}</td><td class="num">{k['ehIntlTitles']:,}</td><td class="num">{k['subjIntlEPols']:,}</td><td class="num">{k['centralIntlPols']:,}</td><td class="num">{usd(k['centralFy27Paid'])}</td><td class="num">{usd(k['centralFy27Pending'] + k['subjFy27Pending'])}</td><td class="num">{k['ermIntlLicenses']} / {k['ermIntlAgreements']}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Selected eHoldings Packages Distribution</h2>
+  {bar_rows}
+
+  <div class="page-break"></div>
+  <h2>3. Flagship International eHoldings Packages by Region (Top 8 per Region)</h2>
+  {"".join(pkg_sections)}
+
+  <div class="page-break"></div>
+  <h2>4. KU Central E-Resource Funds Context (Excluded from 9-Area Budget Totals)</h2>
+  <table>
+    <thead><tr><th>Fund</th><th>Fund Name</th><th class="num">FY27 Allocated</th><th class="num">Total POs</th><th class="num">Intl POs</th><th>Institutional Role</th></tr></thead>
+    <tbody>{cf_rows}</tbody>
+  </table>
+
+  <h2>5. Centrally Funded International E-Resource Orders ({len(cent_intl)} PO Lines)</h2>
+  <table>
+    <thead><tr><th>World Region</th><th>Fund</th><th>Title / Database</th><th>Vendor</th><th class="num">FY27 Paid</th><th class="num">FY27 Pending</th></tr></thead>
+    <tbody>{cent_rows}</tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2>6. Subject-Fund Electronic &amp; P/E Mix Subscriptions Summary ({len(subj_e)} PO Lines Across Intl Funds)</h2>
+  <div class="muted">Already accounted for inside Tab 4's 9-Area Budget Analysis totals (shown here for format visibility without double-counting).</div>
+  <table>
+    <thead><tr><th>Fund Code</th><th>Primary Region</th><th class="num">Electronic / P-E Mix PO Lines</th><th class="num">FY27 Paid</th><th class="num">FY27 Pending</th></tr></thead>
+    <tbody>{subj_fund_rows}</tbody>
+  </table>
+
+  <h2>7. FOLIO ERM — International Licenses &amp; Agreements ({len(erm_intl)} Records)</h2>
+  <table>
+    <thead><tr><th>Module</th><th>World Region</th><th>License / Agreement Name</th><th>Status</th><th>Term Dates</th><th>Vendor / Consortium</th></tr></thead>
+    <tbody>{erm_rows}</tbody>
+  </table>
+</body>
+</html>"""
+
+
+def export_pdf_report(include_date=True):
+    """Render KU-branded executive PDF report via headless Chrome/Edge (same engine as Tab 4)."""
+    import shutil
+    import subprocess
+    import tempfile
+    import budget_engine
+
+    master = get_eresources_payload()
+    html = _build_pdf_report_html(master)
+    with open(EXPORT_PDF_HTML_FILE, "w", encoding="utf-8") as f:
+        f.write(html)
+
+    browser = budget_engine._find_headless_browser()
+    if not browser:
+        raise RuntimeError("Google Chrome or Microsoft Edge is required to compile the PDF report.")
+
+    profile_dir = os.path.join(tempfile.gettempdir(), "cprofile_icabt_eres_pdf")
+    try:
+        res = subprocess.run(
+            [
+                browser, "--headless", "--disable-gpu", "--no-sandbox",
+                "--no-pdf-header-footer", f"--user-data-dir={profile_dir}",
+                f"--print-to-pdf={EXPORT_PDF_FILE}", EXPORT_PDF_HTML_FILE,
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=45,
+        )
+        if not os.path.exists(EXPORT_PDF_FILE) or os.path.getsize(EXPORT_PDF_FILE) == 0:
+            err = res.stderr.decode("utf-8", errors="replace")[:250]
+            raise RuntimeError(f"Headless PDF compilation failed: {err}")
+    finally:
+        shutil.rmtree(profile_dir, ignore_errors=True)
+
+    date_sfx = f"_{time.strftime('%Y-%m-%d')}" if include_date else ""
+    fname = f"KU_International_EResources_FOLIO_Report{date_sfx}.pdf"
+    return EXPORT_PDF_FILE, fname, "application/pdf"
+
+
+def get_export_file(kind, include_date=True):
+    kind = (kind or "").strip().lower()
+    if kind == "xlsx":
+        fpath, fname, mime = export_excel_workbook()
+        if not include_date:
+            fname = "KU_International_EResources_FOLIO_Audit.xlsx"
+        return fpath, fname, mime
+    if kind == "html":
+        return export_shareable_html(include_date=include_date)
+    if kind == "pdf":
+        return export_pdf_report(include_date=include_date)
+    return None, None, None
+
+
+def publish_to_folder(publish_folder=None, publish_files=None, publish_web_url=None, include_date=None):
+    """Publish selected Tab 5 deliverables (HTML, PDF, Excel) to the shared OneDrive/local synced folder."""
+    import shutil
+    from datetime import datetime
+    import budget_engine
+
+    settings = budget_engine.save_publish_settings(
+        publish_folder=publish_folder if publish_folder is not None else None,
+        publish_web_url=publish_web_url if publish_web_url is not None else None,
+        publish_files=publish_files if publish_files is not None else None,
+        include_date=include_date if include_date is not None else None,
+    )
+    target = os.path.expanduser(settings.get("publish_folder") or "")
+    if not target:
+        return False, "Please enter a local synced folder path (e.g., your OneDrive or Dropbox folder) first.", None
+    if not os.path.isdir(target):
+        return False, f"Folder not found on this computer: {target}", None
+
+    selected = settings.get("publish_files") or ["html", "pdf", "xlsx"]
+    use_date = settings.get("include_date", True)
+    copied = []
+    skipped = []
+    for kind in selected:
+        try:
+            fpath, out_name, _ = get_export_file(kind, include_date=use_date)
+            if fpath and os.path.exists(fpath):
+                dest = os.path.join(target, out_name)
+                shutil.copy2(fpath, dest)
+                copied.append({"kind": kind, "filename": out_name, "size_bytes": os.path.getsize(dest)})
+            else:
+                skipped.append(kind)
+        except Exception:
+            skipped.append(kind)
+
+    if not copied:
+        return False, "No export files could be generated for publishing.", None
+
+    ts = datetime.now().strftime("%b %d, %Y at %I:%M %p").replace(" 0", " ")
+    return True, f"Published {len(copied)} Electronic Resources file(s) to {target}", {
+        "target_folder": target,
+        "copied": copied,
+        "skipped": skipped,
+        "published_at": ts,
+        "publish_settings": budget_engine.get_publish_settings(),
+    }
 
 
 if __name__ == "__main__":

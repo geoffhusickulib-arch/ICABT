@@ -291,9 +291,13 @@ class ICATHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(res, status=st)
             return
 
-        elif path == "/api/eresources/export/xlsx":
+        elif path.startswith("/api/eresources/export/"):
+            kind = path.split("/api/eresources/export/", 1)[1].strip("/").lower()
             try:
-                fpath, fname, mime = eresources_engine.export_excel_workbook()
+                fpath, fname, mime = eresources_engine.get_export_file(kind, include_date=True)
+                if not fpath or not os.path.exists(fpath):
+                    self._send_json({"error": f"Unknown export format: '{kind}'"}, status=404)
+                    return
                 with open(fpath, "rb") as f:
                     data_bytes = f.read()
                 self.send_response(200)
@@ -410,6 +414,19 @@ class ICATHandler(http.server.BaseHTTPRequestHandler):
 
         if path == "/api/eresources/cancel":
             self._send_json({"status": "ok", "job": eresources_engine.cancel_job()})
+            return
+
+        if path == "/api/eresources/publish":
+            ok, msg, info = eresources_engine.publish_to_folder(
+                publish_folder=body.get("publish_folder"),
+                publish_files=body.get("publish_files"),
+                publish_web_url=body.get("publish_web_url"),
+                include_date=body.get("include_date"),
+            )
+            if ok:
+                self._send_json({"status": "ok", "message": msg, "result": info})
+            else:
+                self._send_json({"error": msg}, status=400)
             return
 
         if path == "/api/eresources/overrides":
