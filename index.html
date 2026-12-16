@@ -329,6 +329,9 @@
       <button id="tabBudgetBtn" class="tab-btn" onclick="switchMainTab('budget')">
         💰 4. Budget Analysis
       </button>
+      <button id="tabEresourcesBtn" class="tab-btn" onclick="switchMainTab('eresources')">
+        🌐 5. Electronic Holdings
+      </button>
     </div>
 
     <!-- ============================================================ -->
@@ -1739,6 +1742,11 @@
     <!-- Tab 4: Budget Analysis View (modularly rendered by budget_tab.js) -->
     <!-- ============================================================ -->
     <div id="tabBudgetView" style="display: none;"></div>
+
+    <!-- ============================================================ -->
+    <!-- Tab 5: Electronic Holdings View (modularly rendered by eresources_tab.js) -->
+    <!-- ============================================================ -->
+    <div id="tabEresourcesView" style="display: none;"></div>
 
     <!-- Dedicated Bottom Session Report & Reset Page Bar (visible across all 3 tabs) -->
     <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
@@ -5407,13 +5415,15 @@
       const btnAnalysis = document.getElementById('tabAnalysisBtn');
       const btnTitleVi = document.getElementById('tabTitleViBtn');
       const btnBudget = document.getElementById('tabBudgetBtn');
+      const btnEresources = document.getElementById('tabEresourcesBtn');
       const viewHarvester = document.getElementById('tabHarvesterView');
       const viewAnalysis = document.getElementById('tabAnalysisView');
       const viewTitleVi = document.getElementById('tabTitleViView');
       const viewBudget = document.getElementById('tabBudgetView');
+      const viewEresources = document.getElementById('tabEresourcesView');
 
-      [btnHarvester, btnAnalysis, btnTitleVi, btnBudget].forEach(b => { if (b) b.classList.remove('active'); });
-      [viewHarvester, viewAnalysis, viewTitleVi, viewBudget].forEach(v => { if (v) v.style.display = 'none'; });
+      [btnHarvester, btnAnalysis, btnTitleVi, btnBudget, btnEresources].forEach(b => { if (b) b.classList.remove('active'); });
+      [viewHarvester, viewAnalysis, viewTitleVi, viewBudget, viewEresources].forEach(v => { if (v) v.style.display = 'none'; });
 
       if (tabName === 'analysis') {
         if (btnAnalysis) btnAnalysis.classList.add('active');
@@ -5477,6 +5487,12 @@
         if (viewBudget) viewBudget.style.display = 'block';
         if (window.ICABTBudget && typeof window.ICABTBudget.onTabActivate === 'function') {
           window.ICABTBudget.onTabActivate();
+        }
+      } else if (tabName === 'eresources') {
+        if (btnEresources) btnEresources.classList.add('active');
+        if (viewEresources) viewEresources.style.display = 'block';
+        if (window.ICABTEresources && typeof window.ICABTEresources.onTabActivate === 'function') {
+          window.ICABTEresources.onTabActivate();
         }
       } else {
         if (btnHarvester) btnHarvester.classList.add('active');
@@ -9425,5 +9441,6 @@
     updateTitleViActiveCorpusDisplay();
   </script>
   <script src="/budget_tab.js"></script>
+  <script src="/eresources_tab.js"></script>
 </body>
 </html>

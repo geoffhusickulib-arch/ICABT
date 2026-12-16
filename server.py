@@ -36,6 +36,7 @@ import discipline_analyzer
 import worldcat_comparator
 import title_vi_generator
 import budget_engine
+import eresources_engine
 from config import load_config, save_config, parse_curl_snippet
 import zotero_export
 from zotero_export import (
@@ -253,6 +254,59 @@ class ICATHandler(http.server.BaseHTTPRequestHandler):
                 self.send_error(404, "budget_tab.js not found")
             return
 
+        elif path == "/eresources_tab.js":
+            js_path = os.path.join(BASE_DIR, "eresources_tab.js")
+            if os.path.exists(js_path):
+                with open(js_path, "rb") as f:
+                    content = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/javascript; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+                self.send_header("Content-Length", str(len(content)))
+                self.end_headers()
+                self.wfile.write(content)
+            else:
+                self.send_error(404, "eresources_tab.js not found")
+            return
+
+        elif path == "/api/eresources/data":
+            try:
+                self._send_json(eresources_engine.get_eresources_payload())
+            except Exception as e:
+                self._send_json({"error": str(e)}, status=500)
+            return
+
+        elif path == "/api/eresources/status":
+            self._send_json(eresources_engine.get_job_status())
+            return
+
+        elif path.startswith("/api/eresources/package/") and path.endswith("/titles"):
+            pkg_id = urllib.parse.unquote(path[len("/api/eresources/package/"):-len("/titles")].strip("/"))
+            qs = urllib.parse.parse_qs(parsed.query)
+            page = int((qs.get("page") or ["1"])[0])
+            count = int((qs.get("count") or ["100"])[0])
+            q = (qs.get("q") or [""])[0]
+            res = eresources_engine.fetch_package_titles(pkg_id, page=page, count=count, q=q)
+            st = 200 if res.get("status") == 200 else (res.get("status") if isinstance(res.get("status"), int) and 400 <= res.get("status") < 600 else 500)
+            self._send_json(res, status=st)
+            return
+
+        elif path == "/api/eresources/export/xlsx":
+            try:
+                fpath, fname, mime = eresources_engine.export_excel_workbook()
+                with open(fpath, "rb") as f:
+                    data_bytes = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", mime)
+                self.send_header("Content-Disposition", make_content_disposition(fname, "attachment"))
+                self.send_header("Content-Length", str(len(data_bytes)))
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(data_bytes)
+            except Exception as e:
+                self._send_json({"error": str(e)}, status=500)
+            return
+
         elif path == "/api/budget/data":
             try:
                 self._send_json(budget_engine.get_budget_payload())
@@ -348,6 +402,26 @@ class ICATHandler(http.server.BaseHTTPRequestHandler):
             body = json.loads(post_data.decode("utf-8")) if post_data else {}
         except Exception:
             body = {}
+
+        if path == "/api/eresources/refresh":
+            res = eresources_engine.start_refresh_job()
+            self._send_json(res, status=200 if res.get("started") else 409)
+            return
+
+        if path == "/api/eresources/cancel":
+            self._send_json({"status": "ok", "job": eresources_engine.cancel_job()})
+            return
+
+        if path == "/api/eresources/overrides":
+            try:
+                kind = (body.get("kind") or "").strip()
+                item_id = (body.get("id") or "").strip()
+                region = body.get("region")
+                res = eresources_engine.save_override(kind, item_id, region)
+                self._send_json(res)
+            except Exception as e:
+                self._send_json({"error": str(e)}, status=400)
+            return
 
         if path == "/api/budget/quick-refresh":
             fy = (body.get("fiscal_year") or "").strip()

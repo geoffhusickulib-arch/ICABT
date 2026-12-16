@@ -9,6 +9,7 @@
   let STYLE_INJECTED = false;
   let DATA = null;
   let META = null;
+  let ERES_DATA = null;
   let POLL_TIMER = null;
   let currentSliceForCSV = [];
   let currentSliceFilename = "ku_intl_budget_orders.csv";
@@ -25,6 +26,7 @@
     exPage: 1,
     showLogs: false,
     showPublish: false,
+    showCentralEOrders: false,
     busyQuick: false,
     busyPublish: false,
     bannerMsg: "",
@@ -579,6 +581,7 @@
     channel: ["Acquisition Channel", "Whether this order arrived via an Approval Plan, Firm Order, Ongoing/Committed subscription, or Exchange/Other."],
     lc: ["Library of Congress Class / Subclass", "LC classification pulled from the linked KU FOLIO Inventory Instance record (blank/dash indicates a brief order stub awaiting receipt cataloging)."],
     est_usd: ["Estimated Order Price (USD)", "Purchase Order Line estimated price normalized to USD using FOLIO's exchange rate (migrated ongoing subscriptions often show $0.00 until invoiced)."],
+    e_orders: ["Electronic / P-E Mix Orders (Already Included)", "Count (and share) of Electronic Resource & P/E Mix PO lines funded inside this area's own budget above (zero double-counting). Centrally funded DBASE/JRNLPKG/STREAM databases appear in the separate section below."],
   };
 
   function thTip(label, tipKey, extraClass) {
@@ -1086,6 +1089,8 @@
         const cm = getChannel(a.area_key);
         const av = pipe ? a.adjusted_available : a.available;
         const pct = pipe ? a.adjusted_pct_used : a.official_pct_used;
+        const eCnt = Number(a.elec_pols || 0);
+        const ePct = a.pol_count ? ((eCnt / a.pol_count) * 100).toFixed(0) : "0";
         return `<tr${av < 0 ? ' class="warn-row"' : ""}>
           <td class="bt-bold">${esc(a.area_name)}</td>
           <td class="num">${a.fund_count}</td>
@@ -1094,6 +1099,7 @@
           <td class="num">${fmtUSD(a.endowment)}</td>
           <td class="num bt-bold">${fmtUSD(a.totalFunding)}</td>
           <td class="num">${cm.planned_approval_share_pct > 0 ? cm.planned_approval_share_pct.toFixed(0) + "%" : "—"}</td>
+          <td class="num">${eCnt > 0 ? `${eCnt} <span class="bt-muted">(${ePct}%)</span>` : "—"}</td>
           <td class="num">${fmtUSD(a.expenditures + a.awaitingPayment)}</td>
           <td class="num">${fmtUSD(a.encumbered)}</td>
           <td class="num">${fmtUSD(a.open_invoice_net_new)}</td>
@@ -1171,6 +1177,7 @@
           <thead><tr>
             <th>Collection Area</th>${thTip("Funds", "funds", "num")}${thTip("State Subj.", "state_subj", "num")}${thTip("State Comm.", "state_comm", "num")}
             ${thTip("Endow.", "endow", "num")}${thTip("Net Funding", "net_funding", "num")}${thTip("Plan Appr. %", "plan_appr_pct", "num")}
+            ${thTip("E-Orders", "e_orders", "num")}
             ${thTip("Paid+Await", "paid_await", "num")}${thTip("Encumb.", "encumb", "num")}${thTip("Open Inv. (Net)", "open_inv_net", "num")}
             ${thTip(pipe ? "Adj. Avail." : "Official Avail.", pipe ? "adj_avail" : "off_avail", "num")}${thTip(pipe ? "Adj. %" : "Off. %", pipe ? "adj_pct" : "off_pct", "num")}
           </tr></thead>
@@ -1180,6 +1187,7 @@
               <td class="num">${fmtUSD(g.state_subject)}</td><td class="num">${fmtUSD(g.state_committed)}</td>
               <td class="num">${fmtUSD(g.endowment)}</td><td class="num">${fmtUSD(g.totalFunding)}</td>
               <td class="num">56%</td>
+              <td class="num">${fmtInt(g.elec_pols || 0)}</td>
               <td class="num">${fmtUSD(g.expenditures + g.awaitingPayment)}</td><td class="num">${fmtUSD(g.encumbered)}</td>
               <td class="num">${fmtUSD(g.open_invoice_net_new)}</td>
               <td class="num">${fmtUSD(pipe ? g.adjusted_available : g.available)}</td>
@@ -1216,6 +1224,8 @@
         </div>
       </div>
 
+      ${renderCentralEresourcesCard(g)}
+
       <div class="bt-grid-2">
         <div class="bt-card">
           <h3>Top 12 Coded Languages (All 9 Areas)</h3>
@@ -1229,6 +1239,131 @@
         </div>
       </div>
     `;
+  }
+
+  function renderCentralEresourcesCard(g) {
+    if (!ERES_DATA) {
+      return `<div class="bt-card">
+        <h3>🌐 Centrally Funded International E-Resources (Excluded from 9-Area Total)</h3>
+        <div class="bt-card-note">Loading central <code>DBASE</code> / <code>JRNLPKG</code> / <code>STREAM</code> / <code>GENPER</code> e-resources summary...</div>
+      </div>`;
+    }
+    const ek = ERES_DATA.kpis || {};
+    const regs = (ERES_DATA.regions_summary || []).filter((r) => r.centralPols > 0 || r.ehPackages > 0);
+    const cfunds = (ERES_DATA.central_funds_context || []).filter((c) => ["DBASE", "JRNLPKG", "STREAM", "GENPER"].includes(c.code));
+    const sharedTotalFunding = (DATA.shared_endowments || []).reduce((s, x) => s + Number(x.totalFunding || 0), 0);
+    const centralYtd = Number(ek.centralFy27Paid || 0) + Number(ek.centralFy27Pending || 0);
+
+    const regRows = regs
+      .map(
+        (r) => `<tr>
+          <td class="bt-bold">${esc(r.region)}</td>
+          <td class="num">${fmtInt(r.ehPackages)} <span class="bt-muted">(${fmtInt(r.ehTitles)})</span></td>
+          <td class="num bt-bold">${fmtInt(r.centralPols)}</td>
+          <td class="num">${fmtUSD(r.centralFy27Paid, true)}</td>
+          <td class="num">${fmtUSD(r.centralFy27Pending, true)}</td>
+          <td class="bt-muted">${esc((r.flagshipCentral || []).slice(0, 3).join("; ") || "—")}</td>
+        </tr>`
+      )
+      .join("");
+
+    const fundPills = cfunds
+      .map(
+        (c) => `<span class="bt-pill bt-pill-blue">${esc(c.code)}: ${fmtInt(c.intlPols)} intl / ${fmtInt(c.totalPols)} POs (${fmtUSD(c.allocated)} fund)</span>`
+      )
+      .join(" ");
+
+    let detailTable = "";
+    if (state.showCentralEOrders) {
+      const orders = ERES_DATA.central_intl_orders || [];
+      detailTable = `<div class="bt-table-wrap" style="margin-top:12px;max-height:360px;overflow-y:auto;">
+        <table class="bt-table">
+          <thead><tr>
+            <th>World Region</th><th>Central Fund</th><th>PO Line #</th><th>Title / Database</th><th>Vendor</th><th class="num">FY27 Paid</th><th class="num">FY27 Pending</th>
+          </tr></thead>
+          <tbody>
+            ${orders
+              .map(
+                (o) => `<tr>
+                  <td>${esc(o.region)}</td>
+                  <td class="bt-mono bt-bold">${esc(o.fund)}</td>
+                  <td class="bt-mono">${esc(o.poLineNumber)}</td>
+                  <td class="bt-bold">${esc(o.title)}</td>
+                  <td>${esc(o.vendor || "—")}</td>
+                  <td class="num">${fmtUSD(o.fy27Paid, true)}</td>
+                  <td class="num">${fmtUSD(o.fy27Pending, true)}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    return `<div class="bt-card" style="border-top:3px solid #0369a1;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;">🌐 Centrally Funded International E-Resources (Excluded from 9-Area Total)</h3>
+          <div class="bt-card-note" style="margin:3px 0 0 0;">
+            Major area-studies databases, e-journals, and streaming collections paid centrally from <code>DBASE</code>, <code>JRNLPKG</code>, <code>STREAM</code>, and <code>GENPER</code> rather than the 9 area budgets.
+            Because KU launched FOLIO in FY2027 (July 2026), annual renewals not yet invoiced in FY27 show <code>$0.00</code> YTD Paid.
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="bt-lookup-btn" style="padding:5px 10px;font-size:11.5px;" onclick="window.ICABTBudget.toggleCentralEOrders()">
+            ${state.showCentralEOrders ? "▲ Hide" : "▼ Show"} All ${fmtInt(ek.centralIntlPols)} Central Intl Order Lines
+          </button>
+          <button class="bt-lookup-btn" style="padding:5px 10px;font-size:11.5px;background:#0051ba;color:#ffffff;border-color:#0051ba;" onclick="if(typeof switchMainTab==='function') switchMainTab('eresources')">
+            🌐 Open Tab 5: Electronic Holdings &rarr;
+          </button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;">
+        <div>
+          <div class="bt-muted" style="font-weight:700;text-transform:uppercase;font-size:10.5px;">9-Area Budgets (Above)</div>
+          <div style="font-size:16px;font-weight:800;color:#003478;">${fmtUSD(g.totalFunding)}</div>
+          <div class="bt-muted">Includes ${fmtInt(g.elec_pols || 0)} subject-fund E-POs</div>
+        </div>
+        <div>
+          <div class="bt-muted" style="font-weight:700;text-transform:uppercase;font-size:10.5px;">+ Shared Endowments</div>
+          <div style="font-size:16px;font-weight:800;color:#0369a1;">${fmtUSD(sharedTotalFunding)}</div>
+          <div class="bt-muted">Constant, Griffith &amp; supporting funds</div>
+        </div>
+        <div>
+          <div class="bt-muted" style="font-weight:700;text-transform:uppercase;font-size:10.5px;">+ Central Intl E-Resources</div>
+          <div style="font-size:16px;font-weight:800;color:#059669;">${fmtInt(ek.centralIntlPols)} PO Lines · ${fmtUSD(centralYtd, true)}</div>
+          <div class="bt-muted">FY27 Paid (${fmtUSD(ek.centralFy27Paid, true)}) + Pending (${fmtUSD(ek.centralFy27Pending, true)}) · Cancelled excl.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">${fundPills}</div>
+
+      <div class="bt-table-wrap">
+        <table class="bt-table">
+          <thead><tr>
+            <th>World Region</th>
+            <th class="num">eHoldings Pkgs (Titles)</th>
+            <th class="num">Central Intl POs</th>
+            <th class="num">FY27 Paid</th>
+            <th class="num">FY27 Pending</th>
+            <th>Flagship Centrally Funded Databases / Platforms</th>
+          </tr></thead>
+          <tbody>
+            ${regRows}
+            <tr class="total-row">
+              <td>TOTAL CENTRALLY FUNDED INTL E-RESOURCES</td>
+              <td class="num">${fmtInt(ek.ehIntlPackages)} (${fmtInt(ek.ehIntlTitles)})</td>
+              <td class="num">${fmtInt(ek.centralIntlPols)}</td>
+              <td class="num">${fmtUSD(ek.centralFy27Paid, true)}</td>
+              <td class="num">${fmtUSD(ek.centralFy27Pending, true)}</td>
+              <td class="bt-muted">Tag or reclassify lines in Tab 5 &rarr; Central Databases Directory</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      ${detailTable}
+    </div>`;
   }
 
   function renderSplacSubTab(subKey, title, subtitle, noteHtml, fundCodesToShow) {
@@ -1796,7 +1931,18 @@
     }
   }
 
+  async function loadEresourcesForBudget() {
+    try {
+      const r = await fetch("/api/eresources/data");
+      if (r.ok) {
+        ERES_DATA = await r.json();
+        if (DATA) render();
+      }
+    } catch (e) {}
+  }
+
   async function loadBudgetData(silent) {
+    loadEresourcesForBudget();
     try {
       const resp = await fetch("/api/budget/data");
       const json = await resp.json();
@@ -2135,6 +2281,14 @@
     togglePublish: function () {
       state.showPublish = !state.showPublish;
       render();
+    },
+    toggleCentralEOrders: function () {
+      state.showCentralEOrders = !state.showCentralEOrders;
+      render();
+    },
+    refreshEresourcesPanel: function (newData) {
+      if (newData) ERES_DATA = newData;
+      if (DATA) render();
     },
     dismissBanner: function () {
       state.bannerMsg = "";
