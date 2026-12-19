@@ -1,0 +1,1253 @@
+[
+  {
+    "id": "indo_european",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "Indo-European (All Branches)",
+    "speakers": "~3.39B",
+    "collective": [
+      "ine",
+      "inc",
+      "ira",
+      "gem",
+      "roa",
+      "sla",
+      "bat",
+      "cel"
+    ],
+    "codes": [
+      "hin",
+      "ben",
+      "urd",
+      "mar",
+      "pan",
+      "guj",
+      "ori",
+      "asm",
+      "nep",
+      "sin",
+      "snd",
+      "kok",
+      "mai",
+      "bho",
+      "mag",
+      "awa",
+      "bra",
+      "doi",
+      "kas",
+      "div",
+      "rom",
+      "per",
+      "pus",
+      "kur",
+      "tgk",
+      "bal",
+      "oss",
+      "san",
+      "pli",
+      "pra",
+      "ave",
+      "peo",
+      "pal",
+      "sog",
+      "kho",
+      "inc",
+      "ira",
+      "eng",
+      "ger",
+      "dut",
+      "swe",
+      "dan",
+      "nor",
+      "nob",
+      "nno",
+      "afr",
+      "yid",
+      "ice",
+      "fao",
+      "ltz",
+      "fry",
+      "frr",
+      "frs",
+      "sco",
+      "nds",
+      "gsw",
+      "ang",
+      "enm",
+      "goh",
+      "gmh",
+      "dum",
+      "non",
+      "got",
+      "gem",
+      "spa",
+      "por",
+      "fre",
+      "ita",
+      "rum",
+      "cat",
+      "glg",
+      "oci",
+      "cos",
+      "srd",
+      "scn",
+      "nap",
+      "fur",
+      "lad",
+      "ast",
+      "arg",
+      "mwl",
+      "roh",
+      "wln",
+      "rup",
+      "lat",
+      "fro",
+      "frm",
+      "pro",
+      "roa",
+      "rus",
+      "pol",
+      "ukr",
+      "cze",
+      "slo",
+      "bul",
+      "hrv",
+      "srp",
+      "bos",
+      "slv",
+      "mac",
+      "bel",
+      "cnr",
+      "csb",
+      "hsb",
+      "dsb",
+      "wen",
+      "chu",
+      "scc",
+      "scr",
+      "sla",
+      "lit",
+      "lav",
+      "bat",
+      "gre",
+      "grc",
+      "alb",
+      "arm",
+      "gle",
+      "gla",
+      "wel",
+      "bre",
+      "cor",
+      "glv",
+      "sga",
+      "mga",
+      "cel",
+      "hit",
+      "ine"
+    ],
+    "note": "All Indo-European living, historical/extinct, and collective MARC 21 codes (OR search)."
+  },
+  {
+    "id": "ie_indo_iranian",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Indo-Iranian (Indic & Iranian)",
+    "speakers": "~1.5B+",
+    "collective": [
+      "inc",
+      "ira"
+    ],
+    "codes": [
+      "hin",
+      "ben",
+      "urd",
+      "mar",
+      "pan",
+      "guj",
+      "ori",
+      "asm",
+      "nep",
+      "sin",
+      "snd",
+      "kok",
+      "mai",
+      "bho",
+      "mag",
+      "awa",
+      "bra",
+      "doi",
+      "kas",
+      "div",
+      "rom",
+      "per",
+      "pus",
+      "kur",
+      "tgk",
+      "bal",
+      "oss",
+      "san",
+      "pli",
+      "pra",
+      "ave",
+      "peo",
+      "pal",
+      "sog",
+      "kho",
+      "inc",
+      "ira"
+    ],
+    "note": "Hindi, Bengali, Urdu, Persian, Pashto, Kurdish, Sanskrit, Pali, Avestan, Old Persian, Pahlavi, etc. + collectives inc, ira."
+  },
+  {
+    "id": "ie_germanic",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Germanic",
+    "speakers": "~1.5B total / ~515M native",
+    "collective": [
+      "gem"
+    ],
+    "codes": [
+      "eng",
+      "ger",
+      "dut",
+      "swe",
+      "dan",
+      "nor",
+      "nob",
+      "nno",
+      "afr",
+      "yid",
+      "ice",
+      "fao",
+      "ltz",
+      "fry",
+      "frr",
+      "frs",
+      "sco",
+      "nds",
+      "gsw",
+      "ang",
+      "enm",
+      "goh",
+      "gmh",
+      "dum",
+      "non",
+      "got",
+      "gem"
+    ],
+    "note": "English, German, Dutch, Scandinavian, Afrikaans, Yiddish, Icelandic (ice), Old/Middle English, Old/Middle High German, Old Norse, Gothic + collective gem."
+  },
+  {
+    "id": "ie_romance",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Romance / Italic",
+    "speakers": "~900M+",
+    "collective": [
+      "roa"
+    ],
+    "codes": [
+      "spa",
+      "por",
+      "fre",
+      "ita",
+      "rum",
+      "cat",
+      "glg",
+      "oci",
+      "cos",
+      "srd",
+      "scn",
+      "nap",
+      "fur",
+      "lad",
+      "ast",
+      "arg",
+      "mwl",
+      "roh",
+      "wln",
+      "rup",
+      "lat",
+      "fro",
+      "frm",
+      "pro",
+      "roa"
+    ],
+    "note": "Spanish, Portuguese, French, Italian, Romanian, Catalan, Latin, Old/Middle French, Old Provençal, etc. + collective roa."
+  },
+  {
+    "id": "ie_balto_slavic",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Balto-Slavic (Slavic + Baltic)",
+    "speakers": "~315M+",
+    "collective": [
+      "sla",
+      "bat"
+    ],
+    "codes": [
+      "rus",
+      "pol",
+      "ukr",
+      "cze",
+      "slo",
+      "bul",
+      "hrv",
+      "srp",
+      "bos",
+      "slv",
+      "mac",
+      "bel",
+      "cnr",
+      "csb",
+      "hsb",
+      "dsb",
+      "wen",
+      "chu",
+      "scc",
+      "scr",
+      "sla",
+      "lit",
+      "lav",
+      "bat"
+    ],
+    "note": "All Slavic & Baltic living, historical (Church Slavic, legacy scc/scr), and collective codes (sla, bat)."
+  },
+  {
+    "id": "ie_slavic",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Slavic (Living, Extinct & Collective)",
+    "speakers": "~310M+",
+    "collective": [
+      "sla",
+      "wen"
+    ],
+    "codes": [
+      "rus",
+      "pol",
+      "ukr",
+      "cze",
+      "slo",
+      "bul",
+      "hrv",
+      "srp",
+      "bos",
+      "slv",
+      "mac",
+      "bel",
+      "cnr",
+      "csb",
+      "hsb",
+      "dsb",
+      "wen",
+      "chu",
+      "scc",
+      "scr",
+      "sla"
+    ],
+    "note": "Russian, Polish, Ukrainian, Czech, Slovak, Bulgarian, Croatian, Serbian, Bosnian, Slovenian, Macedonian, Belarusian, Montenegrin, Kashubian, Sorbian, Church Slavic (chu), legacy scc/scr + collective sla."
+  },
+  {
+    "id": "ie_baltic",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Baltic",
+    "speakers": "~4.5M",
+    "collective": [
+      "bat"
+    ],
+    "codes": [
+      "lit",
+      "lav",
+      "bat"
+    ],
+    "note": "Lithuanian (lit), Latvian (lav), and collective Baltic (bat, incl. Old Prussian)."
+  },
+  {
+    "id": "ie_hellenic",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Hellenic (Greek)",
+    "speakers": "~13M",
+    "collective": [],
+    "codes": [
+      "gre",
+      "grc"
+    ],
+    "note": "Modern Greek (gre) and Ancient Greek (grc)."
+  },
+  {
+    "id": "ie_albanian",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Albanian",
+    "speakers": "~7.5M",
+    "collective": [],
+    "codes": [
+      "alb"
+    ],
+    "note": "Albanian (alb)."
+  },
+  {
+    "id": "ie_armenian",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Armenian",
+    "speakers": "~6.7M",
+    "collective": [],
+    "codes": [
+      "arm"
+    ],
+    "note": "Armenian (arm)."
+  },
+  {
+    "id": "ie_celtic",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Celtic",
+    "speakers": "~1.5M",
+    "collective": [
+      "cel"
+    ],
+    "codes": [
+      "gle",
+      "gla",
+      "wel",
+      "bre",
+      "cor",
+      "glv",
+      "sga",
+      "mga",
+      "cel"
+    ],
+    "note": "Irish (gle), Scottish Gaelic (gla), Welsh (wel), Breton (bre), Cornish (cor), Manx (glv), Old/Middle Irish (sga, mga) + collective cel."
+  },
+  {
+    "id": "ie_anatolian",
+    "group": "1. Indo-European (~3.39B speakers)",
+    "label": "↳ Anatolian (Extinct)",
+    "speakers": "Extinct",
+    "collective": [],
+    "codes": [
+      "hit"
+    ],
+    "note": "Hittite (hit)."
+  },
+  {
+    "id": "sino_tibetan",
+    "group": "2. Sino-Tibetan (~1.47B speakers)",
+    "label": "Sino-Tibetan (All)",
+    "speakers": "~1.47B",
+    "collective": [
+      "sit"
+    ],
+    "codes": [
+      "chi",
+      "bur",
+      "tib",
+      "dzo",
+      "new",
+      "mni",
+      "lus",
+      "kac",
+      "kar",
+      "iii",
+      "nwc",
+      "sit"
+    ],
+    "note": "Chinese macrolanguage (chi) + Tibeto-Burman (Burmese, Tibetan, Dzongkha, Newari, Classical Newari, etc.) + collective sit."
+  },
+  {
+    "id": "st_sinitic",
+    "group": "2. Sino-Tibetan (~1.47B speakers)",
+    "label": "↳ Sinitic (Chinese)",
+    "speakers": "~1.35B",
+    "collective": [],
+    "codes": [
+      "chi"
+    ],
+    "note": "Chinese macrolanguage (chi — Mandarin, Cantonese/Yue, Wu, Min, Hakka, etc.)."
+  },
+  {
+    "id": "st_tibeto_burman",
+    "group": "2. Sino-Tibetan (~1.47B speakers)",
+    "label": "↳ Tibeto-Burman",
+    "speakers": "~70M+",
+    "collective": [
+      "sit"
+    ],
+    "codes": [
+      "bur",
+      "tib",
+      "dzo",
+      "new",
+      "mni",
+      "lus",
+      "kac",
+      "kar",
+      "iii",
+      "nwc",
+      "sit"
+    ],
+    "note": "Burmese, Tibetan, Dzongkha, Newari, Classical Newari, Manipuri, Mizo, Kachin, Karen, Sichuan Yi + collective sit."
+  },
+  {
+    "id": "afro_asiatic",
+    "group": "3. Afro-Asiatic (~668M speakers)",
+    "label": "Afro-Asiatic (All Branches)",
+    "speakers": "~668M",
+    "collective": [
+      "afa",
+      "sem",
+      "cus",
+      "ber"
+    ],
+    "codes": [
+      "ara",
+      "amh",
+      "heb",
+      "tir",
+      "mlt",
+      "tig",
+      "arc",
+      "syc",
+      "syr",
+      "sam",
+      "akk",
+      "gez",
+      "uga",
+      "phn",
+      "sem",
+      "hau",
+      "orm",
+      "som",
+      "aar",
+      "bej",
+      "sid",
+      "wal",
+      "byn",
+      "cus",
+      "kab",
+      "tmh",
+      "zen",
+      "ber",
+      "egy",
+      "cop",
+      "afa"
+    ],
+    "note": "Semitic, Chadic, Cushitic, Berber, and Egyptian/Coptic + collective afa."
+  },
+  {
+    "id": "aa_semitic",
+    "group": "3. Afro-Asiatic (~668M speakers)",
+    "label": "↳ Semitic",
+    "speakers": "~430M+",
+    "collective": [
+      "sem"
+    ],
+    "codes": [
+      "ara",
+      "amh",
+      "heb",
+      "tir",
+      "mlt",
+      "tig",
+      "arc",
+      "syc",
+      "syr",
+      "sam",
+      "akk",
+      "gez",
+      "uga",
+      "phn",
+      "sem"
+    ],
+    "note": "Arabic, Amharic, Hebrew, Tigrinya, Maltese, Tigre, Aramaic, Syriac, Akkadian, Geez, Ugaritic, Phoenician + collective sem."
+  },
+  {
+    "id": "aa_chadic",
+    "group": "3. Afro-Asiatic (~668M speakers)",
+    "label": "↳ Chadic (Hausa)",
+    "speakers": "~85M+",
+    "collective": [],
+    "codes": [
+      "hau"
+    ],
+    "note": "Hausa (hau)."
+  },
+  {
+    "id": "aa_cushitic",
+    "group": "3. Afro-Asiatic (~668M speakers)",
+    "label": "↳ Cushitic",
+    "speakers": "~75M+",
+    "collective": [
+      "cus"
+    ],
+    "codes": [
+      "orm",
+      "som",
+      "aar",
+      "bej",
+      "sid",
+      "wal",
+      "byn",
+      "cus"
+    ],
+    "note": "Oromo, Somali, Afar, Beja, Sidamo, Wolaytta, Blin + collective cus."
+  },
+  {
+    "id": "aa_berber",
+    "group": "3. Afro-Asiatic (~668M speakers)",
+    "label": "↳ Berber",
+    "speakers": "~30M+",
+    "collective": [
+      "ber"
+    ],
+    "codes": [
+      "kab",
+      "tmh",
+      "zen",
+      "ber"
+    ],
+    "note": "Kabyle (kab), Tamashek (tmh), Zenaga (zen) + collective ber."
+  },
+  {
+    "id": "aa_egyptian",
+    "group": "3. Afro-Asiatic (~668M speakers)",
+    "label": "↳ Egyptian (Extinct / Liturgical)",
+    "speakers": "Extinct",
+    "collective": [],
+    "codes": [
+      "egy",
+      "cop"
+    ],
+    "note": "Ancient Egyptian (egy) and Coptic (cop)."
+  },
+  {
+    "id": "niger_congo",
+    "group": "4. Niger-Congo (~659M speakers)",
+    "label": "Niger-Congo (All)",
+    "speakers": "~659M",
+    "collective": [
+      "nic",
+      "bnt",
+      "kro"
+    ],
+    "codes": [
+      "swa",
+      "zul",
+      "xho",
+      "sna",
+      "kin",
+      "run",
+      "lug",
+      "lin",
+      "kon",
+      "nya",
+      "tsn",
+      "sot",
+      "nso",
+      "ssw",
+      "ven",
+      "tso",
+      "nbl",
+      "nde",
+      "kik",
+      "bem",
+      "umb",
+      "kmb",
+      "her",
+      "ndo",
+      "kua",
+      "lub",
+      "lua",
+      "dua",
+      "ewo",
+      "fan",
+      "kam",
+      "suk",
+      "yao",
+      "bnt",
+      "yor",
+      "ibo",
+      "ful",
+      "aka",
+      "twi",
+      "fat",
+      "ewe",
+      "fon",
+      "wol",
+      "bam",
+      "man",
+      "dyu",
+      "mos",
+      "gaa",
+      "ada",
+      "bin",
+      "efi",
+      "srr",
+      "men",
+      "kpe",
+      "tem",
+      "vai",
+      "sus",
+      "snk",
+      "tiv",
+      "znd",
+      "kro",
+      "nic"
+    ],
+    "note": "All Bantu and Non-Bantu Niger-Congo MARC 21 codes + collectives nic, bnt, kro."
+  },
+  {
+    "id": "nc_bantu",
+    "group": "4. Niger-Congo (~659M speakers)",
+    "label": "↳ Bantu",
+    "speakers": "~350M+",
+    "collective": [
+      "bnt"
+    ],
+    "codes": [
+      "swa",
+      "zul",
+      "xho",
+      "sna",
+      "kin",
+      "run",
+      "lug",
+      "lin",
+      "kon",
+      "nya",
+      "tsn",
+      "sot",
+      "nso",
+      "ssw",
+      "ven",
+      "tso",
+      "nbl",
+      "nde",
+      "kik",
+      "bem",
+      "umb",
+      "kmb",
+      "her",
+      "ndo",
+      "kua",
+      "lub",
+      "lua",
+      "dua",
+      "ewo",
+      "fan",
+      "kam",
+      "suk",
+      "yao",
+      "bnt"
+    ],
+    "note": "Swahili, Zulu, Xhosa, Shona, Kinyarwanda, Rundi, Ganda, Lingala, Kongo, Nyanja, Tswana, Sotho, etc. + collective bnt."
+  },
+  {
+    "id": "nc_non_bantu",
+    "group": "4. Niger-Congo (~659M speakers)",
+    "label": "↳ Non-Bantu Niger-Congo",
+    "speakers": "~300M+",
+    "collective": [
+      "nic",
+      "kro"
+    ],
+    "codes": [
+      "yor",
+      "ibo",
+      "ful",
+      "aka",
+      "twi",
+      "fat",
+      "ewe",
+      "fon",
+      "wol",
+      "bam",
+      "man",
+      "dyu",
+      "mos",
+      "gaa",
+      "ada",
+      "bin",
+      "efi",
+      "srr",
+      "men",
+      "kpe",
+      "tem",
+      "vai",
+      "sus",
+      "snk",
+      "tiv",
+      "znd",
+      "kro",
+      "nic"
+    ],
+    "note": "Yoruba, Igbo, Fulah, Akan, Twi, Ewe, Fon, Wolof, Bambara, Mandingo, Mossi, Efik, Mende, Tiv, etc. + collectives nic, kro."
+  },
+  {
+    "id": "austronesian",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "5. Austronesian (~384M)",
+    "speakers": "~384M",
+    "collective": [
+      "map",
+      "phi"
+    ],
+    "codes": [
+      "ind",
+      "may",
+      "jav",
+      "tgl",
+      "fil",
+      "ceb",
+      "ilo",
+      "hil",
+      "war",
+      "bik",
+      "pam",
+      "pag",
+      "sun",
+      "mad",
+      "min",
+      "ace",
+      "bug",
+      "ban",
+      "mak",
+      "btk",
+      "day",
+      "mlg",
+      "fij",
+      "smo",
+      "ton",
+      "mao",
+      "haw",
+      "tah",
+      "rap",
+      "rar",
+      "niu",
+      "tvl",
+      "gil",
+      "mah",
+      "pon",
+      "chk",
+      "yap",
+      "pau",
+      "kos",
+      "cha",
+      "tet",
+      "map",
+      "phi"
+    ],
+    "note": "Indonesian, Malay, Javanese, Tagalog/Filipino, Cebuano, Malagasy, Polynesian & Micronesian languages + collectives map, phi (incl. Banjar)."
+  },
+  {
+    "id": "dravidian",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "6. Dravidian (~250M+)",
+    "speakers": "~250M+",
+    "collective": [
+      "dra"
+    ],
+    "codes": [
+      "tel",
+      "tam",
+      "kan",
+      "mal",
+      "gon",
+      "kru",
+      "dra"
+    ],
+    "note": "Telugu, Tamil, Kannada, Malayalam, Gondi, Kurukh + collective dra (incl. Tulu & Brahui)."
+  },
+  {
+    "id": "turkic",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "7. Turkic (~200M+)",
+    "speakers": "~200M+",
+    "collective": [
+      "tut"
+    ],
+    "codes": [
+      "tur",
+      "aze",
+      "uzb",
+      "kaz",
+      "uig",
+      "tuk",
+      "kir",
+      "tat",
+      "bak",
+      "chv",
+      "sah",
+      "tyv",
+      "alt",
+      "crh",
+      "kaa",
+      "krc",
+      "kum",
+      "nog",
+      "ota",
+      "chg",
+      "tut"
+    ],
+    "note": "Turkish, Azerbaijani, Uzbek, Kazakh, Uyghur, Turkmen, Kyrgyz, Tatar, Bashkir, Chuvash, Yakut, Ottoman Turkish (ota), Chagatai (chg) + collective tut."
+  },
+  {
+    "id": "japonic",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "8. Japonic (~126M)",
+    "speakers": "~126M",
+    "collective": [],
+    "codes": [
+      "jpn"
+    ],
+    "note": "Japanese (jpn)."
+  },
+  {
+    "id": "austroasiatic",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "9. Austroasiatic (~115M+)",
+    "speakers": "~115M+",
+    "collective": [
+      "mkh",
+      "mun"
+    ],
+    "codes": [
+      "vie",
+      "khm",
+      "sat",
+      "kha",
+      "mkh",
+      "mun"
+    ],
+    "note": "Vietnamese (vie), Khmer (khm), Santali (sat), Khasi (kha) + collectives mkh (Mon-Khmer) and mun (Munda)."
+  },
+  {
+    "id": "kra_dai",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "10. Kra-Dai / Tai-Kadai (~95M+)",
+    "speakers": "~95M+",
+    "collective": [
+      "tai"
+    ],
+    "codes": [
+      "tha",
+      "lao",
+      "zha",
+      "shn",
+      "tai"
+    ],
+    "note": "Thai (tha), Lao (lao), Zhuang (zha), Shan (shn) + collective tai."
+  },
+  {
+    "id": "koreanic",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "11. Koreanic (~82M)",
+    "speakers": "~82M",
+    "collective": [],
+    "codes": [
+      "kor"
+    ],
+    "note": "Korean (kor)."
+  },
+  {
+    "id": "nilo_saharan",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "12. Nilo-Saharan (~60M+)",
+    "speakers": "~60M+",
+    "collective": [
+      "ssa",
+      "nub"
+    ],
+    "codes": [
+      "luo",
+      "din",
+      "mas",
+      "ach",
+      "kau",
+      "son",
+      "nub",
+      "ssa"
+    ],
+    "note": "Luo, Dinka, Masai, Acoli, Kanuri (kau), Songhai (son), Nubian (nub) + collective ssa (incl. Kalenjin & Fur)."
+  },
+  {
+    "id": "uralic",
+    "group": "5–13. Major World Families (by Speakers)",
+    "label": "13. Uralic (~25M+)",
+    "speakers": "~25M+",
+    "collective": [
+      "fiu"
+    ],
+    "codes": [
+      "hun",
+      "fin",
+      "est",
+      "chm",
+      "kom",
+      "udm",
+      "myv",
+      "mdf",
+      "krl",
+      "vot",
+      "smi",
+      "sme",
+      "smn",
+      "sms",
+      "smj",
+      "sma",
+      "fiu"
+    ],
+    "note": "Hungarian, Finnish, Estonian, Mari, Komi, Udmurt, Erzya, Moksha, Karelian, Votic, Sami languages + collective fiu."
+  },
+  {
+    "id": "quechuan",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Quechuan",
+    "speakers": "< 15M",
+    "collective": [],
+    "codes": [
+      "que"
+    ],
+    "note": "Quechua (que)."
+  },
+  {
+    "id": "aymaran",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Aymaran",
+    "speakers": "< 15M",
+    "collective": [],
+    "codes": [
+      "aym"
+    ],
+    "note": "Aymara (aym)."
+  },
+  {
+    "id": "tupian",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Tupian",
+    "speakers": "< 15M",
+    "collective": [
+      "tup"
+    ],
+    "codes": [
+      "grn",
+      "tup"
+    ],
+    "note": "Guarani (grn) and Tupi languages (tup)."
+  },
+  {
+    "id": "mayan",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Mayan",
+    "speakers": "< 15M",
+    "collective": [
+      "myn"
+    ],
+    "codes": [
+      "myn"
+    ],
+    "note": "Mayan languages (myn)."
+  },
+  {
+    "id": "otomanguean",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Otomanguean",
+    "speakers": "< 15M",
+    "collective": [
+      "oto"
+    ],
+    "codes": [
+      "oto",
+      "zap"
+    ],
+    "note": "Otomian languages (oto) and Zapotec (zap). Note: Mixtec is cataloged under collective cai in MARC 21."
+  },
+  {
+    "id": "uto_aztecan",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Uto-Aztecan (Nahuatl)",
+    "speakers": "< 15M",
+    "collective": [],
+    "codes": [
+      "nah"
+    ],
+    "note": "Nahuatl languages (nah)."
+  },
+  {
+    "id": "algonquian",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Algonquian",
+    "speakers": "< 15M",
+    "collective": [
+      "alg"
+    ],
+    "codes": [
+      "alg",
+      "cre",
+      "oji",
+      "mic",
+      "arp",
+      "chy",
+      "bla",
+      "del"
+    ],
+    "note": "Cree, Ojibwa, Mi'kmaq, Arapaho, Cheyenne, Siksika, Delaware + collective alg."
+  },
+  {
+    "id": "na_dene",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Na-Dene / Athabascan",
+    "speakers": "< 15M",
+    "collective": [
+      "ath",
+      "apa"
+    ],
+    "codes": [
+      "ath",
+      "nav",
+      "apa",
+      "chp",
+      "dgr",
+      "gwi",
+      "tli"
+    ],
+    "note": "Navajo, Apache languages, Chipewyan, Dogrib, Gwich'in, Tlingit + collective ath."
+  },
+  {
+    "id": "iroquoian",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Iroquoian",
+    "speakers": "< 15M",
+    "collective": [
+      "iro"
+    ],
+    "codes": [
+      "iro",
+      "chr",
+      "moh"
+    ],
+    "note": "Cherokee (chr), Mohawk (moh) + collective iro."
+  },
+  {
+    "id": "siouan",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Siouan",
+    "speakers": "< 15M",
+    "collective": [
+      "sio"
+    ],
+    "codes": [
+      "sio",
+      "dak"
+    ],
+    "note": "Dakota (dak) + collective sio."
+  },
+  {
+    "id": "eskimo_aleut",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Eskimo-Aleut",
+    "speakers": "< 15M",
+    "collective": [
+      "ypk"
+    ],
+    "codes": [
+      "iku",
+      "ipk",
+      "kal",
+      "ypk",
+      "ale",
+      "esk"
+    ],
+    "note": "Inuktitut, Inupiaq, Kalaallisut/Greenlandic, Yupik languages, Aleut + legacy esk."
+  },
+  {
+    "id": "kartvelian",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Kartvelian (South Caucasian)",
+    "speakers": "< 15M",
+    "collective": [],
+    "codes": [
+      "geo"
+    ],
+    "note": "Georgian (geo)."
+  },
+  {
+    "id": "caucasian_ne_nw",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Northeast & Northwest Caucasian",
+    "speakers": "< 15M",
+    "collective": [
+      "cau"
+    ],
+    "codes": [
+      "che",
+      "ava",
+      "abk",
+      "ady",
+      "kbd",
+      "dar",
+      "inh",
+      "lez",
+      "cau"
+    ],
+    "note": "Chechen, Avaric, Abkhaz, Adygei, Kabardian, Dargwa, Ingush, Lezghian + collective cau."
+  },
+  {
+    "id": "papuan",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Trans-New Guinea / Papuan",
+    "speakers": "~3.8M",
+    "collective": [
+      "paa"
+    ],
+    "codes": [
+      "paa"
+    ],
+    "note": "Papuan languages collective (paa)."
+  },
+  {
+    "id": "australian",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Australian Aboriginal",
+    "speakers": "< 1M",
+    "collective": [
+      "aus"
+    ],
+    "codes": [
+      "aus"
+    ],
+    "note": "Australian languages collective (aus)."
+  },
+  {
+    "id": "mongolic",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Mongolic",
+    "speakers": "~6M",
+    "collective": [],
+    "codes": [
+      "mon",
+      "bua",
+      "xal"
+    ],
+    "note": "Mongolian (mon), Buriat (bua), Kalmyk/Oirat (xal)."
+  },
+  {
+    "id": "tungusic",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Tungusic (Manchu)",
+    "speakers": "< 1M",
+    "collective": [],
+    "codes": [
+      "mnc"
+    ],
+    "note": "Manchu (mnc)."
+  },
+  {
+    "id": "language_isolates",
+    "group": "14. Smaller & Regional Families (< 15M)",
+    "label": "Language Isolates (Basque, Ainu, Sumerian, Elamite)",
+    "speakers": "< 1M",
+    "collective": [],
+    "codes": [
+      "baq",
+      "ain",
+      "sux",
+      "elx"
+    ],
+    "note": "Basque (baq), Ainu (ain), Sumerian (sux — extinct), Elamite (elx — extinct)."
+  }
+]

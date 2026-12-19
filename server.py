@@ -348,6 +348,16 @@ class ICATHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(folio_api.MARC_COUNTRY_CODES)
             return
 
+        elif path == "/api/marc-languages":
+            client = get_folio_client()
+            self._send_json(folio_api.MARC_LANGUAGE_CODES)
+            return
+
+        elif path == "/api/marc-language-families":
+            client = get_folio_client()
+            self._send_json(folio_api.MARC_LANGUAGE_FAMILIES)
+            return
+
         elif path == "/api/status":
             cfg = load_config()
             tok = cfg.get("auth_token", "")

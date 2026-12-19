@@ -50,6 +50,96 @@
       border-color: #1d4ed8; 
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); 
     }
+    /* Multi-token MARC autocomplete dropdown (Languages & Countries) */
+    .marc-ac-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .marc-ac-wrap > input.form-control {
+      width: 100%;
+    }
+    .marc-ac-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      min-width: 100%;
+      width: max-content;
+      max-width: min(390px, 90vw);
+      max-height: 260px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      z-index: 1200;
+      display: none;
+      padding: 4px 0;
+    }
+    .marc-ac-menu.open {
+      display: block;
+    }
+    .marc-ac-header {
+      padding: 4px 10px 5px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .marc-ac-item {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.35;
+      border-bottom: 1px solid #f8fafc;
+    }
+    .marc-ac-item:last-child {
+      border-bottom: none;
+    }
+    .marc-ac-item:hover,
+    .marc-ac-item.active {
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    .marc-ac-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+    .marc-ac-name {
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .marc-ac-meta {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .marc-ac-disc {
+      font-size: 10px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 0 4px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
     /* Conspicuous bold styling for any field with active user-entered text or non-default selection */
     .form-control.field-active,
     input.form-control:not([type="checkbox"]):not([type="radio"]):not(:placeholder-shown),
@@ -366,13 +456,20 @@
         </div>
         <div class="form-group" style="min-width: 0;">
           <label for="langInput">Language Code (MARC 008 / 041$a):</label>
+          <select id="langFamilySelect" class="form-control" style="font-size: 12.5px; padding: 6px 8px; margin-bottom: 2px;" onchange="onLangFamilyChange('harvester')" title="Select a language family or branch (ordered most → least widely spoken) to populate all living, historical/extinct, and collective MARC 21 codes with Boolean OR">
+            <option value="" selected>🌳 Language Family (most → least spoken)…</option>
+          </select>
           <div style="display: flex; gap: 6px; align-items: center; width: 100%; max-width: 100%;">
-            <input type="text" id="langInput" class="form-control" list="marcLangList" placeholder="e.g. rus, ukr or rus AND eng" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase; flex: 1 1 0; min-width: 0;">
+            <div class="marc-ac-wrap" style="flex: 1 1 0; min-width: 0;">
+              <input type="text" id="langInput" class="form-control" placeholder="e.g. arm, geo or rus AND eng" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase;">
+              <div id="langInputAcMenu" class="marc-ac-menu" role="listbox" aria-label="MARC 21 Language suggestions"></div>
+            </div>
             <select id="langModeSelect" class="form-control" style="width: 96px; flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 6px 4px;" title="Match ANY language (OR) or require ALL languages in 008 + 041$a (AND — Bilingual, max 100)" onchange="updateCqlPreview()">
               <option value="or" selected>ANY (OR)</option>
               <option value="and">ALL (AND)</option>
             </select>
           </div>
+          <div id="langFamilyNotice" style="font-size: 11px; color: #4338ca; margin-top: 3px; display: none; line-height: 1.35;"></div>
           <div id="langModeHint" style="font-size: 11px; margin-top: 4px; display: none; line-height: 1.35;"></div>
           <div style="margin-top: 5px; display: flex; align-items: center; gap: 6px;">
             <input type="checkbox" id="chkTranslationsOnly" style="cursor: pointer; width: 14px; height: 14px;" onchange="updateCqlPreview()">
@@ -380,101 +477,6 @@
               🌐 English translations only (Orig: this language, MARC 041$h)
             </label>
           </div>
-                    <datalist id="marcLangList">
-            <option value="abk">abk — Abkhaz</option>
-            <option value="ady">ady — Adygei</option>
-            <option value="alb">alb — Albanian</option>
-            <option value="alt">alt — Altai</option>
-            <option value="tut">tut — Altaic (Other)</option>
-            <option value="grc">grc — Ancient Greek</option>
-            <option value="ara">ara — Arabic</option>
-            <option value="arm">arm — Armenian</option>
-            <option value="ava">ava — Avaric</option>
-            <option value="aze">aze — Azerbaijani</option>
-            <option value="bat">bat — Baltic (Other)</option>
-            <option value="bak">bak — Bashkir</option>
-            <option value="bel">bel — Belarusian</option>
-            <option value="bos">bos — Bosnian</option>
-            <option value="bul">bul — Bulgarian</option>
-            <option value="bua">bua — Buriat</option>
-            <option value="cau">cau — Caucasian (Other)</option>
-            <option value="chg">chg — Chagatai</option>
-            <option value="che">che — Chechen</option>
-            <option value="chi">chi — Chinese</option>
-            <option value="chu">chu — Church Slavic</option>
-            <option value="chv">chv — Chuvash</option>
-            <option value="hrv">hrv — Croatian</option>
-            <option value="cze">cze — Czech</option>
-            <option value="dan">dan — Danish</option>
-            <option value="dar">dar — Dargwa</option>
-            <option value="dut">dut — Dutch</option>
-            <option value="eng">eng — English</option>
-            <option value="myv">myv — Erzya</option>
-            <option value="est">est — Estonian</option>
-            <option value="fin">fin — Finnish</option>
-            <option value="fiu">fiu — Finno-Ugrian (Other)</option>
-            <option value="fre">fre — French</option>
-            <option value="geo">geo — Georgian</option>
-            <option value="ger">ger — German</option>
-            <option value="heb">heb — Hebrew</option>
-            <option value="hin">hin — Hindi</option>
-            <option value="hun">hun — Hungarian</option>
-            <option value="ice">ice — Icelandic</option>
-            <option value="inh">inh — Ingush</option>
-            <option value="ita">ita — Italian</option>
-            <option value="jpn">jpn — Japanese</option>
-            <option value="kbd">kbd — Kabardian</option>
-            <option value="xal">xal — Kalmyk / Oirat</option>
-            <option value="kaa">kaa — Kara-Kalpak</option>
-            <option value="krc">krc — Karachay-Balkar</option>
-            <option value="krl">krl — Karelian</option>
-            <option value="csb">csb — Kashubian</option>
-            <option value="kaz">kaz — Kazakh</option>
-            <option value="kom">kom — Komi</option>
-            <option value="kor">kor — Korean</option>
-            <option value="kir">kir — Kyrgyz</option>
-            <option value="lat">lat — Latin</option>
-            <option value="lav">lav — Latvian</option>
-            <option value="lit">lit — Lithuanian</option>
-            <option value="dsb">dsb — Lower Sorbian</option>
-            <option value="mac">mac — Macedonian</option>
-            <option value="mnc">mnc — Manchu</option>
-            <option value="chm">chm — Mari</option>
-            <option value="gre">gre — Modern Greek</option>
-            <option value="mdf">mdf — Moksha</option>
-            <option value="mon">mon — Mongolian</option>
-            <option value="nog">nog — Nogai</option>
-            <option value="nor">nor — Norwegian</option>
-            <option value="pol">pol — Polish</option>
-            <option value="rom">rom — Romani</option>
-            <option value="rum">rum — Romanian</option>
-            <option value="rus">rus — Russian</option>
-            <option value="san">san — Sanskrit</option>
-            <option value="srp">srp — Serbian</option>
-            <option value="scc">scc — Serbo-Croatian (Cyrillic script)</option>
-            <option value="scr">scr — Serbo-Croatian (Roman script)</option>
-            <option value="sms">sms — Skolt Sami</option>
-            <option value="sla">sla — Slavic (Other)</option>
-            <option value="slo">slo — Slovak</option>
-            <option value="slv">slv — Slovenian</option>
-            <option value="wen">wen — Sorbian (Other)</option>
-            <option value="spa">spa — Spanish</option>
-            <option value="swe">swe — Swedish</option>
-            <option value="tgk">tgk — Tajik</option>
-            <option value="tat">tat — Tatar</option>
-            <option value="tib">tib — Tibetan</option>
-            <option value="tur">tur — Turkish</option>
-            <option value="tuk">tuk — Turkmen</option>
-            <option value="tyv">tyv — Tuvinian</option>
-            <option value="udm">udm — Udmurt</option>
-            <option value="uig">uig — Uighur</option>
-            <option value="ukr">ukr — Ukrainian</option>
-            <option value="hsb">hsb — Upper Sorbian</option>
-            <option value="urd">urd — Urdu</option>
-            <option value="uzb">uzb — Uzbek</option>
-            <option value="sah">sah — Yakut</option>
-            <option value="yid">yid — Yiddish</option>
-          </datalist>
         </div>
         <div class="form-group">
           <label for="authorInput">Author / Contributor:</label>
@@ -510,8 +512,10 @@
         </div>
         <div class="form-group">
           <label for="countryInput">Country Code (MARC 008 pos 15–17):</label>
-          <input type="text" id="countryInput" class="form-control" list="marcCountryList" placeholder="e.g. ch (Taiwan), cc, ko, xv, enk" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase;">
-          <datalist id="marcCountryList"></datalist>
+          <div class="marc-ac-wrap">
+            <input type="text" id="countryInput" class="form-control" placeholder="e.g. ch (Taiwan), cc, ko, xv, enk" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase;">
+            <div id="countryInputAcMenu" class="marc-ac-menu" role="listbox" aria-label="MARC 21 Country suggestions"></div>
+          </div>
           <div id="countryValidationHint" style="font-size: 11px; margin-top: 4px; display: none; line-height: 1.35;"></div>
         </div>
         <div class="form-group">
@@ -801,6 +805,12 @@
             </select>
           </div>
           <div class="form-group">
+            <label for="anaLangFamilySelect">🌳 Choose Language Family (OR):</label>
+            <select id="anaLangFamilySelect" class="form-control" onchange="onLangFamilyChange('analysis')" title="Select a language family or branch (ordered most → least widely spoken) to populate all living, historical/extinct, and collective MARC 21 codes with Boolean OR">
+              <option value="" selected>— Choose Language Family —</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label for="anaDisciplineSelect">Disciplinary Focus:</label>
             <select id="anaDisciplineSelect" class="form-control" onchange="updateAnaCqlPreview()">
               <option value="" selected>All Disciplines (Broad Macro Assessment)</option>
@@ -821,7 +831,10 @@
           <div class="form-group" style="min-width: 0;">
             <label for="anaLangInput">Language Code(s) (MARC 008 / 041$a):</label>
             <div style="display: flex; gap: 6px; align-items: center; width: 100%; max-width: 100%;">
-              <input type="text" id="anaLangInput" class="form-control" list="marcLangList" placeholder="e.g. slv, rus or rus AND eng" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase; flex: 1 1 0; min-width: 0;" oninput="onAnaLangInputManual()">
+              <div class="marc-ac-wrap" style="flex: 1 1 0; min-width: 0;">
+                <input type="text" id="anaLangInput" class="form-control" placeholder="e.g. arm, geo or rus AND eng" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase;" oninput="onAnaLangInputManual()">
+                <div id="anaLangInputAcMenu" class="marc-ac-menu" role="listbox" aria-label="MARC 21 Language suggestions"></div>
+              </div>
               <select id="anaLangModeSelect" class="form-control" style="width: 96px; flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 6px 4px;" title="Match ANY language (OR) or require ALL languages in 008 + 041$a (AND — Bilingual, max 100)" onchange="updateAnaCqlPreview()">
                 <option value="or" selected>ANY (OR)</option>
                 <option value="and">ALL (AND)</option>
@@ -846,7 +859,10 @@
           </div>
           <div class="form-group">
             <label for="anaCountryInput">Country Code (MARC 008 pos 15–17):</label>
-            <input type="text" id="anaCountryInput" class="form-control" list="marcCountryList" placeholder="e.g. ch (Taiwan), cc, ko, xv, enk" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase;" oninput="updateAnaCqlPreview()">
+            <div class="marc-ac-wrap">
+              <input type="text" id="anaCountryInput" class="form-control" placeholder="e.g. ch (Taiwan), cc, ko, xv, enk" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform: lowercase;" oninput="updateAnaCqlPreview()">
+              <div id="anaCountryInputAcMenu" class="marc-ac-menu" role="listbox" aria-label="MARC 21 Country suggestions"></div>
+            </div>
             <div id="anaCountryValidationHint" style="font-size: 11px; margin-top: 4px; display: none; line-height: 1.35;"></div>
           </div>
           <div class="form-group">
@@ -2135,9 +2151,18 @@
     // Live 1-second countdown ticker
     setInterval(updateBadgeDisplay, 1000);
 
-    // Complete authoritative Library of Congress MARC 21 Country Code Registry (loaded from /api/marc-countries)
+    // Complete authoritative Library of Congress MARC 21 Country & Language Registries
     let MARC_COUNTRY_CODES = {};
     let MARC_COUNTRY_NAME_INDEX = {};
+    let MARC_COUNTRY_ENTRIES = [];
+
+    let MARC_LANGUAGE_CODES = {};
+    let MARC_LANGUAGE_NAME_INDEX = {};
+    let MARC_LANGUAGE_ISO_T_MAP = {};
+    let MARC_LANGUAGE_ENTRIES = [];
+    let MARC_LANGUAGE_FAMILIES = [];
+    let MARC_LANGUAGE_FAMILY_MAP = {};
+    const _LANG_EXPANDED_HINTS = new Set();
 
     async function loadMarcCountryCodes() {
       try {
@@ -2148,14 +2173,11 @@
         MARC_COUNTRY_CODES = data;
         MARC_COUNTRY_NAME_INDEX = {};
 
-        const datalist = document.getElementById('marcCountryList');
-        const frag = document.createDocumentFragment();
-
         const entries = Object.values(data).sort((a, b) => {
-          // Current codes first, then alphabetical by code
           if (a.status !== b.status) return a.status === 'current' ? -1 : 1;
           return (a.code || '').localeCompare(b.code || '');
         });
+        MARC_COUNTRY_ENTRIES = entries;
 
         for (const entry of entries) {
           const code = (entry.code || '').toLowerCase();
@@ -2170,25 +2192,482 @@
             const alLow = al.trim().toLowerCase();
             if (alLow && !MARC_COUNTRY_NAME_INDEX[alLow]) MARC_COUNTRY_NAME_INDEX[alLow] = code;
           }
-
-          if (datalist) {
-            const opt = document.createElement('option');
-            opt.value = code;
-            const aliasPart = aliases.length ? ` [${aliases.slice(0, 2).join(', ')}]` : '';
-            const discPart = entry.status === 'discontinued' ? ' (Historical/Discontinued)' : '';
-            opt.textContent = `${code} — ${nm}${aliasPart}${discPart}`;
-            frag.appendChild(opt);
-          }
-        }
-        if (datalist) {
-          datalist.innerHTML = '';
-          datalist.appendChild(frag);
         }
         updateCqlPreview();
         if (typeof updateAnaCqlPreview === 'function') updateAnaCqlPreview();
       } catch (e) {
         console.warn('Could not load /api/marc-countries:', e);
       }
+    }
+
+    async function loadMarcLanguageCodes() {
+      try {
+        const res = await fetch('/api/marc-languages');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return;
+        MARC_LANGUAGE_CODES = data;
+        MARC_LANGUAGE_NAME_INDEX = {};
+        MARC_LANGUAGE_ISO_T_MAP = {};
+
+        const entries = Object.values(data).sort((a, b) => {
+          if (a.status !== b.status) return a.status === 'current' ? -1 : 1;
+          return (a.code || '').localeCompare(b.code || '');
+        });
+        MARC_LANGUAGE_ENTRIES = entries;
+
+        for (const entry of entries) {
+          const code = (entry.code || '').toLowerCase();
+          if (!code) continue;
+          const nm = (entry.name || '').trim();
+          if (nm) {
+            const nmLow = nm.toLowerCase();
+            if (!MARC_LANGUAGE_NAME_INDEX[nmLow]) MARC_LANGUAGE_NAME_INDEX[nmLow] = code;
+          }
+          if (entry.iso_t) {
+            const isoLow = String(entry.iso_t).trim().toLowerCase();
+            if (isoLow) {
+              MARC_LANGUAGE_ISO_T_MAP[isoLow] = code;
+              if (!MARC_LANGUAGE_NAME_INDEX[isoLow]) MARC_LANGUAGE_NAME_INDEX[isoLow] = code;
+            }
+          }
+          const aliases = entry.aliases || [];
+          for (const al of aliases) {
+            const alLow = al.trim().toLowerCase();
+            if (alLow && !MARC_LANGUAGE_NAME_INDEX[alLow]) MARC_LANGUAGE_NAME_INDEX[alLow] = code;
+          }
+        }
+        updateCqlPreview();
+        if (typeof updateAnaCqlPreview === 'function') updateAnaCqlPreview();
+      } catch (e) {
+        console.warn('Could not load /api/marc-languages:', e);
+      }
+    }
+
+    function populateLanguageFamilySelect(selectId, placeholderText) {
+      const sel = document.getElementById(selectId);
+      if (!sel || !MARC_LANGUAGE_FAMILIES.length) return;
+      const prevVal = sel.value;
+      sel.innerHTML = '';
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = placeholderText;
+      sel.appendChild(defOpt);
+
+      const groupMap = new Map();
+      for (const fam of MARC_LANGUAGE_FAMILIES) {
+        const grpName = fam.group || 'Language Families';
+        if (!groupMap.has(grpName)) {
+          const og = document.createElement('optgroup');
+          og.label = grpName;
+          groupMap.set(grpName, og);
+          sel.appendChild(og);
+        }
+        const opt = document.createElement('option');
+        opt.value = fam.id;
+        const codeCount = (fam.codes || []).length;
+        const countLabel = codeCount === 1 ? '1 code' : `${codeCount} codes`;
+        opt.textContent = `${fam.label} [${countLabel}]`;
+        groupMap.get(grpName).appendChild(opt);
+      }
+      if (prevVal && MARC_LANGUAGE_FAMILY_MAP[prevVal]) {
+        sel.value = prevVal;
+      }
+    }
+
+    async function loadMarcLanguageFamilies() {
+      try {
+        const res = await fetch('/api/marc-language-families');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) return;
+        MARC_LANGUAGE_FAMILIES = data;
+        MARC_LANGUAGE_FAMILY_MAP = {};
+        for (const fam of data) {
+          if (fam && fam.id) MARC_LANGUAGE_FAMILY_MAP[fam.id] = fam;
+        }
+        populateLanguageFamilySelect('langFamilySelect', '🌳 Language Family (most → least spoken)…');
+        populateLanguageFamilySelect('anaLangFamilySelect', '— Choose Language Family —');
+      } catch (e) {
+        console.warn('Could not load /api/marc-language-families:', e);
+      }
+    }
+
+    function onLangFamilyChange(scope) {
+      closeAllMarcAcMenus();
+      const isAna = scope === 'analysis';
+      const famSel = document.getElementById(isAna ? 'anaLangFamilySelect' : 'langFamilySelect');
+      const langInput = document.getElementById(isAna ? 'anaLangInput' : 'langInput');
+      const modeSel = document.getElementById(isAna ? 'anaLangModeSelect' : 'langModeSelect');
+      const noticeEl = document.getElementById(isAna ? 'anaRubricNotice' : 'langFamilyNotice');
+      const famId = famSel ? famSel.value : '';
+
+      if (isAna) {
+        const areaSel = document.getElementById('anaAreaRubricSelect');
+        if (areaSel && famId) areaSel.value = '';
+      }
+
+      if (famId && MARC_LANGUAGE_FAMILY_MAP[famId]) {
+        const fam = MARC_LANGUAGE_FAMILY_MAP[famId];
+        const codeStr = (fam.codes || []).join(', ');
+        if (modeSel) modeSel.value = 'or';
+        if (langInput) langInput.value = codeStr;
+        if (noticeEl) {
+          const cleanLabel = fam.label.replace(/^↳\s*/, '');
+          const spk = (fam.speakers && !cleanLabel.includes(fam.speakers)) ? ` (${fam.speakers})` : '';
+          noticeEl.textContent = `🌳 ${cleanLabel}${spk} — ${fam.codes.length} MARC 21 codes (Boolean OR): ${fam.note || ''}`;
+          noticeEl.style.display = 'block';
+        }
+      } else {
+        if (noticeEl) {
+          noticeEl.style.display = 'none';
+          noticeEl.textContent = '';
+        }
+      }
+
+      if (isAna) {
+        updateAnaCqlPreview();
+      } else {
+        updateCqlPreview();
+      }
+      if (typeof updateFieldHighlights === 'function') updateFieldHighlights();
+    }
+
+    function syncHarvesterLangFamilyFromInput() {
+      const famSel = document.getElementById('langFamilySelect');
+      const noticeEl = document.getElementById('langFamilyNotice');
+      const langInput = document.getElementById('langInput');
+      if (!famSel || !langInput) return;
+      const val = langInput.value.trim().toLowerCase();
+      let matchedId = '';
+      for (const fam of MARC_LANGUAGE_FAMILIES) {
+        if ((fam.codes || []).join(', ').toLowerCase() === val) {
+          matchedId = fam.id;
+          break;
+        }
+      }
+      famSel.value = matchedId;
+      if (noticeEl) {
+        if (matchedId && MARC_LANGUAGE_FAMILY_MAP[matchedId]) {
+          const fam = MARC_LANGUAGE_FAMILY_MAP[matchedId];
+          const cleanLabel = fam.label.replace(/^↳\s*/, '');
+          const spk = (fam.speakers && !cleanLabel.includes(fam.speakers)) ? ` (${fam.speakers})` : '';
+          noticeEl.textContent = `🌳 ${cleanLabel}${spk} — ${fam.codes.length} MARC 21 codes (Boolean OR): ${fam.note || ''}`;
+          noticeEl.style.display = 'block';
+        } else {
+          noticeEl.style.display = 'none';
+          noticeEl.textContent = '';
+        }
+      }
+    }
+
+    function formatMarcLanguageLabel(code) {
+      const c = (code || '').trim().toLowerCase();
+      if (!c) return '';
+      const entry = MARC_LANGUAGE_CODES[c];
+      if (entry) {
+        const discTag = entry.status === 'discontinued' ? ' [Historical]' : '';
+        return `${c} (${entry.name}${discTag})`;
+      }
+      if (MARC_LANGUAGE_ISO_T_MAP[c]) {
+        const primary = MARC_LANGUAGE_ISO_T_MAP[c];
+        const pEntry = MARC_LANGUAGE_CODES[primary];
+        return `${c} (${pEntry ? pEntry.name : primary} — ISO 639-2/T → ${primary})`;
+      }
+      if (c === 'prs') return 'prs (Dari — ISO 639-3 → per)';
+      if (c === 'kyr') return 'kyr (Kyrgyz — alias → kir)';
+      return c;
+    }
+
+    function searchMarcRegistry(query, kind, maxResults = 40) {
+      const entries = kind === 'country' ? MARC_COUNTRY_ENTRIES : MARC_LANGUAGE_ENTRIES;
+      if (!entries || !entries.length) return [];
+      const q = (query || '').trim().toLowerCase();
+      if (!q) {
+        return entries.filter(e => e.status === 'current').slice(0, maxResults).map(entry => ({
+          entry,
+          matchedAlias: ''
+        }));
+      }
+
+      const scored = [];
+      for (const entry of entries) {
+        const code = (entry.code || '').toLowerCase();
+        const name = (entry.name || '');
+        const nameLow = name.toLowerCase();
+        const isDisc = entry.status === 'discontinued';
+        const discPenalty = isDisc ? 5 : 0;
+        let score = -1;
+        let matchedAlias = '';
+
+        if (code === q) {
+          score = 0 + (isDisc ? 1 : 0);
+        } else if (code.startsWith(q)) {
+          score = 10 + discPenalty;
+        } else if (entry.iso_t && entry.iso_t.toLowerCase() === q) {
+          score = 12 + discPenalty;
+          matchedAlias = `ISO 639-2/T: ${entry.iso_t}`;
+        } else if (entry.iso_t && entry.iso_t.toLowerCase().startsWith(q)) {
+          score = 18 + discPenalty;
+          matchedAlias = `ISO 639-2/T: ${entry.iso_t}`;
+        } else if (nameLow.startsWith(q)) {
+          score = 20 + discPenalty;
+        } else if (nameLow.includes(' ' + q) || nameLow.includes('(' + q) || nameLow.includes('-' + q)) {
+          score = 30 + discPenalty;
+        } else if (nameLow.includes(q)) {
+          score = 45 + discPenalty;
+        } else if (entry.aliases && entry.aliases.length) {
+          for (const al of entry.aliases) {
+            const alLow = al.toLowerCase();
+            if (alLow === q) {
+              score = 16 + discPenalty;
+              matchedAlias = al;
+              break;
+            }
+            if (alLow.startsWith(q)) {
+              score = 35 + discPenalty;
+              matchedAlias = al;
+              break;
+            }
+            if (alLow.includes(' ' + q) || alLow.includes(q)) {
+              if (score === -1 || 55 + discPenalty < score) {
+                score = 55 + discPenalty;
+                matchedAlias = al;
+              }
+            }
+          }
+        }
+
+        if (score >= 0) {
+          scored.push({ entry, matchedAlias, score });
+        }
+      }
+
+      scored.sort((a, b) => {
+        if (a.score !== b.score) return a.score - b.score;
+        return (a.entry.code || '').localeCompare(b.entry.code || '');
+      });
+      return scored.slice(0, maxResults);
+    }
+
+    function getActiveMultiTokenSpan(value, caretPos, kind) {
+      const val = String(value || '');
+      const pos = typeof caretPos === 'number' ? caretPos : val.length;
+      const before = val.slice(0, pos);
+      const after = val.slice(pos);
+
+      // Find the last hard separator (, ; / | + & or standalone AND / OR) before the caret
+      const hardRe = /(?:[,;/|+&]+|\b(?:and|or)\b)/gi;
+      let hardStart = 0;
+      let m;
+      while ((m = hardRe.exec(before)) !== null) {
+        hardStart = m.index + m[0].length;
+      }
+      while (hardStart < pos && /\s/.test(val[hardStart])) {
+        hardStart++;
+      }
+
+      // Find end of current token after caret (up to next delimiter)
+      const afterHardMatch = after.match(/[,;/|+&]|\s+\b(?:and|or)\b/i);
+      const hardEnd = afterHardMatch ? pos + afterHardMatch.index : val.length;
+
+      const segmentBeforeCaret = val.slice(hardStart, pos);
+      const trimmedSeg = segmentBeforeCaret.trim();
+
+      // If segment has internal whitespace (e.g. space-separated codes "arm geo" vs multi-word name "ancient gr"),
+      // check whether the multi-word phrase matches any registry entry; if not, narrow to the last word!
+      if (/\s/.test(trimmedSeg)) {
+        const multiMatches = searchMarcRegistry(trimmedSeg, kind, 1);
+        if (multiMatches.length > 0) {
+          let endIdx = hardEnd;
+          while (endIdx > pos && /\s/.test(val[endIdx - 1])) endIdx--;
+          return { start: hardStart, end: endIdx, query: trimmedSeg };
+        }
+        // Narrow to token after the last whitespace before caret
+        const lastWs = before.search(/\s[^\s]*$/);
+        let tokStart = lastWs >= 0 ? lastWs + 1 : hardStart;
+        const afterWsMatch = after.match(/[\s,;/|+&]/);
+        const tokEnd = afterWsMatch ? pos + afterWsMatch.index : val.length;
+        return { start: tokStart, end: tokEnd, query: val.slice(tokStart, pos).trim() };
+      }
+
+      // Single token (or empty after separator)
+      const afterDelimMatch = after.match(/[\s,;/|+&]/);
+      const tokEnd = afterDelimMatch ? pos + afterDelimMatch.index : val.length;
+      return { start: hardStart, end: tokEnd, query: trimmedSeg };
+    }
+
+    function closeAllMarcAcMenus() {
+      document.querySelectorAll('.marc-ac-menu.open').forEach(m => {
+        m.classList.remove('open');
+        m.innerHTML = '';
+      });
+    }
+
+    function attachMarcMultiAutocomplete(inputId, menuId, kind) {
+      const input = document.getElementById(inputId);
+      const menu = document.getElementById(menuId);
+      if (!input || !menu || input.dataset.marcAcBound === '1') return;
+      input.dataset.marcAcBound = '1';
+
+      let currentItems = [];
+      let activeIdx = -1;
+      let currentSpan = { start: 0, end: 0, query: '' };
+      let suppressNextInputMenu = false;
+
+      function closeMenu() {
+        menu.classList.remove('open');
+        menu.innerHTML = '';
+        currentItems = [];
+        activeIdx = -1;
+      }
+
+      function highlightItem(idx) {
+        const nodes = menu.querySelectorAll('.marc-ac-item');
+        nodes.forEach((n, i) => n.classList.toggle('active', i === idx));
+        activeIdx = idx;
+        if (idx >= 0 && nodes[idx]) {
+          nodes[idx].scrollIntoView({ block: 'nearest' });
+        }
+      }
+
+      function selectItem(idx) {
+        const picked = currentItems[idx];
+        if (!picked) return;
+        const code = (picked.entry.code || '').toLowerCase();
+        const val = input.value;
+        const before = val.slice(0, currentSpan.start);
+        const after = val.slice(currentSpan.end);
+        const newVal = before + code + after;
+        input.value = newVal;
+        const newCaret = before.length + code.length;
+        try { input.setSelectionRange(newCaret, newCaret); } catch (_) {}
+        closeMenu();
+        // Trigger normal input handlers (CQL preview, validation badges, field highlight) without re-opening the menu
+        suppressNextInputMenu = true;
+        try {
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        } finally {
+          suppressNextInputMenu = false;
+        }
+        if (typeof updateFieldHighlights === 'function') updateFieldHighlights();
+        input.focus();
+      }
+
+      function renderMenu(forceShowEmpty = false) {
+        const entries = kind === 'country' ? MARC_COUNTRY_ENTRIES : MARC_LANGUAGE_ENTRIES;
+        if (!entries || !entries.length) {
+          closeMenu();
+          return;
+        }
+        const span = getActiveMultiTokenSpan(input.value, input.selectionStart, kind);
+        currentSpan = span;
+
+        if (!span.query && !forceShowEmpty) {
+          closeMenu();
+          return;
+        }
+
+        const results = searchMarcRegistry(span.query, kind, 40);
+        if (!results.length) {
+          closeMenu();
+          return;
+        }
+        currentItems = results;
+        activeIdx = 0;
+
+        const totalCount = entries.length;
+        const headerTitle = kind === 'country'
+          ? `MARC 21 Countries (${totalCount} codes)`
+          : `MARC 21 Languages (${totalCount} codes)`;
+        const matchLabel = span.query
+          ? `matching "${escapeHtml(span.query)}"`
+          : 'press ↑/↓ or type code/name';
+
+        let html = `<div class="marc-ac-header"><span>${headerTitle}</span><span>${matchLabel}</span></div>`;
+        results.forEach((item, idx) => {
+          const e = item.entry;
+          const code = escapeHtml((e.code || '').toLowerCase());
+          const name = escapeHtml(e.name || '');
+          const isDisc = e.status === 'discontinued';
+          const discBadge = isDisc ? '<span class="marc-ac-disc">Historical</span>' : '';
+          let meta = '';
+          if (item.matchedAlias) {
+            meta = `<span class="marc-ac-meta">(${escapeHtml(item.matchedAlias)})</span>`;
+          } else if (kind === 'country' && e.aliases && e.aliases.length && !e.name.toLowerCase().includes(e.aliases[0].toLowerCase())) {
+            meta = `<span class="marc-ac-meta">[${escapeHtml(e.aliases[0])}]</span>`;
+          } else if (kind === 'language' && e.iso_t) {
+            meta = `<span class="marc-ac-meta">(ISO-T: ${escapeHtml(e.iso_t)})</span>`;
+          }
+          html += `<div class="marc-ac-item${idx === 0 ? ' active' : ''}" role="option" data-ac-idx="${idx}">` +
+                  `<span class="marc-ac-code">${code}</span>` +
+                  `<span class="marc-ac-name">${name}</span>` +
+                  `${meta}${discBadge}</div>`;
+        });
+        menu.innerHTML = html;
+        menu.classList.add('open');
+
+        menu.querySelectorAll('.marc-ac-item').forEach(node => {
+          node.addEventListener('mousedown', (ev) => {
+            ev.preventDefault(); // Keep input focus
+            const idx = parseInt(node.getAttribute('data-ac-idx'), 10);
+            if (!isNaN(idx)) selectItem(idx);
+          });
+          node.addEventListener('mouseenter', () => {
+            const idx = parseInt(node.getAttribute('data-ac-idx'), 10);
+            if (!isNaN(idx)) highlightItem(idx);
+          });
+        });
+      }
+
+      input.addEventListener('input', () => {
+        if (suppressNextInputMenu) return;
+        if (document.activeElement !== input) {
+          closeMenu();
+          return;
+        }
+        renderMenu(false);
+      });
+      input.addEventListener('click', () => {
+        const span = getActiveMultiTokenSpan(input.value, input.selectionStart, kind);
+        if (span.query) renderMenu(false);
+      });
+      input.addEventListener('keydown', (ev) => {
+        const isOpen = menu.classList.contains('open');
+        if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          if (!isOpen) {
+            renderMenu(true);
+          } else if (currentItems.length) {
+            highlightItem((activeIdx + 1) % currentItems.length);
+          }
+        } else if (ev.key === 'ArrowUp') {
+          if (isOpen && currentItems.length) {
+            ev.preventDefault();
+            highlightItem((activeIdx - 1 + currentItems.length) % currentItems.length);
+          }
+        } else if ((ev.key === 'Enter' || ev.key === 'Tab') && isOpen && activeIdx >= 0 && currentItems[activeIdx]) {
+          // Only intercept Enter/Tab when user actually has a partial match or navigated menu
+          const pickedCode = (currentItems[activeIdx].entry.code || '').toLowerCase();
+          if (ev.key === 'Tab' || currentSpan.query !== pickedCode || activeIdx > 0) {
+            ev.preventDefault();
+            selectItem(activeIdx);
+          } else {
+            closeMenu();
+          }
+        } else if (ev.key === 'Escape' && isOpen) {
+          ev.preventDefault();
+          closeMenu();
+        }
+      });
+      input.addEventListener('blur', () => {
+        setTimeout(closeMenu, 140);
+      });
+      document.addEventListener('mousedown', (ev) => {
+        if (menu.classList.contains('open') && !menu.contains(ev.target) && ev.target !== input) {
+          closeMenu();
+        }
+      });
     }
 
     function parseMarcCountryInput(rawInput) {
@@ -2516,6 +2995,71 @@
       return { mode: 'or', groups: all.length ? [all] : [], isBilingual: false };
     }
 
+    function toggleLangHintExpand(hintId) {
+      if (_LANG_EXPANDED_HINTS.has(hintId)) {
+        _LANG_EXPANDED_HINTS.delete(hintId);
+      } else {
+        _LANG_EXPANDED_HINTS.add(hintId);
+      }
+      if (hintId === 'anaLangModeHint') {
+        if (typeof updateAnaCqlPreview === 'function') updateAnaCqlPreview();
+      } else {
+        if (typeof updateCqlPreview === 'function') updateCqlPreview();
+      }
+    }
+
+    function buildLanguageValidationHtml(rawLang, hintId) {
+      const text = (rawLang || '').trim().toLowerCase();
+      if (!text || text === 'any') return '';
+      const hasRegistry = Object.keys(MARC_LANGUAGE_CODES).length > 0;
+      if (!hasRegistry) return '';
+
+      const rawTokens = text.split(/[\s,;/|+&]+/).filter(c => c && !['or', 'and', 'any'].includes(c));
+      if (!rawTokens.length) return '';
+
+      const seen = new Set();
+      const validPills = [];
+      const unknownTokens = [];
+
+      for (const tok of rawTokens) {
+        if (seen.has(tok)) continue;
+        seen.add(tok);
+
+        const entry = MARC_LANGUAGE_CODES[tok];
+        if (entry) {
+          const isDisc = entry.status === 'discontinued';
+          const bg = isDisc ? '#fef3c7' : '#ecfdf5';
+          const fg = isDisc ? '#92400e' : '#065f46';
+          const brd = isDisc ? '#fcd34d' : '#a7f3d0';
+          validPills.push(`<span style="display:inline-block; background:${bg}; color:${fg}; border:1px solid ${brd}; border-radius:4px; padding:1px 6px; font-weight:600;">✓ ${escapeHtml(formatMarcLanguageLabel(tok))}</span>`);
+        } else if (MARC_LANGUAGE_ISO_T_MAP[tok] || tok === 'prs' || tok === 'kyr') {
+          validPills.push(`<span style="display:inline-block; background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; border-radius:4px; padding:1px 6px; font-weight:600;">✓ ${escapeHtml(formatMarcLanguageLabel(tok))}</span>`);
+        } else {
+          unknownTokens.push(tok);
+        }
+      }
+
+      const parts = [];
+      const maxCompact = 3;
+      const isExpanded = _LANG_EXPANDED_HINTS.has(hintId);
+      if (validPills.length > maxCompact && !isExpanded) {
+        parts.push(`<div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:2px;">${validPills.slice(0, maxCompact).join('')}</div>`);
+        const rem = validPills.length - maxCompact;
+        parts.push(`<div style="margin-top:3px;"><button type="button" onclick="toggleLangHintExpand('${escapeHtml(hintId)}')" style="display:inline-block; background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:4px; padding:1px 7px; font-size:11px; font-weight:600; cursor:pointer;">+ ${rem} more (show all ${validPills.length})</button></div>`);
+      } else if (validPills.length > 0) {
+        parts.push(`<div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:2px;">${validPills.join('')}</div>`);
+        if (validPills.length > maxCompact && isExpanded) {
+          parts.push(`<div style="margin-top:3px;"><button type="button" onclick="toggleLangHintExpand('${escapeHtml(hintId)}')" style="display:inline-block; background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:4px; padding:1px 7px; font-size:11px; font-weight:600; cursor:pointer;">Collapse list</button></div>`);
+        }
+      }
+
+      if (unknownTokens.length) {
+        parts.push(`<span style="display:inline-block; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; border-radius:4px; padding:1px 6px; margin:2px 0 0 0; font-weight:600;">⚠️ Unrecognized MARC 21 language code: ${escapeHtml(unknownTokens.join(', '))}</span>`);
+      }
+
+      return parts.join('');
+    }
+
     function syncLangModeUI(rawLang, langMode, chkTransId, hintId) {
       const parsed = parseLangQueryJS(rawLang, langMode);
       const chk = document.getElementById(chkTransId);
@@ -2529,12 +3073,20 @@
         }
       }
       if (hint) {
+        const blocks = [];
+        const langPills = buildLanguageValidationHtml(rawLang, hintId);
+        if (langPills) {
+          blocks.push(`<div>${langPills}</div>`);
+        }
         if (parsed.isBilingual) {
           const grpText = parsed.groups.map(g => g[0]).join(' + ');
-          hint.innerHTML = `<span style="display:inline-block; background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; border-radius:4px; padding:1px 6px; font-weight:600;">✓ Bilingual/Multilingual AND (${escapeHtml(grpText)}) — verifies MARC 008 + 041$a (max 100 records)</span>`;
-          hint.style.display = 'block';
+          blocks.push(`<div style="margin-top:3px;"><span style="display:inline-block; background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; border-radius:4px; padding:1px 6px; font-weight:600;">✓ Bilingual/Multilingual AND (${escapeHtml(grpText)}) — verifies MARC 008 + 041$a (max 100 records)</span></div>`);
         } else if ((langMode || 'or') === 'and') {
-          hint.innerHTML = `<span style="color:#64748b;">Enter 2+ language codes (e.g. <code>rus, eng</code>) to require all in MARC 008 + 041$a (max 100 records).</span>`;
+          blocks.push(`<div style="margin-top:3px; color:#64748b;">Enter 2+ language codes (e.g. <code>rus, eng</code>) to require all in MARC 008 + 041$a (max 100 records).</div>`);
+        }
+
+        if (blocks.length) {
+          hint.innerHTML = blocks.join('');
           hint.style.display = 'block';
         } else {
           hint.style.display = 'none';
@@ -3112,7 +3664,10 @@
     }
 
     ['subjInput', 'subdivInput', 'langInput', 'authorInput', 'dateFromInput', 'dateToInput', 'cnInput', 'countryInput', 'placeInput', 'geoInput']
-      .forEach(id => document.getElementById(id).addEventListener('input', updateCqlPreview));
+      .forEach(id => document.getElementById(id).addEventListener('input', () => {
+        if (id === 'langInput') syncHarvesterLangFamilyFromInput();
+        updateCqlPreview();
+      }));
     
     ['formatSelect', 'suppressChk', 'chkTranslationsOnly', 'locFilterSelect']
       .forEach(id => {
@@ -4663,7 +5218,7 @@
           ${makeField('Srce', srce, `Srce (008/39): ${srce || '[blank] (National cataloging agency)'}`)}
           ${makeField('Audn', audn, `Audn (008/22): ${audn || '[blank] (Unknown or unspecified)'}`)}
           ${makeField('Ctrl', ctrl, `Ctrl (Leader/08): ${ctrl || '[blank] (No specified type)'}`)}
-          ${makeField('Lang', lang, `Lang (008/35-37): ${lang}`, 36)}
+          ${makeField('Lang', lang, `Lang (008/35-37): ${formatMarcLanguageLabel(lang)}`, 36)}
         </div>
       `;
 
@@ -4674,7 +5229,7 @@
           ${makeField('Conf', conf, `Conf (008/29): ${conf === '1' ? '1 (Conference pub)' : '0 (Not a conference)'}`)}
           ${makeField('Biog', biog, `Biog (008/34): ${biog || '[blank] (No biographical material)'}`)}
           ${makeField('MRec', mrec, `MRec (008/38): ${mrec || '[blank] (Not modified)'}`)}
-          ${makeField('Ctry', ctry, `Ctry (008/15-17): ${ctry}`, 36)}
+          ${makeField('Ctry', ctry, `Ctry (008/15-17): ${formatMarcCountryLabel(ctry)}`, 36)}
         </div>
       `;
 
@@ -4930,9 +5485,13 @@
     setInterval(loadStatus, 10000);
 
     function resetForm() {
+      closeAllMarcAcMenus();
       document.getElementById('subjInput').value = '';
       document.getElementById('subdivInput').value = '';
       document.getElementById('langInput').value = '';
+      if (document.getElementById('langFamilySelect')) document.getElementById('langFamilySelect').value = '';
+      const lfNotice = document.getElementById('langFamilyNotice');
+      if (lfNotice) { lfNotice.style.display = 'none'; lfNotice.textContent = ''; }
       if (document.getElementById('langModeSelect')) document.getElementById('langModeSelect').value = 'or';
       document.getElementById('authorInput').value = '';
       document.getElementById('dateFromInput').value = '';
@@ -5554,7 +6113,10 @@
     };
 
     function onAnaAreaRubricChange() {
+      closeAllMarcAcMenus();
       const rubricKey = document.getElementById('anaAreaRubricSelect').value;
+      const famSel = document.getElementById('anaLangFamilySelect');
+      if (famSel && rubricKey) famSel.value = '';
       const langInput = document.getElementById('anaLangInput');
       const noticeEl = document.getElementById('anaRubricNotice');
       if (rubricKey && AREA_RUBRIC_DEFINITIONS[rubricKey]) {
@@ -5575,6 +6137,7 @@
     function onAnaLangInputManual() {
       const val = document.getElementById('anaLangInput').value.trim().toLowerCase();
       const rubricSelect = document.getElementById('anaAreaRubricSelect');
+      const famSelect = document.getElementById('anaLangFamilySelect');
       const noticeEl = document.getElementById('anaRubricNotice');
       let matchedKey = '';
       for (const [k, def] of Object.entries(AREA_RUBRIC_DEFINITIONS)) {
@@ -5583,10 +6146,26 @@
           break;
         }
       }
-      rubricSelect.value = matchedKey;
+      let matchedFamId = '';
+      if (!matchedKey) {
+        for (const fam of MARC_LANGUAGE_FAMILIES) {
+          if ((fam.codes || []).join(', ').toLowerCase() === val) {
+            matchedFamId = fam.id;
+            break;
+          }
+        }
+      }
+      if (rubricSelect) rubricSelect.value = matchedKey;
+      if (famSelect) famSelect.value = matchedFamId;
       if (noticeEl) {
         if (matchedKey) {
           noticeEl.textContent = AREA_RUBRIC_DEFINITIONS[matchedKey].desc;
+          noticeEl.style.display = 'block';
+        } else if (matchedFamId && MARC_LANGUAGE_FAMILY_MAP[matchedFamId]) {
+          const fam = MARC_LANGUAGE_FAMILY_MAP[matchedFamId];
+          const cleanLabel = fam.label.replace(/^↳\s*/, '');
+          const spk = (fam.speakers && !cleanLabel.includes(fam.speakers)) ? ` (${fam.speakers})` : '';
+          noticeEl.textContent = `🌳 ${cleanLabel}${spk} — ${fam.codes.length} MARC 21 codes (Boolean OR): ${fam.note || ''}`;
           noticeEl.style.display = 'block';
         } else {
           noticeEl.style.display = 'none';
@@ -5713,8 +6292,10 @@
     }
 
     function clearAllAnalysis() {
+      closeAllMarcAcMenus();
       // 1. Reset all filter inputs
       if (document.getElementById('anaAreaRubricSelect')) document.getElementById('anaAreaRubricSelect').value = '';
+      if (document.getElementById('anaLangFamilySelect')) document.getElementById('anaLangFamilySelect').value = '';
       const noticeEl = document.getElementById('anaRubricNotice');
       if (noticeEl) {
         noticeEl.style.display = 'none';
@@ -9433,6 +10014,12 @@
 
     loadStatus();
     loadMarcCountryCodes();
+    loadMarcLanguageCodes();
+    loadMarcLanguageFamilies();
+    attachMarcMultiAutocomplete('langInput', 'langInputAcMenu', 'language');
+    attachMarcMultiAutocomplete('anaLangInput', 'anaLangInputAcMenu', 'language');
+    attachMarcMultiAutocomplete('countryInput', 'countryInputAcMenu', 'country');
+    attachMarcMultiAutocomplete('anaCountryInput', 'anaCountryInputAcMenu', 'country');
     loadSavedCountLogs();
     loadSessionState();
     updateAppendModeStyle();

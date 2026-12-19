@@ -1,0 +1,6181 @@
+{
+  "aar": {
+    "code": "aar",
+    "name": "Afar",
+    "status": "current",
+    "aliases": [
+      "Adaiel",
+      "Danakil"
+    ]
+  },
+  "abk": {
+    "code": "abk",
+    "name": "Abkhaz",
+    "status": "current"
+  },
+  "ace": {
+    "code": "ace",
+    "name": "Achinese",
+    "status": "current",
+    "aliases": [
+      "Atjeh"
+    ]
+  },
+  "ach": {
+    "code": "ach",
+    "name": "Acoli",
+    "status": "current",
+    "aliases": [
+      "Acholi",
+      "Gang",
+      "Lwo",
+      "Shuli"
+    ]
+  },
+  "ada": {
+    "code": "ada",
+    "name": "Adangme",
+    "status": "current",
+    "aliases": [
+      "Dangme"
+    ]
+  },
+  "ady": {
+    "code": "ady",
+    "name": "Adygei",
+    "status": "current",
+    "aliases": [
+      "Circassian, Lower",
+      "Circassian, West",
+      "Kiakh",
+      "Kjax",
+      "Lower Circassian",
+      "West Circassian"
+    ]
+  },
+  "afa": {
+    "code": "afa",
+    "name": "Afroasiatic (Other)",
+    "status": "current",
+    "aliases": [
+      "Angas",
+      "Bidiyo",
+      "Bura-Pabir",
+      "Daba (Cameroon and Nigeria)",
+      "Dangaleat",
+      "Day (Chad)",
+      "Gabri",
+      "Gamo (Ethiopia)",
+      "Glavda",
+      "Goemai",
+      "Gude",
+      "Guruntum-Mbaaru",
+      "Hedi",
+      "Huba",
+      "Jongor",
+      "Kamwe",
+      "Kanakuru",
+      "Kapsiki",
+      "Kera",
+      "Mada (Cameroon)",
+      "Mafa",
+      "Male (Ethiopia)",
+      "Masa (Chadic)",
+      "Miship",
+      "Miya",
+      "Musgu",
+      "Muyang",
+      "Nancere",
+      "Ngizim",
+      "Paduko",
+      "Ron",
+      "Saya",
+      "Sheko",
+      "Southern Mofu",
+      "Tera",
+      "Tumak",
+      "Tupuri",
+      "Uldeme",
+      "Wandala",
+      "Yemsa",
+      "Zaar",
+      "Zulgo"
+    ]
+  },
+  "afh": {
+    "code": "afh",
+    "name": "Afrihili (Artificial language)",
+    "status": "current"
+  },
+  "afr": {
+    "code": "afr",
+    "name": "Afrikaans",
+    "status": "current",
+    "aliases": [
+      "Afrikander",
+      "Cape Dutch"
+    ]
+  },
+  "ain": {
+    "code": "ain",
+    "name": "Ainu",
+    "status": "current"
+  },
+  "ajm": {
+    "code": "ajm",
+    "name": "Aljamía",
+    "status": "discontinued"
+  },
+  "aka": {
+    "code": "aka",
+    "name": "Akan",
+    "status": "current",
+    "aliases": [
+      "Twi-Fante"
+    ]
+  },
+  "akk": {
+    "code": "akk",
+    "name": "Akkadian",
+    "status": "current",
+    "aliases": [
+      "Assyro-Babylonian",
+      "Babylonian"
+    ]
+  },
+  "alb": {
+    "code": "alb",
+    "name": "Albanian",
+    "status": "current",
+    "iso_t": "sqi",
+    "aliases": [
+      "Calabrian Albanian"
+    ]
+  },
+  "ale": {
+    "code": "ale",
+    "name": "Aleut",
+    "status": "current",
+    "aliases": [
+      "Eleuth"
+    ]
+  },
+  "alg": {
+    "code": "alg",
+    "name": "Algonquian (Other)",
+    "status": "current",
+    "aliases": [
+      "Abenaki",
+      "Algonquin",
+      "Atakapa",
+      "Atikamekw",
+      "Fox",
+      "Gros Ventre (Algonquian)",
+      "Illinois",
+      "Kickapoo",
+      "Mahican",
+      "Massachuset",
+      "Menominee",
+      "Miami (Ind. and Okla.)",
+      "Mohegan",
+      "Montagnais",
+      "Naskapi",
+      "Passamaquoddy",
+      "Penobscot",
+      "Potawatomi",
+      "Powhatan",
+      "Quileute",
+      "Roanoak",
+      "Shawnee",
+      "Wampanoag",
+      "Yurok"
+    ]
+  },
+  "alt": {
+    "code": "alt",
+    "name": "Altai",
+    "status": "current",
+    "aliases": [
+      "Oirat (Turkic)",
+      "Southern Altai",
+      "Tubalar"
+    ]
+  },
+  "amh": {
+    "code": "amh",
+    "name": "Amharic",
+    "status": "current",
+    "aliases": [
+      "Amarigna",
+      "Amarinya"
+    ]
+  },
+  "ang": {
+    "code": "ang",
+    "name": "English, Old (ca. 450-1100)",
+    "status": "current",
+    "aliases": [
+      "Anglo-Saxon",
+      "Old English",
+      "West Saxon"
+    ]
+  },
+  "anp": {
+    "code": "anp",
+    "name": "Angika",
+    "status": "current",
+    "aliases": [
+      "Anga"
+    ]
+  },
+  "apa": {
+    "code": "apa",
+    "name": "Apache languages",
+    "status": "current",
+    "aliases": [
+      "Chiricahua",
+      "Mescalero",
+      "White Mountain Apache"
+    ]
+  },
+  "ara": {
+    "code": "ara",
+    "name": "Arabic",
+    "status": "current",
+    "aliases": [
+      "Hassaniyya"
+    ]
+  },
+  "arc": {
+    "code": "arc",
+    "name": "Aramaic",
+    "status": "current",
+    "aliases": [
+      "Aramean",
+      "Biblical Aramaic",
+      "Chaldaic",
+      "Chaldean (Aramaic)",
+      "Chaldee"
+    ]
+  },
+  "arg": {
+    "code": "arg",
+    "name": "Aragonese",
+    "status": "current",
+    "aliases": [
+      "Altoaragonés",
+      "Aragoieraz",
+      "Aragonés",
+      "Fabla Aragonesa",
+      "High Aragonese",
+      "Patués",
+      "Spanish, Aragonese"
+    ]
+  },
+  "arm": {
+    "code": "arm",
+    "name": "Armenian",
+    "status": "current",
+    "iso_t": "hye",
+    "aliases": [
+      "Khayasa"
+    ]
+  },
+  "arn": {
+    "code": "arn",
+    "name": "Mapuche",
+    "status": "current",
+    "aliases": [
+      "Araucanian",
+      "Mapudungun"
+    ]
+  },
+  "arp": {
+    "code": "arp",
+    "name": "Arapaho",
+    "status": "current"
+  },
+  "art": {
+    "code": "art",
+    "name": "Artificial (Other)",
+    "status": "current",
+    "aliases": [
+      "Ande (Artificial language)",
+      "Babm",
+      "Balaibalan",
+      "Enochian",
+      "Europanto",
+      "Glosa (Artificial language)",
+      "International auxiliari linguo (Artificial language)",
+      "Loglan (Artificial language)",
+      "Neo (Artificial language)",
+      "Novial (Artificial language)",
+      "Tsolyáni (Artificial language)",
+      "Vela (Artificial language)"
+    ]
+  },
+  "arw": {
+    "code": "arw",
+    "name": "Arawak",
+    "status": "current",
+    "aliases": [
+      "Loko (Arawakan)",
+      "Lokono"
+    ]
+  },
+  "asm": {
+    "code": "asm",
+    "name": "Assamese",
+    "status": "current",
+    "aliases": [
+      "Kāmrūpī",
+      "Rābhāmija"
+    ]
+  },
+  "ast": {
+    "code": "ast",
+    "name": "Bable",
+    "status": "current",
+    "aliases": [
+      "Asturian"
+    ]
+  },
+  "ath": {
+    "code": "ath",
+    "name": "Athapascan (Other)",
+    "status": "current",
+    "aliases": [
+      "Ahtena",
+      "Carrier",
+      "Chilcotin",
+      "Dena'ina",
+      "Kaska",
+      "Kiowa Apache",
+      "Koyukon",
+      "Sarsi",
+      "Sekani-Beaver",
+      "Southern Tutchone",
+      "Tagish",
+      "Tahltan",
+      "Tanacross",
+      "Tsattine",
+      "Upper Tanana",
+      "Upper Umpqua"
+    ]
+  },
+  "aus": {
+    "code": "aus",
+    "name": "Australian languages",
+    "status": "current",
+    "aliases": [
+      "Adnyamathanha",
+      "Alawa",
+      "Alyawarra",
+      "Anindilyakwa",
+      "Awabakal",
+      "Bandjalang",
+      "Bidjara",
+      "Biri (Australia)",
+      "Burarra",
+      "Butchulla",
+      "Darling River dialects",
+      "Dhungutti",
+      "Djaru",
+      "Djinang",
+      "Djingili",
+      "Eastern Arrernte",
+      "Garawa",
+      "Gidabal",
+      "Gubbi-Gubbi",
+      "Gugada",
+      "Gumatj",
+      "Gungabula",
+      "Gunian",
+      "Gunwinggu",
+      "Gupapuyngu",
+      "Guugu Yimithirr",
+      "Iwaidja",
+      "Jaminjung",
+      "Kala Lagaw Ya",
+      "Kalkatungu",
+      "Kattang",
+      "Kitja",
+      "Kuku-Yalanji",
+      "Kuuku Ya'u",
+      "Kwini",
+      "Malgana",
+      "Mandjildjara",
+      "Mangarayi",
+      "Maranunggu",
+      "Marringarr",
+      "Martu Wangka",
+      "Murrinhpatha",
+      "Nakara",
+      "Narangga",
+      "Narrinyeri",
+      "Ngaanyatjarra",
+      "Ngandi",
+      "Ngangikurunggurr",
+      "Ngarinyin",
+      "Ngarla",
+      "Ngarluma",
+      "Nukunu",
+      "Nunggubuyu",
+      "Peek whuurung",
+      "Pintupi",
+      "Pitjantjatjara",
+      "Proto Mirndi",
+      "Ritharrngu",
+      "Tharrkari",
+      "Tiwi (Australia)",
+      "Umpila",
+      "Walmajarri",
+      "Wandarang",
+      "Wanʼguri",
+      "Warlpiri",
+      "Warumungu",
+      "Western Arrernte",
+      "Western Desert",
+      "Wik-Munkan",
+      "Wik-Ngathan",
+      "Worora",
+      "Wunambal",
+      "Yandruwandha",
+      "Yanyuwa",
+      "Yawuru",
+      "Yidiny",
+      "Yindjibarndi",
+      "Yinhawangka",
+      "Yualyai",
+      "Yugambeh"
+    ]
+  },
+  "ava": {
+    "code": "ava",
+    "name": "Avaric",
+    "status": "current"
+  },
+  "ave": {
+    "code": "ave",
+    "name": "Avestan",
+    "status": "current",
+    "aliases": [
+      "Avesta",
+      "Bactrian, Old (Avestan)",
+      "Old Bactrian (Avestan)",
+      "Zend"
+    ]
+  },
+  "awa": {
+    "code": "awa",
+    "name": "Awadhi",
+    "status": "current"
+  },
+  "aym": {
+    "code": "aym",
+    "name": "Aymara",
+    "status": "current",
+    "aliases": [
+      "Aimara"
+    ]
+  },
+  "aze": {
+    "code": "aze",
+    "name": "Azerbaijani",
+    "status": "current",
+    "aliases": [
+      "Azari",
+      "Azeri",
+      "Afshar"
+    ]
+  },
+  "bad": {
+    "code": "bad",
+    "name": "Banda languages",
+    "status": "current",
+    "aliases": [
+      "Banda (Central Africa)",
+      "Linda"
+    ]
+  },
+  "bai": {
+    "code": "bai",
+    "name": "Bamileke languages",
+    "status": "current",
+    "aliases": [
+      "Bandjoun",
+      "Fe'fe'",
+      "Ngyemboon",
+      "Yemba"
+    ]
+  },
+  "bak": {
+    "code": "bak",
+    "name": "Bashkir",
+    "status": "current"
+  },
+  "bal": {
+    "code": "bal",
+    "name": "Baluchi",
+    "status": "current",
+    "aliases": [
+      "Balochi",
+      "Beloutchi",
+      "Biluchi"
+    ]
+  },
+  "bam": {
+    "code": "bam",
+    "name": "Bambara",
+    "status": "current",
+    "aliases": [
+      "Bamana (Mandekan)",
+      "Bamanankan"
+    ]
+  },
+  "ban": {
+    "code": "ban",
+    "name": "Balinese",
+    "status": "current"
+  },
+  "baq": {
+    "code": "baq",
+    "name": "Basque",
+    "status": "current",
+    "iso_t": "eus",
+    "aliases": [
+      "Euskara"
+    ]
+  },
+  "bas": {
+    "code": "bas",
+    "name": "Basa",
+    "status": "current"
+  },
+  "bat": {
+    "code": "bat",
+    "name": "Baltic (Other)",
+    "status": "current",
+    "aliases": [
+      "Curonian",
+      "Proto-Baltic",
+      "Prussian"
+    ]
+  },
+  "bej": {
+    "code": "bej",
+    "name": "Beja",
+    "status": "current",
+    "aliases": [
+      "Bedawiye",
+      "Bedja",
+      "Bishári"
+    ]
+  },
+  "bel": {
+    "code": "bel",
+    "name": "Belarusian",
+    "status": "current",
+    "aliases": [
+      "Belarusan",
+      "Belorussian",
+      "Byelorussian",
+      "Russian, White",
+      "Ruthenian, White",
+      "White Russian",
+      "White Ruthenian"
+    ]
+  },
+  "bem": {
+    "code": "bem",
+    "name": "Bemba",
+    "status": "current"
+  },
+  "ben": {
+    "code": "ben",
+    "name": "Bengali",
+    "status": "current",
+    "aliases": [
+      "Banga-Bhasa",
+      "Bangala",
+      "Bangla",
+      "Sylheti"
+    ]
+  },
+  "ber": {
+    "code": "ber",
+    "name": "Berber (Other)",
+    "status": "current",
+    "aliases": [
+      "Mzab",
+      "Rif",
+      "Shilha",
+      "Tamazight",
+      "Taznatit"
+    ]
+  },
+  "bho": {
+    "code": "bho",
+    "name": "Bhojpuri",
+    "status": "current",
+    "aliases": [
+      "Bajpuri",
+      "Bhojapuri",
+      "Bhozpuri",
+      "Bihari (Bhojpuri)",
+      "Deswali (Bhojpuri)",
+      "Khotla",
+      "Piscimas",
+      "Sadani",
+      "Western Standard Bhojpuri"
+    ]
+  },
+  "bih": {
+    "code": "bih",
+    "name": "Bihari (Other)",
+    "status": "current",
+    "aliases": [
+      "Behari",
+      "Bajjika",
+      "Kudmali",
+      "Panchpargania"
+    ]
+  },
+  "bik": {
+    "code": "bik",
+    "name": "Bikol",
+    "status": "current",
+    "aliases": [
+      "Vikol"
+    ]
+  },
+  "bin": {
+    "code": "bin",
+    "name": "Edo",
+    "status": "current",
+    "aliases": [
+      "Bini"
+    ]
+  },
+  "bis": {
+    "code": "bis",
+    "name": "Bislama",
+    "status": "current",
+    "aliases": [
+      "Beach-la-mar",
+      "Bêche-de-mer",
+      "Bichelamar"
+    ]
+  },
+  "bla": {
+    "code": "bla",
+    "name": "Siksika",
+    "status": "current",
+    "aliases": [
+      "Blackfoot"
+    ]
+  },
+  "bnt": {
+    "code": "bnt",
+    "name": "Bantu (Other)",
+    "status": "current",
+    "aliases": [
+      "Abo (Cameroon)",
+      "Aduma",
+      "Aka (Central African Republic)",
+      "Asu",
+      "Bafia",
+      "Bakundu",
+      "Bati",
+      "Bekwil",
+      "Bembe (Congo (Brazzaville))",
+      "Benga",
+      "Bisa (Bantu)",
+      "Bobangi",
+      "Bolia",
+      "Boma (Congo)",
+      "Bomitaba",
+      "Bondei",
+      "Bube",
+      "Bubi (Gabon)",
+      "Budu",
+      "Bukusu",
+      "Bulu",
+      "Camtho",
+      "Chaga",
+      "Chokwe",
+      "Chopi",
+      "Comorian",
+      "Diriku",
+      "Doko (Congo)",
+      "Duruma",
+      "Embu",
+      "Enahara",
+      "Fipa",
+      "Fuliru",
+      "Ganguela",
+      "Geviya",
+      "Giryama",
+      "Gisu",
+      "Gungu",
+      "Gusii",
+      "Gweno",
+      "Gwere",
+      "Ha",
+      "Haya",
+      "Hehe",
+      "Hunde",
+      "Ikizu",
+      "Ila",
+      "Jita",
+      "Kahe",
+      "Kako",
+      "Kalanga (Botswana and Zimbabwe)",
+      "Kanyok",
+      "Kaonde",
+      "Kare",
+      "Kele (Gabon)",
+      "Kete",
+      "Kom (Cameroon)",
+      "Kombe",
+      "Komo (Congo)",
+      "Koonzime",
+      "Kuria",
+      "Kwangali",
+      "Kwese",
+      "Kwiri",
+      "Lala",
+      "Lega",
+      "Lenje",
+      "Logooli",
+      "Lomwe (Malawi)",
+      "Londo",
+      "Lucazi",
+      "Luvale",
+      "Luyana",
+      "Luyia",
+      "Maka (Cameroon)",
+      "Makhuwa",
+      "Makonde",
+      "Makwe",
+      "Mashami",
+      "Mbala (Bandundu, Congo)",
+      "Mbete",
+      "Mbo (Cameroon)",
+      "Mbosi",
+      "Mbukushu",
+      "Mbunda (Angola and Zambia)",
+      "Meru",
+      "Mijikenda languages",
+      "Mituku",
+      "Mkaaʼ",
+      "Mochi",
+      "Mpiemo",
+      "Mpongwe",
+      "Mpur (Congo)",
+      "Myene",
+      "Nambya",
+      "Nande",
+      "Ndau",
+      "Ndumu",
+      "Ngonde",
+      "Ngul",
+      "Nsenga",
+      "Ntomba",
+      "Nyaneka",
+      "Nyanga",
+      "Nyaturu",
+      "Nyole (Uganda)",
+      "Nyungwe",
+      "Nzebi",
+      "Pangwa",
+      "Pelende",
+      "Pende",
+      "Pokomo",
+      "Punu",
+      "Rangi",
+      "Ronga",
+      "Ruri",
+      "Ruund",
+      "Saamia",
+      "Sakata",
+      "Salampasu",
+      "Sanga",
+      "Sangu (Gabon)",
+      "Sangu (Tanzania)",
+      "Sena",
+      "Shambala",
+      "Shi",
+      "Shimaore",
+      "Simbiti",
+      "Soga",
+      "Songye",
+      "Subiya",
+      "Suku (Congo)",
+      "Sumbwa",
+      "Taita",
+      "Talinga-Bwisi",
+      "Teke",
+      "Tembo (Sud-Kivu, Congo)",
+      "Temi",
+      "Tetela",
+      "Tharaka",
+      "Tiene",
+      "Tiriki",
+      "Tonga (Inhambane)",
+      "Tonga (Zambezi)",
+      "Tooro",
+      "Tsogo",
+      "Tswa",
+      "Tunen",
+      "Yaka (Congo and Angola)",
+      "Yanzi",
+      "Yombe (Congo and Angola)",
+      "Zanaki",
+      "Zigula",
+      "Zinza"
+    ]
+  },
+  "bos": {
+    "code": "bos",
+    "name": "Bosnian",
+    "status": "current"
+  },
+  "bra": {
+    "code": "bra",
+    "name": "Braj",
+    "status": "current",
+    "aliases": [
+      "Braj bhākhā",
+      "Braj bhāshā",
+      "Pingal"
+    ]
+  },
+  "bre": {
+    "code": "bre",
+    "name": "Breton",
+    "status": "current",
+    "aliases": [
+      "Armoric"
+    ]
+  },
+  "btk": {
+    "code": "btk",
+    "name": "Batak",
+    "status": "current",
+    "aliases": [
+      "Batta (Sumatra)",
+      "Alas",
+      "Angkola",
+      "Dairi Pakpak",
+      "Karo-Batak",
+      "Mandailing",
+      "Simelungun",
+      "Toba-Batak"
+    ]
+  },
+  "bua": {
+    "code": "bua",
+    "name": "Buriat",
+    "status": "current",
+    "aliases": [
+      "Buryat",
+      "Mongolian, Northern",
+      "Northern Mongolian"
+    ]
+  },
+  "bug": {
+    "code": "bug",
+    "name": "Bugis",
+    "status": "current",
+    "aliases": [
+      "Buginese"
+    ]
+  },
+  "bul": {
+    "code": "bul",
+    "name": "Bulgarian",
+    "status": "current"
+  },
+  "bur": {
+    "code": "bur",
+    "name": "Burmese",
+    "status": "current",
+    "iso_t": "mya"
+  },
+  "byn": {
+    "code": "byn",
+    "name": "Bilin",
+    "status": "current"
+  },
+  "cad": {
+    "code": "cad",
+    "name": "Caddo",
+    "status": "current"
+  },
+  "cai": {
+    "code": "cai",
+    "name": "Central American Indian (Other)",
+    "status": "current",
+    "aliases": [
+      "Amuzgo",
+      "Boruca",
+      "Bribri",
+      "Cabecar",
+      "Cahita",
+      "Cahuilla",
+      "Chatino",
+      "Chiapanec",
+      "Chinantecan languages",
+      "Chocho",
+      "Chontal",
+      "Cochimi",
+      "Comanche",
+      "Cora",
+      "Cuicatec",
+      "Cuitlateco",
+      "Cupeño",
+      "Eudeve",
+      "Garifuna",
+      "Guarijío",
+      "Guatuso",
+      "Guaymi",
+      "Hopi",
+      "Huave",
+      "Huichol",
+      "Ixcateco",
+      "Jicaque",
+      "Kawaiisu",
+      "Kiowa",
+      "Lenca",
+      "Mangue",
+      "Matagalpa",
+      "Mayo (Piman)",
+      "Mazateco",
+      "Miskito",
+      "Mixe",
+      "Mixtec",
+      "Opata",
+      "Panamint",
+      "Pima",
+      "Popoloca",
+      "Rama",
+      "Seri",
+      "Serrano",
+      "Sierra Popoluca",
+      "Southern Paiute",
+      "Sumo",
+      "Tarahumara",
+      "Tarascan",
+      "Tepehuan",
+      "Terraba",
+      "Tewa",
+      "Tlapanec",
+      "Tohono O'odham",
+      "Totonac",
+      "Trique",
+      "Ulva",
+      "Ute",
+      "Xinca",
+      "Yaqui",
+      "Zoque"
+    ]
+  },
+  "cam": {
+    "code": "cam",
+    "name": "Khmer",
+    "status": "discontinued"
+  },
+  "car": {
+    "code": "car",
+    "name": "Carib",
+    "status": "current",
+    "aliases": [
+      "Galibi"
+    ]
+  },
+  "cat": {
+    "code": "cat",
+    "name": "Catalan",
+    "status": "current",
+    "aliases": [
+      "Majorcan Catalan",
+      "Valencian Catalan"
+    ]
+  },
+  "cau": {
+    "code": "cau",
+    "name": "Caucasian (Other)",
+    "status": "current",
+    "aliases": [
+      "Abazin",
+      "Bats",
+      "Bezhta",
+      "Botlikh",
+      "Budukh",
+      "Chamalal",
+      "Dido",
+      "Ginukh",
+      "Hunzib",
+      "Kubachi",
+      "Lak",
+      "Laz",
+      "Mingrelian",
+      "Svan",
+      "Tabasaran",
+      "Tsakhur",
+      "Ubykh",
+      "Udi"
+    ]
+  },
+  "ceb": {
+    "code": "ceb",
+    "name": "Cebuano",
+    "status": "current",
+    "aliases": [
+      "Binisaya",
+      "Bisayan",
+      "Sebuano",
+      "Sinugboanon",
+      "Sugbuanon",
+      "Sugbuhanon",
+      "Visayan"
+    ]
+  },
+  "cel": {
+    "code": "cel",
+    "name": "Celtic (Other)",
+    "status": "current",
+    "aliases": [
+      "Celtiberian",
+      "Gaulish",
+      "Proto-Celtic",
+      "Welsh, Middle (ca. 1100-1400)",
+      "Welsh, Old (to 1100)"
+    ]
+  },
+  "cha": {
+    "code": "cha",
+    "name": "Chamorro",
+    "status": "current",
+    "aliases": [
+      "Tjamoro"
+    ]
+  },
+  "chb": {
+    "code": "chb",
+    "name": "Chibcha",
+    "status": "current"
+  },
+  "che": {
+    "code": "che",
+    "name": "Chechen",
+    "status": "current",
+    "aliases": [
+      "Tchetchen"
+    ]
+  },
+  "chg": {
+    "code": "chg",
+    "name": "Chagatai",
+    "status": "current",
+    "aliases": [
+      "Dschagatai",
+      "Jagataic",
+      "Old Uzbek",
+      "Tschagatai",
+      "Uzbek, Old"
+    ]
+  },
+  "chi": {
+    "code": "chi",
+    "name": "Chinese",
+    "status": "current",
+    "iso_t": "zho",
+    "aliases": [
+      "Cantonese",
+      "Mandarin"
+    ]
+  },
+  "chk": {
+    "code": "chk",
+    "name": "Chuukese",
+    "status": "current",
+    "aliases": [
+      "Truk"
+    ]
+  },
+  "chm": {
+    "code": "chm",
+    "name": "Mari",
+    "status": "current",
+    "aliases": [
+      "Cheremissian"
+    ]
+  },
+  "chn": {
+    "code": "chn",
+    "name": "Chinook jargon",
+    "status": "current",
+    "aliases": [
+      "Chinook pidgin"
+    ]
+  },
+  "cho": {
+    "code": "cho",
+    "name": "Choctaw",
+    "status": "current",
+    "aliases": [
+      "Chahta"
+    ]
+  },
+  "chp": {
+    "code": "chp",
+    "name": "Chipewyan",
+    "status": "current",
+    "aliases": [
+      "Dene (Chipewyan)",
+      "Montagnais (Athapascan)"
+    ]
+  },
+  "chr": {
+    "code": "chr",
+    "name": "Cherokee",
+    "status": "current"
+  },
+  "chu": {
+    "code": "chu",
+    "name": "Church Slavic",
+    "status": "current",
+    "aliases": [
+      "Bulgarian, Old (to 1100)",
+      "Old Bulgarian (to 1100)",
+      "Old Church Slavic",
+      "Old Slovenian",
+      "Slavonic, Old Church",
+      "Slovenian, Old",
+      "Old Church Slavonic",
+      "OCS"
+    ]
+  },
+  "chv": {
+    "code": "chv",
+    "name": "Chuvash",
+    "status": "current"
+  },
+  "chy": {
+    "code": "chy",
+    "name": "Cheyenne",
+    "status": "current"
+  },
+  "cmc": {
+    "code": "cmc",
+    "name": "Chamic languages",
+    "status": "current",
+    "aliases": [
+      "Cham",
+      "Haroi",
+      "Jarai",
+      "Rade",
+      "Roglai"
+    ]
+  },
+  "cnr": {
+    "code": "cnr",
+    "name": "Montenegrin",
+    "status": "current"
+  },
+  "cop": {
+    "code": "cop",
+    "name": "Coptic",
+    "status": "current"
+  },
+  "cor": {
+    "code": "cor",
+    "name": "Cornish",
+    "status": "current"
+  },
+  "cos": {
+    "code": "cos",
+    "name": "Corsican",
+    "status": "current",
+    "aliases": [
+      "Corse",
+      "Corsi",
+      "Corso",
+      "Corsu"
+    ]
+  },
+  "cpe": {
+    "code": "cpe",
+    "name": "Creoles and Pidgins, English-based (Other)",
+    "status": "current",
+    "aliases": [
+      "Bamyili Creole",
+      "Djuka",
+      "English-based Creoles and Pidgins (Other)",
+      "Fitzroy Valley Kriol",
+      "Hawaiian Pidgin English",
+      "Jamaican Creole",
+      "Krio",
+      "Kriol",
+      "Pijin",
+      "Pidgin English",
+      "Saramaccan",
+      "Sea Islands Creole"
+    ]
+  },
+  "cpf": {
+    "code": "cpf",
+    "name": "Creoles and Pidgins, French-based (Other)",
+    "status": "current",
+    "aliases": [
+      "French-based Creoles and Pidgins (Other)",
+      "Dominican French Creole",
+      "Louisiana French Creole",
+      "Mauritian French Creole",
+      "Michif",
+      "Reunionese French Creole",
+      "Seychellois French Creole"
+    ]
+  },
+  "cpp": {
+    "code": "cpp",
+    "name": "Creoles and Pidgins, Portuguese-based (Other)",
+    "status": "current",
+    "aliases": [
+      "Portuguese-based Creoles and Pidgins (Other)",
+      "Annobon",
+      "Cape Verde Creole",
+      "Crioulo",
+      "Indo-Portuguese"
+    ]
+  },
+  "cre": {
+    "code": "cre",
+    "name": "Cree",
+    "status": "current",
+    "aliases": [
+      "Cris",
+      "Knistenaux",
+      "Maskegon"
+    ]
+  },
+  "crh": {
+    "code": "crh",
+    "name": "Crimean Tatar",
+    "status": "current",
+    "aliases": [
+      "Crimean Turkish",
+      "Tatar, Crimean",
+      "Turkish, Crimean"
+    ]
+  },
+  "crp": {
+    "code": "crp",
+    "name": "Creoles and Pidgins (Other)",
+    "status": "current",
+    "aliases": [
+      "Pidgins",
+      "Ambonese Malay",
+      "Betawi",
+      "Chabacano",
+      "Fanakalo",
+      "Kituba (Congo (Democratic Republic))",
+      "Naga Pidgin",
+      "Petjo",
+      "San Basilio del Palenque Spanish Creole",
+      "Unami jargon"
+    ]
+  },
+  "csb": {
+    "code": "csb",
+    "name": "Kashubian",
+    "status": "current",
+    "aliases": [
+      "Cashubian"
+    ]
+  },
+  "cus": {
+    "code": "cus",
+    "name": "Cushitic (Other)",
+    "status": "current",
+    "aliases": [
+      "Alaba",
+      "Burji",
+      "Dasenech",
+      "Gedeo",
+      "Hadiya",
+      "Iraqw",
+      "Kambata",
+      "Qebena",
+      "Rendille",
+      "Tunni"
+    ]
+  },
+  "cze": {
+    "code": "cze",
+    "name": "Czech",
+    "status": "current",
+    "iso_t": "ces",
+    "aliases": [
+      "Bohemian"
+    ]
+  },
+  "dak": {
+    "code": "dak",
+    "name": "Dakota",
+    "status": "current",
+    "aliases": [
+      "Sioux",
+      "Assiniboine",
+      "Lakota",
+      "Santee",
+      "Yankton"
+    ]
+  },
+  "dan": {
+    "code": "dan",
+    "name": "Danish",
+    "status": "current"
+  },
+  "dar": {
+    "code": "dar",
+    "name": "Dargwa",
+    "status": "current",
+    "aliases": [
+      "Darghi",
+      "Dargin"
+    ]
+  },
+  "day": {
+    "code": "day",
+    "name": "Dayak",
+    "status": "current",
+    "aliases": [
+      "Bidayuh",
+      "Bideyu",
+      "Dajak",
+      "Dyak",
+      "Kendayan",
+      "Land Dayak",
+      "Biatah"
+    ]
+  },
+  "del": {
+    "code": "del",
+    "name": "Delaware",
+    "status": "current",
+    "aliases": [
+      "Lenape",
+      "Lenni Lenape",
+      "Munsee"
+    ]
+  },
+  "den": {
+    "code": "den",
+    "name": "Slavey",
+    "status": "current",
+    "aliases": [
+      "Dené (Slavey)",
+      "Dené Tha",
+      "Ethchaottine",
+      "Mackenzian",
+      "North Slavey",
+      "Slave",
+      "Slavi",
+      "South Slavey",
+      "Kawchottine"
+    ]
+  },
+  "dgr": {
+    "code": "dgr",
+    "name": "Tlicho",
+    "status": "current",
+    "aliases": [
+      "Dogrib",
+      "Thlingchadinne"
+    ]
+  },
+  "din": {
+    "code": "din",
+    "name": "Dinka",
+    "status": "current",
+    "aliases": [
+      "Denca"
+    ]
+  },
+  "div": {
+    "code": "div",
+    "name": "Divehi",
+    "status": "current",
+    "aliases": [
+      "Dhivehi",
+      "Maldivian"
+    ]
+  },
+  "doi": {
+    "code": "doi",
+    "name": "Dogri",
+    "status": "current",
+    "aliases": [
+      "Dhogaryali",
+      "Dogari",
+      "Dogra",
+      "Dogri Jammu",
+      "Dogri-Kangri",
+      "Dogri Pahari",
+      "Dongari",
+      "Hindi Dogri",
+      "Tokkaru",
+      "Kangri"
+    ]
+  },
+  "dra": {
+    "code": "dra",
+    "name": "Dravidian (Other)",
+    "status": "current",
+    "aliases": [
+      "Abujhmaria",
+      "Alu Kurumba",
+      "Brahui",
+      "Gadaba (Dravidian)",
+      "Kodagu",
+      "Kolami",
+      "Kota (India)",
+      "Kui (Dravidian)",
+      "Kuvi",
+      "Malto",
+      "Manda (Dravidian)",
+      "Pengo",
+      "Toda (India)",
+      "Tulu"
+    ]
+  },
+  "dsb": {
+    "code": "dsb",
+    "name": "Lower Sorbian",
+    "status": "current",
+    "aliases": [
+      "Sorbian, Lower"
+    ]
+  },
+  "dua": {
+    "code": "dua",
+    "name": "Duala",
+    "status": "current",
+    "aliases": [
+      "Douala"
+    ]
+  },
+  "dum": {
+    "code": "dum",
+    "name": "Dutch, Middle (ca. 1050-1350)",
+    "status": "current",
+    "aliases": [
+      "Diets",
+      "Middle Dutch"
+    ]
+  },
+  "dut": {
+    "code": "dut",
+    "name": "Dutch",
+    "status": "current",
+    "iso_t": "nld",
+    "aliases": [
+      "Flemish",
+      "Netherlandic"
+    ]
+  },
+  "dyu": {
+    "code": "dyu",
+    "name": "Dyula",
+    "status": "current",
+    "aliases": [
+      "Dioula",
+      "Diula",
+      "Jula"
+    ]
+  },
+  "dzo": {
+    "code": "dzo",
+    "name": "Dzongkha",
+    "status": "current",
+    "aliases": [
+      "Bhotia of Bhutan",
+      "Bhutanese",
+      "Drukha",
+      "Drukke",
+      "Dukpa",
+      "Hloka",
+      "Jonkha",
+      "Lhoka",
+      "Lhoke",
+      "Lhoskad",
+      "Ngalopkha",
+      "Zongkhar",
+      "Zonkar"
+    ]
+  },
+  "efi": {
+    "code": "efi",
+    "name": "Efik",
+    "status": "current",
+    "aliases": [
+      "Calabar",
+      "Ibibio"
+    ]
+  },
+  "egy": {
+    "code": "egy",
+    "name": "Egyptian",
+    "status": "current",
+    "aliases": [
+      "Demotic",
+      "Hieratic",
+      "Hieroglyphics (Egyptian)"
+    ]
+  },
+  "eka": {
+    "code": "eka",
+    "name": "Ekajuk",
+    "status": "current"
+  },
+  "elx": {
+    "code": "elx",
+    "name": "Elamite",
+    "status": "current",
+    "aliases": [
+      "Amardic",
+      "Anzanic",
+      "Susian"
+    ]
+  },
+  "eng": {
+    "code": "eng",
+    "name": "English",
+    "status": "current"
+  },
+  "enm": {
+    "code": "enm",
+    "name": "English, Middle (1100-1500)",
+    "status": "current",
+    "aliases": [
+      "Middle English"
+    ]
+  },
+  "epo": {
+    "code": "epo",
+    "name": "Esperanto",
+    "status": "current"
+  },
+  "esk": {
+    "code": "esk",
+    "name": "Eskimo languages",
+    "status": "discontinued"
+  },
+  "esp": {
+    "code": "esp",
+    "name": "Esperanto",
+    "status": "discontinued"
+  },
+  "est": {
+    "code": "est",
+    "name": "Estonian",
+    "status": "current",
+    "aliases": [
+      "Seto",
+      "Võro"
+    ]
+  },
+  "eth": {
+    "code": "eth",
+    "name": "Ethiopic",
+    "status": "discontinued"
+  },
+  "ewe": {
+    "code": "ewe",
+    "name": "Ewe",
+    "status": "current"
+  },
+  "ewo": {
+    "code": "ewo",
+    "name": "Ewondo",
+    "status": "current",
+    "aliases": [
+      "Jaunde",
+      "Yaounde",
+      "Yaunde"
+    ]
+  },
+  "fan": {
+    "code": "fan",
+    "name": "Fang",
+    "status": "current",
+    "aliases": [
+      "Fan (Bantu)"
+    ]
+  },
+  "fao": {
+    "code": "fao",
+    "name": "Faroese",
+    "status": "current",
+    "aliases": [
+      "Faeroese"
+    ]
+  },
+  "far": {
+    "code": "far",
+    "name": "Faroese",
+    "status": "discontinued"
+  },
+  "fat": {
+    "code": "fat",
+    "name": "Fanti",
+    "status": "current"
+  },
+  "fij": {
+    "code": "fij",
+    "name": "Fijian",
+    "status": "current",
+    "aliases": [
+      "Viti"
+    ]
+  },
+  "fil": {
+    "code": "fil",
+    "name": "Filipino",
+    "status": "current"
+  },
+  "fin": {
+    "code": "fin",
+    "name": "Finnish",
+    "status": "current"
+  },
+  "fiu": {
+    "code": "fiu",
+    "name": "Finno-Ugrian (Other)",
+    "status": "current",
+    "aliases": [
+      "Ingrian",
+      "Khanty",
+      "Livonian",
+      "Ludic",
+      "Mansi",
+      "Mordvin",
+      "Veps"
+    ]
+  },
+  "fon": {
+    "code": "fon",
+    "name": "Fon",
+    "status": "current",
+    "aliases": [
+      "Dahoman",
+      "Djedji",
+      "Jeji"
+    ]
+  },
+  "fre": {
+    "code": "fre",
+    "name": "French",
+    "status": "current",
+    "iso_t": "fra",
+    "aliases": [
+      "Allevard French",
+      "Judeo-French",
+      "Morvan French",
+      "Poitevin French",
+      "Saintongeais French"
+    ]
+  },
+  "fri": {
+    "code": "fri",
+    "name": "Frisian",
+    "status": "discontinued"
+  },
+  "frm": {
+    "code": "frm",
+    "name": "French, Middle (ca. 1300-1600)",
+    "status": "current",
+    "aliases": [
+      "Middle French"
+    ]
+  },
+  "fro": {
+    "code": "fro",
+    "name": "French, Old (ca. 842-1300)",
+    "status": "current",
+    "aliases": [
+      "Old French"
+    ]
+  },
+  "frr": {
+    "code": "frr",
+    "name": "North Frisian",
+    "status": "current",
+    "aliases": [
+      "Frisian, North"
+    ]
+  },
+  "frs": {
+    "code": "frs",
+    "name": "East Frisian",
+    "status": "current",
+    "aliases": [
+      "Frisian, East"
+    ]
+  },
+  "fry": {
+    "code": "fry",
+    "name": "Frisian",
+    "status": "current",
+    "aliases": [
+      "Friesian",
+      "West Frisian",
+      "Stadsfries"
+    ]
+  },
+  "ful": {
+    "code": "ful",
+    "name": "Fula",
+    "status": "current",
+    "aliases": [
+      "Adamawa",
+      "Fulah",
+      "Fulani",
+      "Fulbe",
+      "Fulfulde",
+      "Peul",
+      "Poul",
+      "Bororo (West Africa)",
+      "Pular"
+    ]
+  },
+  "fur": {
+    "code": "fur",
+    "name": "Friulian",
+    "status": "current"
+  },
+  "gaa": {
+    "code": "gaa",
+    "name": "Gã",
+    "status": "current",
+    "aliases": [
+      "Acra",
+      "Incran"
+    ]
+  },
+  "gae": {
+    "code": "gae",
+    "name": "Scottish Gaelix",
+    "status": "discontinued"
+  },
+  "gag": {
+    "code": "gag",
+    "name": "Galician",
+    "status": "discontinued"
+  },
+  "gal": {
+    "code": "gal",
+    "name": "Oromo",
+    "status": "discontinued"
+  },
+  "gay": {
+    "code": "gay",
+    "name": "Gayo",
+    "status": "current"
+  },
+  "gba": {
+    "code": "gba",
+    "name": "Gbaya",
+    "status": "current",
+    "aliases": [
+      "Baya",
+      "Gbeya"
+    ]
+  },
+  "gem": {
+    "code": "gem",
+    "name": "Germanic (Other)",
+    "status": "current",
+    "aliases": [
+      "Danish, Old (to 1500)",
+      "Dutch, Old (to 1050)",
+      "Frisian, Old (to 1500)",
+      "Lombard",
+      "Old Saxon",
+      "Pennsylvania German",
+      "Swedish, Old (to 1550)",
+      "Walser"
+    ]
+  },
+  "geo": {
+    "code": "geo",
+    "name": "Georgian",
+    "status": "current",
+    "iso_t": "kat",
+    "aliases": [
+      "Ingilo"
+    ]
+  },
+  "ger": {
+    "code": "ger",
+    "name": "German",
+    "status": "current",
+    "iso_t": "deu",
+    "aliases": [
+      "Ashkenazic German",
+      "Hochdeutsch",
+      "Judaeo-German (German)",
+      "Judendeutsch",
+      "Judeo-German (German)",
+      "Jüdisch-Deutsch",
+      "Jüdischdeutsch",
+      "Alemannic",
+      "Cimbrian"
+    ]
+  },
+  "gez": {
+    "code": "gez",
+    "name": "Ethiopic",
+    "status": "current",
+    "aliases": [
+      "Geez"
+    ]
+  },
+  "gil": {
+    "code": "gil",
+    "name": "Gilbertese",
+    "status": "current",
+    "aliases": [
+      "Arorai",
+      "I-Kiribati",
+      "Kiribatese"
+    ]
+  },
+  "gla": {
+    "code": "gla",
+    "name": "Scottish Gaelic",
+    "status": "current",
+    "aliases": [
+      "Erse (Scottish Gaelic)",
+      "Gaelic (Scots)",
+      "Scots Gaelic"
+    ]
+  },
+  "gle": {
+    "code": "gle",
+    "name": "Irish",
+    "status": "current",
+    "aliases": [
+      "Erse (Irish)",
+      "Gaelic (Irish)",
+      "Irish Gaelic"
+    ]
+  },
+  "glg": {
+    "code": "glg",
+    "name": "Galician",
+    "status": "current",
+    "aliases": [
+      "Gallegan"
+    ]
+  },
+  "glv": {
+    "code": "glv",
+    "name": "Manx",
+    "status": "current",
+    "aliases": [
+      "Manx Gaelic"
+    ]
+  },
+  "gmh": {
+    "code": "gmh",
+    "name": "German, Middle High (ca. 1050-1500)",
+    "status": "current",
+    "aliases": [
+      "Middle High German"
+    ]
+  },
+  "goh": {
+    "code": "goh",
+    "name": "German, Old High (ca. 750-1050)",
+    "status": "current",
+    "aliases": [
+      "Old High German"
+    ]
+  },
+  "gon": {
+    "code": "gon",
+    "name": "Gondi",
+    "status": "current"
+  },
+  "gor": {
+    "code": "gor",
+    "name": "Gorontalo",
+    "status": "current"
+  },
+  "got": {
+    "code": "got",
+    "name": "Gothic",
+    "status": "current"
+  },
+  "grb": {
+    "code": "grb",
+    "name": "Grebo",
+    "status": "current",
+    "aliases": [
+      "Gdebo",
+      "Gedebo",
+      "Krebo"
+    ]
+  },
+  "grc": {
+    "code": "grc",
+    "name": "Greek, Ancient (to 1453)",
+    "status": "current",
+    "aliases": [
+      "Ancient Greek",
+      "Biblical Greek",
+      "Byzantine Greek",
+      "Classical Greek",
+      "Greek, Biblical",
+      "Greek, Byzantine",
+      "Greek, Classical",
+      "Greek, Hellenistic",
+      "Greek, Medieval",
+      "Greek, Patristic",
+      "Greek (Koine)",
+      "Hellenistic Greek",
+      "Koine (Greek)",
+      "Medieval Greek",
+      "Patristic Greek",
+      "Aeolic Greek",
+      "Attic Greek",
+      "Doric Greek",
+      "Ionic Greek"
+    ]
+  },
+  "gre": {
+    "code": "gre",
+    "name": "Greek, Modern (1453- )",
+    "status": "current",
+    "iso_t": "ell",
+    "aliases": [
+      "East Cretan Greek",
+      "Modern Greek"
+    ]
+  },
+  "grn": {
+    "code": "grn",
+    "name": "Guarani",
+    "status": "current",
+    "aliases": [
+      "Chiriguano",
+      "Chiripá",
+      "Mbya"
+    ]
+  },
+  "gsw": {
+    "code": "gsw",
+    "name": "Swiss German",
+    "status": "current",
+    "aliases": [
+      "German, Swiss"
+    ]
+  },
+  "gua": {
+    "code": "gua",
+    "name": "Guarani",
+    "status": "discontinued"
+  },
+  "guj": {
+    "code": "guj",
+    "name": "Gujarati",
+    "status": "current",
+    "aliases": [
+      "Dhodia",
+      "Gamit",
+      "Halari",
+      "Parsi-Gujarati",
+      "Saurashtri",
+      "Sidi"
+    ]
+  },
+  "gwi": {
+    "code": "gwi",
+    "name": "Gwich'in",
+    "status": "current",
+    "aliases": [
+      "Kutchin",
+      "Loucheux",
+      "Takudh",
+      "Tukudh"
+    ]
+  },
+  "hai": {
+    "code": "hai",
+    "name": "Haida",
+    "status": "current",
+    "aliases": [
+      "Skittagetan"
+    ]
+  },
+  "hat": {
+    "code": "hat",
+    "name": "Haitian French Creole",
+    "status": "current",
+    "aliases": [
+      "French Creole, Haitian",
+      "Kreyòl"
+    ]
+  },
+  "hau": {
+    "code": "hau",
+    "name": "Hausa",
+    "status": "current"
+  },
+  "haw": {
+    "code": "haw",
+    "name": "Hawaiian",
+    "status": "current"
+  },
+  "heb": {
+    "code": "heb",
+    "name": "Hebrew",
+    "status": "current",
+    "aliases": [
+      "Ancient Hebrew"
+    ]
+  },
+  "her": {
+    "code": "her",
+    "name": "Herero",
+    "status": "current",
+    "aliases": [
+      "Himba"
+    ]
+  },
+  "hil": {
+    "code": "hil",
+    "name": "Hiligaynon",
+    "status": "current",
+    "aliases": [
+      "Ilongo",
+      "Panayan"
+    ]
+  },
+  "him": {
+    "code": "him",
+    "name": "Western Pahari languages",
+    "status": "current",
+    "aliases": [
+      "Himachali",
+      "Pahadi",
+      "Pahari, Western",
+      "Bhadrawahi",
+      "Bhalesi",
+      "Bilaspuri",
+      "Chambeali",
+      "Gaddi",
+      "Jaunsari",
+      "Kullu Pahari",
+      "Mandeali",
+      "Sirmauri"
+    ]
+  },
+  "hin": {
+    "code": "hin",
+    "name": "Hindi",
+    "status": "current",
+    "aliases": [
+      "Badayuni",
+      "Bagheli",
+      "Bangaru",
+      "Bundeli",
+      "Chattisgarhi",
+      "Deswali",
+      "Kanauji",
+      "Khari Boli",
+      "Marari",
+      "Pawari",
+      "Powari"
+    ]
+  },
+  "hit": {
+    "code": "hit",
+    "name": "Hittite",
+    "status": "current"
+  },
+  "hmn": {
+    "code": "hmn",
+    "name": "Hmong",
+    "status": "current",
+    "aliases": [
+      "Humung",
+      "Meo",
+      "Miao",
+      "Mong",
+      "Hmong Njua",
+      "She",
+      "White Hmong"
+    ]
+  },
+  "hmo": {
+    "code": "hmo",
+    "name": "Hiri Motu",
+    "status": "current",
+    "aliases": [
+      "Police Motu"
+    ]
+  },
+  "hrv": {
+    "code": "hrv",
+    "name": "Croatian",
+    "status": "current"
+  },
+  "hsb": {
+    "code": "hsb",
+    "name": "Upper Sorbian",
+    "status": "current",
+    "aliases": [
+      "High Sorbian",
+      "Sorbian, Upper"
+    ]
+  },
+  "hun": {
+    "code": "hun",
+    "name": "Hungarian",
+    "status": "current",
+    "aliases": [
+      "Magyar"
+    ]
+  },
+  "hup": {
+    "code": "hup",
+    "name": "Hupa",
+    "status": "current"
+  },
+  "iba": {
+    "code": "iba",
+    "name": "Iban",
+    "status": "current",
+    "aliases": [
+      "Sea Dyak"
+    ]
+  },
+  "ibo": {
+    "code": "ibo",
+    "name": "Igbo",
+    "status": "current"
+  },
+  "ice": {
+    "code": "ice",
+    "name": "Icelandic",
+    "status": "current",
+    "iso_t": "isl"
+  },
+  "ido": {
+    "code": "ido",
+    "name": "Ido",
+    "status": "current"
+  },
+  "iii": {
+    "code": "iii",
+    "name": "Sichuan Yi",
+    "status": "current",
+    "aliases": [
+      "Yi, Sichuan"
+    ]
+  },
+  "ijo": {
+    "code": "ijo",
+    "name": "Ijo",
+    "status": "current",
+    "aliases": [
+      "Djo",
+      "Dzo",
+      "Ejo",
+      "Ido (African)",
+      "Iyo (Nigeria)",
+      "Izo",
+      "Izon",
+      "Ojo",
+      "Oru",
+      "Udzo",
+      "Uzo",
+      "Ibani",
+      "Nembe"
+    ]
+  },
+  "iku": {
+    "code": "iku",
+    "name": "Inuktitut",
+    "status": "current",
+    "aliases": [
+      "Inuit",
+      "Inuvialuktun",
+      "Kopagmiut"
+    ]
+  },
+  "ile": {
+    "code": "ile",
+    "name": "Interlingue",
+    "status": "current",
+    "aliases": [
+      "Occidental"
+    ]
+  },
+  "ilo": {
+    "code": "ilo",
+    "name": "Iloko",
+    "status": "current",
+    "aliases": [
+      "Ilocano"
+    ]
+  },
+  "ina": {
+    "code": "ina",
+    "name": "Interlingua (International Auxiliary Language Association)",
+    "status": "current"
+  },
+  "inc": {
+    "code": "inc",
+    "name": "Indic (Other)",
+    "status": "current",
+    "aliases": [
+      "Adiwasi Garasia",
+      "Ahirani",
+      "Apabhraṃśa",
+      "Avahattha",
+      "Bashgali",
+      "Bhantu",
+      "Bhili",
+      "Bote-Majhi",
+      "Chakma",
+      "Chamthi",
+      "Changari",
+      "Chinali",
+      "Chodri",
+      "Danuwar Rai",
+      "Darai",
+      "Dehawali",
+      "Domaaki",
+      "Dungra Bhil",
+      "Fiji Hindi",
+      "Garasiya",
+      "Garhwali",
+      "Halbi",
+      "Hindustani",
+      "Indus Kohistani",
+      "Kalami",
+      "Khandesi",
+      "Khowar",
+      "Kumaoni",
+      "Kupia",
+      "Madari",
+      "Mawchi",
+      "Memoni",
+      "Nayki",
+      "Parya",
+      "Rajbangsi",
+      "Rathvi",
+      "Shina",
+      "Suriname Hindustani",
+      "Tharu",
+      "Vaagri Boli",
+      "Vanzari",
+      "Veddah (Sinhalese)",
+      "Waigali",
+      "Wotapuri-Katarqalai"
+    ]
+  },
+  "ind": {
+    "code": "ind",
+    "name": "Indonesian",
+    "status": "current",
+    "aliases": [
+      "Bahasa Indonesia"
+    ]
+  },
+  "ine": {
+    "code": "ine",
+    "name": "Indo-European (Other)",
+    "status": "current",
+    "aliases": [
+      "Carian",
+      "Dacian",
+      "Luwian",
+      "Lycian",
+      "Lydian",
+      "Macedonian (Ancient)",
+      "Messapic",
+      "Palaic",
+      "Phrygian",
+      "Proto-Indo-European",
+      "Thracian",
+      "Tokharian",
+      "Venetic",
+      "Yuezhi"
+    ]
+  },
+  "inh": {
+    "code": "inh",
+    "name": "Ingush",
+    "status": "current"
+  },
+  "int": {
+    "code": "int",
+    "name": "Interlingua (International Auxiliary Language Association)",
+    "status": "discontinued"
+  },
+  "ipk": {
+    "code": "ipk",
+    "name": "Inupiaq",
+    "status": "current",
+    "aliases": [
+      "Inuit"
+    ]
+  },
+  "ira": {
+    "code": "ira",
+    "name": "Iranian (Other)",
+    "status": "current",
+    "aliases": [
+      "Bactrian",
+      "Badzhuv",
+      "Bakhtiari",
+      "Bartang",
+      "Ephthalite",
+      "Gilaki",
+      "Gurani",
+      "Hazaragi",
+      "Ishkashmi",
+      "Judeo-Tat",
+      "Khorezmi",
+      "Khuf",
+      "Laki (Iran)",
+      "Māzandarānī",
+      "Median",
+      "Munji",
+      "Natanzi",
+      "Ormuri",
+      "Parachi",
+      "Parthian",
+      "Roshan",
+      "Sarikoli",
+      "Sarmatian",
+      "Shughni",
+      "Sivandi",
+      "Talysh",
+      "Tat",
+      "Wakhi",
+      "Yaghnobi",
+      "Yazghulami",
+      "Zebaki"
+    ]
+  },
+  "iri": {
+    "code": "iri",
+    "name": "Irish",
+    "status": "discontinued"
+  },
+  "iro": {
+    "code": "iro",
+    "name": "Iroquoian (Other)",
+    "status": "current",
+    "aliases": [
+      "Cayuga",
+      "Iroquois",
+      "Oneida",
+      "Onondaga",
+      "Seneca",
+      "Tuscarora",
+      "Wyandot"
+    ]
+  },
+  "ita": {
+    "code": "ita",
+    "name": "Italian",
+    "status": "current",
+    "aliases": [
+      "Judeo-Italian",
+      "Milanese",
+      "Modena Italian",
+      "Romagnol",
+      "Venetian Italian"
+    ]
+  },
+  "jav": {
+    "code": "jav",
+    "name": "Javanese",
+    "status": "current"
+  },
+  "jbo": {
+    "code": "jbo",
+    "name": "Lojban (Artificial language)",
+    "status": "current"
+  },
+  "jpn": {
+    "code": "jpn",
+    "name": "Japanese",
+    "status": "current"
+  },
+  "jpr": {
+    "code": "jpr",
+    "name": "Judeo-Persian",
+    "status": "current",
+    "aliases": [
+      "Judeo-Tajik"
+    ]
+  },
+  "jrb": {
+    "code": "jrb",
+    "name": "Judeo-Arabic",
+    "status": "current"
+  },
+  "kaa": {
+    "code": "kaa",
+    "name": "Kara-Kalpak",
+    "status": "current",
+    "aliases": [
+      "Karakalpak",
+      "Qaraqalpaq"
+    ]
+  },
+  "kab": {
+    "code": "kab",
+    "name": "Kabyle",
+    "status": "current"
+  },
+  "kac": {
+    "code": "kac",
+    "name": "Kachin",
+    "status": "current",
+    "aliases": [
+      "Chingpaw",
+      "Jingpho"
+    ]
+  },
+  "kal": {
+    "code": "kal",
+    "name": "Kalâtdlisut",
+    "status": "current",
+    "aliases": [
+      "Ammassalimiut",
+      "Greenlandic",
+      "Inuit",
+      "Kalaallisut"
+    ]
+  },
+  "kam": {
+    "code": "kam",
+    "name": "Kamba",
+    "status": "current"
+  },
+  "kan": {
+    "code": "kan",
+    "name": "Kannada",
+    "status": "current",
+    "aliases": [
+      "Canarese",
+      "Kanarese",
+      "Havyaka"
+    ]
+  },
+  "kar": {
+    "code": "kar",
+    "name": "Karen languages",
+    "status": "current",
+    "aliases": [
+      "Kayah",
+      "Pwo Karen",
+      "Sgaw Karen",
+      "Taungthu"
+    ]
+  },
+  "kas": {
+    "code": "kas",
+    "name": "Kashmiri",
+    "status": "current"
+  },
+  "kau": {
+    "code": "kau",
+    "name": "Kanuri",
+    "status": "current",
+    "aliases": [
+      "Bornu"
+    ]
+  },
+  "kaw": {
+    "code": "kaw",
+    "name": "Kawi",
+    "status": "current",
+    "aliases": [
+      "Javanese, Old",
+      "Old Javanese"
+    ]
+  },
+  "kaz": {
+    "code": "kaz",
+    "name": "Kazakh",
+    "status": "current",
+    "aliases": [
+      "Kirghiz-Kaissak"
+    ]
+  },
+  "kbd": {
+    "code": "kbd",
+    "name": "Kabardian",
+    "status": "current",
+    "aliases": [
+      "Cabardan",
+      "Circassian, East",
+      "Circassian, Upper",
+      "East Circassian",
+      "Qabardian",
+      "Upper Circassian"
+    ]
+  },
+  "kha": {
+    "code": "kha",
+    "name": "Khasi",
+    "status": "current"
+  },
+  "khi": {
+    "code": "khi",
+    "name": "Khoisan (Other)",
+    "status": "current",
+    "aliases": [
+      "Ju/'hoan",
+      "Khoikhoi",
+      "Korana",
+      "Nama",
+      "Nharo",
+      "San languages",
+      "!Xõ"
+    ]
+  },
+  "khm": {
+    "code": "khm",
+    "name": "Khmer",
+    "status": "current",
+    "aliases": [
+      "Cambodian",
+      "Central Khmer"
+    ]
+  },
+  "kho": {
+    "code": "kho",
+    "name": "Khotanese",
+    "status": "current",
+    "aliases": [
+      "Khotan-Saka",
+      "Khotanese-Sakan",
+      "Khotani",
+      "Khotansaka",
+      "Middle Khotanese",
+      "North Aryan",
+      "Old Khotanese",
+      "Saka",
+      "Sakan"
+    ]
+  },
+  "kik": {
+    "code": "kik",
+    "name": "Kikuyu",
+    "status": "current",
+    "aliases": [
+      "Gikuyu"
+    ]
+  },
+  "kin": {
+    "code": "kin",
+    "name": "Kinyarwanda",
+    "status": "current",
+    "aliases": [
+      "Nyaruanda",
+      "Ruanda",
+      "Runyarwanda",
+      "Rwanda",
+      "Rufumbira"
+    ]
+  },
+  "kir": {
+    "code": "kir",
+    "name": "Kyrgyz",
+    "status": "current",
+    "aliases": [
+      "Kara-Kirghiz",
+      "Kirghiz",
+      "kyr"
+    ]
+  },
+  "kmb": {
+    "code": "kmb",
+    "name": "Kimbundu",
+    "status": "current",
+    "aliases": [
+      "Angola",
+      "Bunda",
+      "Mbundu (Luanda Province, Angola)",
+      "Nbundu",
+      "Quimbundo (Luanda Province, Angola)"
+    ]
+  },
+  "kok": {
+    "code": "kok",
+    "name": "Konkani",
+    "status": "current",
+    "aliases": [
+      "Concani",
+      "Komkani",
+      "Koṅkṇi",
+      "Agri",
+      "Chitapavani",
+      "Jhāḍī",
+      "Kudali"
+    ]
+  },
+  "kom": {
+    "code": "kom",
+    "name": "Komi",
+    "status": "current",
+    "aliases": [
+      "Syryenian",
+      "Zyrian",
+      "Komi-Permyak"
+    ]
+  },
+  "kon": {
+    "code": "kon",
+    "name": "Kongo",
+    "status": "current",
+    "aliases": [
+      "Congo",
+      "Kikongo",
+      "Kituba (Congo (Brazzaville))",
+      "Laadi",
+      "Manyanga",
+      "Ntaandu",
+      "Vili",
+      "Zombo"
+    ]
+  },
+  "kor": {
+    "code": "kor",
+    "name": "Korean",
+    "status": "current"
+  },
+  "kos": {
+    "code": "kos",
+    "name": "Kosraean",
+    "status": "current",
+    "aliases": [
+      "Kosrae",
+      "Kusaie",
+      "Kusaiean"
+    ]
+  },
+  "kpe": {
+    "code": "kpe",
+    "name": "Kpelle",
+    "status": "current",
+    "aliases": [
+      "Guerzé"
+    ]
+  },
+  "krc": {
+    "code": "krc",
+    "name": "Karachay-Balkar",
+    "status": "current",
+    "aliases": [
+      "Balkar"
+    ]
+  },
+  "krl": {
+    "code": "krl",
+    "name": "Karelian",
+    "status": "current",
+    "aliases": [
+      "Carelian"
+    ]
+  },
+  "kro": {
+    "code": "kro",
+    "name": "Kru (Other)",
+    "status": "current",
+    "aliases": [
+      "Bakwé",
+      "Bassa (Liberia and Sierra Leone)",
+      "Bete",
+      "Dadjriwalé",
+      "Dewoin",
+      "Dida",
+      "Godié",
+      "Jabo",
+      "Kouya",
+      "Krahn",
+      "Kru",
+      "Kuwaa",
+      "Neyo",
+      "Ngere",
+      "Nyabwa",
+      "Tchien",
+      "Tepo",
+      "Vata",
+      "Wobe"
+    ]
+  },
+  "kru": {
+    "code": "kru",
+    "name": "Kurukh",
+    "status": "current",
+    "aliases": [
+      "Kurux",
+      "Oraon",
+      "Uraon"
+    ]
+  },
+  "kua": {
+    "code": "kua",
+    "name": "Kuanyama",
+    "status": "current",
+    "aliases": [
+      "Cuanhama",
+      "Kwanyama",
+      "Ovambo (Kuanyama)"
+    ]
+  },
+  "kum": {
+    "code": "kum",
+    "name": "Kumyk",
+    "status": "current"
+  },
+  "kur": {
+    "code": "kur",
+    "name": "Kurdish",
+    "status": "current",
+    "aliases": [
+      "Kurmanji",
+      "Mukri"
+    ]
+  },
+  "kus": {
+    "code": "kus",
+    "name": "Kusaie",
+    "status": "discontinued"
+  },
+  "kut": {
+    "code": "kut",
+    "name": "Kootenai",
+    "status": "current",
+    "aliases": [
+      "Kutenai"
+    ]
+  },
+  "lad": {
+    "code": "lad",
+    "name": "Ladino",
+    "status": "current",
+    "aliases": [
+      "Judeo-Spanish",
+      "Judesmo",
+      "Ḥakétia"
+    ]
+  },
+  "lah": {
+    "code": "lah",
+    "name": "Lahndā",
+    "status": "current",
+    "aliases": [
+      "Jaṭkī",
+      "Lahndi",
+      "Panjabi, Western",
+      "Western Panjabi",
+      "Hindkōo",
+      "Khetrānī",
+      "Pōṭhwārī",
+      "Siraiki",
+      "Sirāikī Hindkī",
+      "Sirāikī Sindhī"
+    ]
+  },
+  "lam": {
+    "code": "lam",
+    "name": "Lamba (Zambia and Congo)",
+    "status": "current"
+  },
+  "lan": {
+    "code": "lan",
+    "name": "Occitan (post 1500)",
+    "status": "discontinued"
+  },
+  "lao": {
+    "code": "lao",
+    "name": "Lao",
+    "status": "current"
+  },
+  "lap": {
+    "code": "lap",
+    "name": "Sami",
+    "status": "discontinued"
+  },
+  "lat": {
+    "code": "lat",
+    "name": "Latin",
+    "status": "current",
+    "aliases": [
+      "Latin, Vulgar",
+      "Vulgar Latin"
+    ]
+  },
+  "lav": {
+    "code": "lav",
+    "name": "Latvian",
+    "status": "current",
+    "aliases": [
+      "Lettish",
+      "Latgalian"
+    ]
+  },
+  "lez": {
+    "code": "lez",
+    "name": "Lezgian",
+    "status": "current"
+  },
+  "lim": {
+    "code": "lim",
+    "name": "Limburgish",
+    "status": "current",
+    "aliases": [
+      "Limburger"
+    ]
+  },
+  "lin": {
+    "code": "lin",
+    "name": "Lingala",
+    "status": "current",
+    "aliases": [
+      "Bangala (Congo)",
+      "Mangala (Congo)",
+      "Ngala (Congo)"
+    ]
+  },
+  "lit": {
+    "code": "lit",
+    "name": "Lithuanian",
+    "status": "current"
+  },
+  "lol": {
+    "code": "lol",
+    "name": "Mongo-Nkundu",
+    "status": "current",
+    "aliases": [
+      "Lolo (Congo)",
+      "Lomongo",
+      "Lonkundu",
+      "Mongo",
+      "Nkundu"
+    ]
+  },
+  "loz": {
+    "code": "loz",
+    "name": "Lozi",
+    "status": "current",
+    "aliases": [
+      "Kololo",
+      "Rozi",
+      "Sikololo"
+    ]
+  },
+  "ltz": {
+    "code": "ltz",
+    "name": "Luxembourgish",
+    "status": "current",
+    "aliases": [
+      "Letzebuergesch",
+      "Letzeburgesch",
+      "Luxembourgeois",
+      "Luxemburgian"
+    ]
+  },
+  "lua": {
+    "code": "lua",
+    "name": "Luba-Lulua",
+    "status": "current",
+    "aliases": [
+      "Ciluba",
+      "Kalebwe (Luba-Lulua)",
+      "Luba, Western",
+      "Luba-Kasai",
+      "Western Luba"
+    ]
+  },
+  "lub": {
+    "code": "lub",
+    "name": "Luba-Katanga",
+    "status": "current",
+    "aliases": [
+      "Chiluba",
+      "Katanga"
+    ]
+  },
+  "lug": {
+    "code": "lug",
+    "name": "Ganda",
+    "status": "current",
+    "aliases": [
+      "Luganda"
+    ]
+  },
+  "lui": {
+    "code": "lui",
+    "name": "Luiseño",
+    "status": "current"
+  },
+  "lun": {
+    "code": "lun",
+    "name": "Lunda",
+    "status": "current"
+  },
+  "luo": {
+    "code": "luo",
+    "name": "Luo (Kenya and Tanzania)",
+    "status": "current",
+    "aliases": [
+      "Dho Luo",
+      "Gaya",
+      "Jo Luo",
+      "Kavirondo, Nilotic",
+      "Nife",
+      "Nilotic Kavirondo",
+      "Nyife",
+      "Wagaya"
+    ]
+  },
+  "lus": {
+    "code": "lus",
+    "name": "Lushai",
+    "status": "current",
+    "aliases": [
+      "Dulien",
+      "Mizo",
+      "Sailau"
+    ]
+  },
+  "mac": {
+    "code": "mac",
+    "name": "Macedonian",
+    "status": "current",
+    "iso_t": "mkd",
+    "aliases": [
+      "Bǎlgarski (Macedonian)",
+      "Balgàrtzki (Macedonian)",
+      "Bolgàrtski (Macedonian)",
+      "Bulgàrtski (Macedonian)",
+      "Dópia",
+      "Entópia",
+      "Macedonian Slavic",
+      "Makedoniski",
+      "Makedonski",
+      "Slavic (Macedonian)",
+      "Slaviká (Macedonian)",
+      "Slavomacedonian"
+    ]
+  },
+  "mad": {
+    "code": "mad",
+    "name": "Madurese",
+    "status": "current"
+  },
+  "mag": {
+    "code": "mag",
+    "name": "Magahi",
+    "status": "current",
+    "aliases": [
+      "Bihari (Magahi)",
+      "Magadhi",
+      "Magaya",
+      "Maghadi",
+      "Maghai",
+      "Maghaya",
+      "Maghori",
+      "Magi (India)",
+      "Magodhi",
+      "Megahi"
+    ]
+  },
+  "mah": {
+    "code": "mah",
+    "name": "Marshallese",
+    "status": "current",
+    "aliases": [
+      "Ebon"
+    ]
+  },
+  "mai": {
+    "code": "mai",
+    "name": "Maithili",
+    "status": "current",
+    "aliases": [
+      "Apabhramsa (Maithili)",
+      "Bihari (Maithili)",
+      "Maitili",
+      "Maitli",
+      "Methli",
+      "Tirahutia",
+      "Tirhuti",
+      "Tirhutia",
+      "Khotta (Maithili)"
+    ]
+  },
+  "mak": {
+    "code": "mak",
+    "name": "Makasar",
+    "status": "current",
+    "aliases": [
+      "Macassarese"
+    ]
+  },
+  "mal": {
+    "code": "mal",
+    "name": "Malayalam",
+    "status": "current",
+    "aliases": [
+      "Malabar",
+      "Moplah"
+    ]
+  },
+  "man": {
+    "code": "man",
+    "name": "Mandingo",
+    "status": "current",
+    "aliases": [
+      "Malinka",
+      "Mandeka",
+      "Maninka",
+      "Meninka"
+    ]
+  },
+  "mao": {
+    "code": "mao",
+    "name": "Maori",
+    "status": "current",
+    "iso_t": "mri",
+    "aliases": [
+      "South Island Maori"
+    ]
+  },
+  "map": {
+    "code": "map",
+    "name": "Austronesian (Other)",
+    "status": "current",
+    "aliases": [
+      "Malayo-Polynesian (Other)",
+      "Adzera",
+      "Ajie",
+      "Ambrym",
+      "Amis",
+      "Anesu",
+      "Apma",
+      "Areare",
+      "Arop-Lokep",
+      "Arosi",
+      "Atayal",
+      "Bajau",
+      "Bakumpai",
+      "Balaesang",
+      "Banjar Hulu",
+      "Barangas",
+      "Bareë",
+      "Begak",
+      "Berawan",
+      "Biliau",
+      "Bimanese",
+      "Bolaang Mongondow",
+      "Buang",
+      "Bugotu",
+      "Bukar Sadong",
+      "Bunama",
+      "Bunun",
+      "Buol",
+      "Bwaidoga",
+      "Bwatoo",
+      "Camuhi",
+      "Carolinian",
+      "Daa",
+      "Dawawa",
+      "Dehu",
+      "Dobel",
+      "Dobu",
+      "Dumbea",
+      "Duri",
+      "Dusun",
+      "East Makian",
+      "East Uvean",
+      "Enggano",
+      "Enim",
+      "Eromanga",
+      "Favorlang",
+      "Futuna-Aniwa",
+      "Gapapaiwa",
+      "Gedaged",
+      "Gumasi",
+      "Halia",
+      "Ham",
+      "Hote",
+      "Iai (Loyalty Islands)",
+      "Iamalele",
+      "Ida'an",
+      "Iduna",
+      "Irahutu",
+      "Kaidipang",
+      "Kaili",
+      "Kaiwa (Papua New Guinea)",
+      "Kambera",
+      "Kapingamarangi",
+      "Kara (Papua New Guinea)",
+      "Katingan",
+      "Kaulong",
+      "Kayan (Borneo)",
+      "Kayu Agung",
+      "Kemak",
+      "Kerinci",
+      "Kiput",
+      "Kiriwinian",
+      "Koluwawa",
+      "Komodo",
+      "Kubu",
+      "Kuni",
+      "Kurada",
+      "Kutai",
+      "Kwara'ae",
+      "Lamenu",
+      "Lampung",
+      "Lau",
+      "Lavongai",
+      "Lembak Bilide",
+      "Lenakel",
+      "Letri Igona",
+      "Lewo",
+      "Lindrou",
+      "Lundayeh",
+      "Manam",
+      "Mandak",
+      "Mandara (Papua New Guinea)",
+      "Mangap",
+      "Manggarai (Indonesia)",
+      "Mangseng",
+      "Marquesan",
+      "Mekeo",
+      "Mele-Fila",
+      "Mentawai",
+      "Mokilese",
+      "Mori",
+      "Mortlockese",
+      "Motu",
+      "Mouk",
+      "Mukawa",
+      "Muna",
+      "Nakanai",
+      "Nali",
+      "Napu",
+      "Nemi",
+      "Nengone",
+      "Ngada",
+      "Ngaju",
+      "Ngatik",
+      "Nguna",
+      "Notsi",
+      "Nuaulu",
+      "Nukuoro",
+      "Numfor",
+      "Paiwan",
+      "Pala",
+      "Paranan",
+      "Pasir (Lawangan)",
+      "Pazeh",
+      "Pendau",
+      "Petats",
+      "Pileni",
+      "Puluwat",
+      "Puyuma",
+      "Ramoaaina",
+      "Rejang (Sumatra, Indonesia)",
+      "Rennellese",
+      "Roti",
+      "Rotuman",
+      "Rukai",
+      "Rungus",
+      "Saaroa",
+      "Sangen",
+      "Sangil",
+      "Sangir (Indonesia and Philippines)",
+      "Saposa",
+      "Sawu",
+      "Sedik",
+      "Semendo",
+      "Serawai",
+      "Sigi",
+      "Sikka",
+      "Siladang",
+      "Sinagoro",
+      "Sio",
+      "Sissano",
+      "Sobei",
+      "Sokop",
+      "Sonsorol-Tobi",
+      "Suau",
+      "Sumba",
+      "Sumbawa",
+      "Sursurunga",
+      "Suwawa",
+      "Tagal Murut",
+      "Tagula",
+      "Takuu",
+      "Talaud",
+      "Tamuan",
+      "Tanga (Tanga Islands)",
+      "Tavara (Papua New Guinea)",
+      "Tawoyan",
+      "Teop",
+      "Tidore",
+      "Tikopia",
+      "Timor",
+      "Timugon",
+      "Tinputz",
+      "Titan",
+      "Tolai",
+      "Tolaki",
+      "Tombulu",
+      "Tondano",
+      "Tonsea",
+      "Toraja",
+      "Toraja Sa'dan",
+      "Tuamotuan",
+      "Tubetube",
+      "Ulithi",
+      "Uma",
+      "Urak Lawoi̕̕",
+      "Uripiv",
+      "Wampar",
+      "Wandamen",
+      "Wewewa",
+      "Woleaian",
+      "Wolio",
+      "Yabim",
+      "Yamdena"
+    ]
+  },
+  "mar": {
+    "code": "mar",
+    "name": "Marathi",
+    "status": "current",
+    "aliases": [
+      "Mahratta",
+      "Mahratti",
+      "Murathee",
+      "Are",
+      "Koshti (Marathi)",
+      "Kunabi",
+      "Varhadi  Nagpuri"
+    ]
+  },
+  "mas": {
+    "code": "mas",
+    "name": "Maasai",
+    "status": "current",
+    "aliases": [
+      "Maa (Kenya and Tanzania)",
+      "Masai"
+    ]
+  },
+  "max": {
+    "code": "max",
+    "name": "Manx",
+    "status": "discontinued"
+  },
+  "may": {
+    "code": "may",
+    "name": "Malay",
+    "status": "current",
+    "iso_t": "msa",
+    "aliases": [
+      "Palembang Malay"
+    ]
+  },
+  "mdf": {
+    "code": "mdf",
+    "name": "Moksha",
+    "status": "current"
+  },
+  "mdr": {
+    "code": "mdr",
+    "name": "Mandar",
+    "status": "current",
+    "aliases": [
+      "Andian"
+    ]
+  },
+  "men": {
+    "code": "men",
+    "name": "Mende",
+    "status": "current"
+  },
+  "mga": {
+    "code": "mga",
+    "name": "Irish, Middle (ca. 1100-1550)",
+    "status": "current",
+    "aliases": [
+      "Middle Irish"
+    ]
+  },
+  "mic": {
+    "code": "mic",
+    "name": "Micmac",
+    "status": "current"
+  },
+  "min": {
+    "code": "min",
+    "name": "Minangkabau",
+    "status": "current",
+    "aliases": [
+      "Menangkabau"
+    ]
+  },
+  "mis": {
+    "code": "mis",
+    "name": "Miscellaneous languages",
+    "status": "current",
+    "aliases": [
+      "Andamanese",
+      "Burushaski",
+      "Chukchi",
+      "Etruscan",
+      "Gilyak",
+      "Hattic",
+      "Hurrian",
+      "Iberian",
+      "Indus script",
+      "Jarawa (India)",
+      "Kamchadal",
+      "Ket",
+      "Koryak",
+      "Manipravalam (Malayalam)",
+      "Mysian",
+      "Nancowry",
+      "Nenets",
+      "Nganasan",
+      "Nicobarese",
+      "Palan",
+      "Shelta",
+      "Urartian",
+      "Yugh",
+      "Yukaghir"
+    ]
+  },
+  "mkh": {
+    "code": "mkh",
+    "name": "Mon-Khmer (Other)",
+    "status": "current",
+    "aliases": [
+      "Bahnar",
+      "Blang",
+      "Chrau",
+      "Cua",
+      "Eastern Mnong",
+      "Hrê",
+      "Jah Hut",
+      "Jeh",
+      "Katu",
+      "Khmu'",
+      "Koho",
+      "Kui (Mon-Khmer)",
+      "Laven",
+      "Lawa (Thailand)",
+      "Mah Meri",
+      "Mon",
+      "Muong",
+      "Northern Khmer",
+      "Nyah Kur",
+      "Pacoh",
+      "Rengao",
+      "Sedang",
+      "Semai",
+      "Semang",
+      "Senoic languages",
+      "Srê",
+      "Stieng",
+      "Temiar",
+      "Wa"
+    ]
+  },
+  "mla": {
+    "code": "mla",
+    "name": "Malagasy",
+    "status": "discontinued"
+  },
+  "mlg": {
+    "code": "mlg",
+    "name": "Malagasy",
+    "status": "current",
+    "aliases": [
+      "Hova",
+      "Madagascan",
+      "Malgache",
+      "Merina",
+      "Bara (Madagascar)",
+      "Betsileo",
+      "Masikoro",
+      "Sakalava",
+      "Tsimihety"
+    ]
+  },
+  "mlt": {
+    "code": "mlt",
+    "name": "Maltese",
+    "status": "current"
+  },
+  "mnc": {
+    "code": "mnc",
+    "name": "Manchu",
+    "status": "current"
+  },
+  "mni": {
+    "code": "mni",
+    "name": "Manipuri",
+    "status": "current",
+    "aliases": [
+      "Meithei"
+    ]
+  },
+  "mno": {
+    "code": "mno",
+    "name": "Manobo languages",
+    "status": "current",
+    "aliases": [
+      "Agusan Manobo",
+      "Ata Manobo",
+      "Binukid Manobo",
+      "Cotabato Manobo",
+      "Dibabawon",
+      "Higaonon",
+      "Ilianen Manobo",
+      "Kagayanen",
+      "Manuvu",
+      "MatigSalug",
+      "Sarangani Manobo",
+      "Western Bukidnon Manobo"
+    ]
+  },
+  "moh": {
+    "code": "moh",
+    "name": "Mohawk",
+    "status": "current"
+  },
+  "mol": {
+    "code": "mol",
+    "name": "Moldavian",
+    "status": "discontinued"
+  },
+  "mon": {
+    "code": "mon",
+    "name": "Mongolian",
+    "status": "current",
+    "aliases": [
+      "Mongol",
+      "Chahar",
+      "Dariganga",
+      "Khalkha",
+      "Ordos"
+    ]
+  },
+  "mos": {
+    "code": "mos",
+    "name": "Mooré",
+    "status": "current",
+    "aliases": [
+      "Mole",
+      "Moré",
+      "Moshi",
+      "Mossi",
+      "Yana (Burkina Faso and Togo)"
+    ]
+  },
+  "mul": {
+    "code": "mul",
+    "name": "Multiple languages",
+    "status": "current"
+  },
+  "mun": {
+    "code": "mun",
+    "name": "Munda (Other)",
+    "status": "current",
+    "aliases": [
+      "Asuri",
+      "Bhumij",
+      "Ho",
+      "Kharia",
+      "Korwa",
+      "Kurku",
+      "Mundari",
+      "Nihali",
+      "Sora"
+    ]
+  },
+  "mus": {
+    "code": "mus",
+    "name": "Creek",
+    "status": "current",
+    "aliases": [
+      "Maskoki",
+      "Muscogee"
+    ]
+  },
+  "mwl": {
+    "code": "mwl",
+    "name": "Mirandese",
+    "status": "current"
+  },
+  "mwr": {
+    "code": "mwr",
+    "name": "Marwari",
+    "status": "current",
+    "aliases": [
+      "Bikaneri",
+      "Dingal",
+      "Mewari",
+      "Shekhawati"
+    ]
+  },
+  "myn": {
+    "code": "myn",
+    "name": "Mayan languages",
+    "status": "current",
+    "aliases": [
+      "Achi",
+      "Akatek",
+      "Awakateko",
+      "Cakchikel",
+      "Chol",
+      "Chontal of Tabasco",
+      "Chorti",
+      "Chuj",
+      "Huastec",
+      "Itzá",
+      "Ixil",
+      "Jacalteca",
+      "Kanjobal",
+      "Kekchi",
+      "Lacandon",
+      "Mam",
+      "Maya",
+      "Mochó",
+      "Mopan",
+      "Pokomam",
+      "Pokonchi",
+      "Quiché",
+      "Tectiteco",
+      "Tojolabal",
+      "Tzeltal",
+      "Tzotzil",
+      "Tzutuhil",
+      "Uspanteca"
+    ]
+  },
+  "myv": {
+    "code": "myv",
+    "name": "Erzya",
+    "status": "current"
+  },
+  "nah": {
+    "code": "nah",
+    "name": "Nahuatl",
+    "status": "current",
+    "aliases": [
+      "Aztec",
+      "Mexican",
+      "Pipil"
+    ]
+  },
+  "nai": {
+    "code": "nai",
+    "name": "North American Indian (Other)",
+    "status": "current",
+    "aliases": [
+      "Alabama",
+      "Arikara",
+      "Atsugewi",
+      "Beothuk",
+      "Chickasaw",
+      "Chimariko",
+      "Chitimacha",
+      "Chumash",
+      "Coahuilteco",
+      "Cocopa",
+      "Coos",
+      "Eastern Pomo",
+      "Eyak",
+      "Hualapai",
+      "Karok",
+      "Keres",
+      "Kiliwa",
+      "Konomihu",
+      "Kuitsh",
+      "Kumiai",
+      "Maidu",
+      "Mikasuki",
+      "Miwok languages",
+      "Mutsun",
+      "Nez Percé",
+      "Northern Sierra Miwok",
+      "Ohlone",
+      "Paipai",
+      "Pawnee",
+      "Shoshoni",
+      "Southeastern Pomo",
+      "Timucua",
+      "Tlakluit",
+      "Tonkawa",
+      "Tunica",
+      "Wappo",
+      "Wichita",
+      "Wikchamni",
+      "Wintu",
+      "Wiyot",
+      "Yahi",
+      "Yakama",
+      "Yuchi",
+      "Yuki"
+    ]
+  },
+  "nap": {
+    "code": "nap",
+    "name": "Neapolitan Italian",
+    "status": "current"
+  },
+  "nau": {
+    "code": "nau",
+    "name": "Nauru",
+    "status": "current"
+  },
+  "nav": {
+    "code": "nav",
+    "name": "Navajo",
+    "status": "current"
+  },
+  "nbl": {
+    "code": "nbl",
+    "name": "Ndebele (South Africa)",
+    "status": "current",
+    "aliases": [
+      "Ndzundza",
+      "Nrebele (South Africa)",
+      "Transvaal Ndebele"
+    ]
+  },
+  "nde": {
+    "code": "nde",
+    "name": "Ndebele (Zimbabwe)",
+    "status": "current",
+    "aliases": [
+      "Nrebele (Zimbabwe)",
+      "Sindebele",
+      "Tebele"
+    ]
+  },
+  "ndo": {
+    "code": "ndo",
+    "name": "Ndonga",
+    "status": "current",
+    "aliases": [
+      "Ambo (Angola and Namibia)",
+      "Oshindonga",
+      "Oshiwambo",
+      "Ovambo (Ndonga)"
+    ]
+  },
+  "nds": {
+    "code": "nds",
+    "name": "Low German",
+    "status": "current",
+    "aliases": [
+      "German, Low",
+      "Low Saxon",
+      "Plattdeutsch",
+      "Plautdietsch",
+      "Saxon, Low"
+    ]
+  },
+  "nep": {
+    "code": "nep",
+    "name": "Nepali",
+    "status": "current",
+    "aliases": [
+      "Gorkhali",
+      "Gurkhali",
+      "Khas",
+      "Khaskura",
+      "Lhotshammikha",
+      "Naipali",
+      "Nepalese",
+      "Parbate",
+      "Parbatiya",
+      "Purbutti",
+      "Baitadi",
+      "Kumali",
+      "Parvati"
+    ]
+  },
+  "new": {
+    "code": "new",
+    "name": "Newari",
+    "status": "current"
+  },
+  "nia": {
+    "code": "nia",
+    "name": "Nias",
+    "status": "current"
+  },
+  "nic": {
+    "code": "nic",
+    "name": "Niger-Kordofanian (Other)",
+    "status": "current",
+    "aliases": [
+      "Niger-Congo (Other)",
+      "Abidji",
+      "Abua",
+      "Ahanta",
+      "Aja (Benin and Togo)",
+      "Alladian",
+      "Anufo",
+      "Anyi",
+      "Attie",
+      "Avikam",
+      "Awutu",
+      "Babungo",
+      "Bafut",
+      "Baka (Cameroon and Gabon)",
+      "Balanta-Ganja",
+      "Balanta-Kentohe",
+      "Bamun",
+      "Bandial",
+      "Bariba",
+      "Bassari",
+      "Baule",
+      "Bedik",
+      "Bekwarra",
+      "Bena (Nigeria)",
+      "Benue-Congo languages",
+      "Biali",
+      "Bijago",
+      "Birifor",
+      "Birom",
+      "Bissa",
+      "Blowo",
+      "Bobo Fing",
+      "Bokyi",
+      "Boomu",
+      "Bozo",
+      "Brissa",
+      "Bua languages",
+      "Buli",
+      "Busa",
+      "Bwamu",
+      "Ci Gbe",
+      "Cross River Mbembe",
+      "Dagaare",
+      "Dagbani",
+      "Dan (Côte d'Ivoire)",
+      "Degema",
+      "Denya",
+      "Diola",
+      "Djimini",
+      "Dogon",
+      "Ebira",
+      "Eggon",
+      "Ejagham",
+      "Ekpeye",
+      "Engenni",
+      "Esuulaalu",
+      "Etsako",
+      "Fali (Cameroon)",
+      "Falor",
+      "Farefare",
+      "Gbagyi",
+      "Gbandi",
+      "Gen-Gbe",
+      "Gikyode",
+      "Gonja",
+      "Gua",
+      "Gun-Gbe",
+      "Gurma",
+      "Guyuk",
+      "Gweetaawu",
+      "Hanga (Ghana)",
+      "Hõne",
+      "Idoma",
+      "Igede",
+      "Igo",
+      "Ikwere",
+      "Indenie",
+      "Itsekiri",
+      "Izere",
+      "Izi",
+      "Jju",
+      "Jowulu",
+      "Jukun",
+      "Kaansa",
+      "Kabiye",
+      "Kagoro (Mali)",
+      "Kagoro (Nigeria)",
+      "Kana",
+      "Karang (Cameroon)",
+      "Kasem",
+      "Kassonke",
+      "Kenyang",
+      "Kissi",
+      "Konkomba",
+      "Konni",
+      "Kposo",
+      "Krongo",
+      "Kulango",
+      "Kuo (Cameroon and Chad)",
+      "Kuranko",
+      "Kurumba",
+      "Kusaal",
+      "Kuteb",
+      "Kwanja",
+      "Kweni",
+      "Lefana",
+      "Ligbi",
+      "Limba",
+      "Limbum",
+      "Lobi",
+      "Loko",
+      "Loma",
+      "Longuda",
+      "Lorhon",
+      "Lukpa",
+      "Lyele",
+      "Mamara",
+      "Mambila",
+      "Mampruli",
+      "Mandjak",
+      "Mankanya",
+      "Mankon",
+      "Mano",
+      "Mayogo",
+      "Mbili",
+      "Mbum",
+      "Mi Gangam",
+      "Migili",
+      "Mo (Côte d'Ivoire and Ghana)",
+      "Moba",
+      "Mumuye",
+      "Mundang",
+      "Mungaka",
+      "Mwan",
+      "Nafaanra",
+      "Nawuri",
+      "Nchumburu",
+      "Ndogo-Sere languages",
+      "Ngbaka",
+      "Ngbaka ma'bo",
+      "Ngemba (Cameroon)",
+      "Nirere",
+      "Ninzo",
+      "Nkonya",
+      "Nomaante",
+      "Noon",
+      "Noone",
+      "Northern Bullom",
+      "Nunuma",
+      "Nupe",
+      "Ogbronuagum",
+      "Oko",
+      "Oku",
+      "Oron",
+      "Pinyin",
+      "Safaliba",
+      "Samo (West Africa)",
+      "Sanwi",
+      "Sembla",
+      "Senari",
+      "Senya",
+      "Sherbro",
+      "Sissala",
+      "Somba",
+      "Tagbana",
+      "Tampulma",
+      "Téén",
+      "Tem",
+      "Tigon Mbembe",
+      "Tikar",
+      "Tobote",
+      "Tofingbe",
+      "Toma (Burkina Faso)",
+      "Tura",
+      "Tusia",
+      "Tuwunro",
+      "Tyembara",
+      "Ukaan",
+      "Urhobo",
+      "Vagala",
+      "Vige",
+      "Winyé",
+      "Yakö",
+      "Yom"
+    ]
+  },
+  "niu": {
+    "code": "niu",
+    "name": "Niuean",
+    "status": "current"
+  },
+  "nno": {
+    "code": "nno",
+    "name": "Norwegian (Nynorsk)",
+    "status": "current",
+    "aliases": [
+      "Landsmaal",
+      "Landsmål",
+      "Nynorsk"
+    ]
+  },
+  "nob": {
+    "code": "nob",
+    "name": "Norwegian (Bokmål)",
+    "status": "current",
+    "aliases": [
+      "Bokmål",
+      "Dano-Norwegian",
+      "Riksmål"
+    ]
+  },
+  "nog": {
+    "code": "nog",
+    "name": "Nogai",
+    "status": "current"
+  },
+  "non": {
+    "code": "non",
+    "name": "Old Norse",
+    "status": "current",
+    "aliases": [
+      "Altnordish",
+      "Icelandic, Old (to 1550)",
+      "Norse, Old",
+      "Norse, Western",
+      "Norwegian, Old (to 1350)",
+      "Old Icelandic (to 1550)",
+      "Old Norwegian (to 1350)",
+      "Western Norse"
+    ]
+  },
+  "nor": {
+    "code": "nor",
+    "name": "Norwegian",
+    "status": "current",
+    "aliases": [
+      "Bokmål",
+      "Dano-Norwegian",
+      "Riksmål",
+      "Trøndersk"
+    ]
+  },
+  "nqo": {
+    "code": "nqo",
+    "name": "N'Ko",
+    "status": "current"
+  },
+  "nso": {
+    "code": "nso",
+    "name": "Northern Sotho",
+    "status": "current",
+    "aliases": [
+      "Pedi",
+      "Sepedi",
+      "Sotho, Northern",
+      "Transvaal Sotho",
+      "Pai (South Africa)"
+    ]
+  },
+  "nub": {
+    "code": "nub",
+    "name": "Nubian languages",
+    "status": "current",
+    "aliases": [
+      "Dilling",
+      "Dongola-Kenuz",
+      "Mahas-Fiyadikka",
+      "Midob",
+      "Old Nubian (to 1300)"
+    ]
+  },
+  "nwc": {
+    "code": "nwc",
+    "name": "Newari, Old",
+    "status": "current",
+    "aliases": [
+      "Old Newari"
+    ]
+  },
+  "nya": {
+    "code": "nya",
+    "name": "Nyanja",
+    "status": "current",
+    "aliases": [
+      "Chinyanja",
+      "Nyassa",
+      "Chewa"
+    ]
+  },
+  "nym": {
+    "code": "nym",
+    "name": "Nyamwezi",
+    "status": "current"
+  },
+  "nyn": {
+    "code": "nyn",
+    "name": "Nyankole",
+    "status": "current",
+    "aliases": [
+      "Lunyankole",
+      "Nkole",
+      "Runyankore"
+    ]
+  },
+  "nyo": {
+    "code": "nyo",
+    "name": "Nyoro",
+    "status": "current",
+    "aliases": [
+      "Lunyoro",
+      "Urunyoro"
+    ]
+  },
+  "nzi": {
+    "code": "nzi",
+    "name": "Nzima",
+    "status": "current",
+    "aliases": [
+      "Nsima",
+      "Nzema",
+      "Zema"
+    ]
+  },
+  "oci": {
+    "code": "oci",
+    "name": "Occitan (post-1500)",
+    "status": "current",
+    "aliases": [
+      "Langue d'oc (post-1500)",
+      "Provençal, Modern (post-1500)",
+      "Béarnais (post-1500)",
+      "Gascon (post-1500)"
+    ]
+  },
+  "oji": {
+    "code": "oji",
+    "name": "Ojibwa",
+    "status": "current",
+    "aliases": [
+      "Anishinabe",
+      "Chippewa",
+      "Otchipwe",
+      "Salteaux",
+      "Saulteaux",
+      "Ottawa"
+    ]
+  },
+  "ori": {
+    "code": "ori",
+    "name": "Oriya",
+    "status": "current",
+    "aliases": [
+      "Uriya",
+      "Adiwasi Oriya",
+      "Bhatri",
+      "Sambalpuri"
+    ]
+  },
+  "orm": {
+    "code": "orm",
+    "name": "Oromo",
+    "status": "current",
+    "aliases": [
+      "Afan",
+      "Galla",
+      "Gallinya",
+      "Boran",
+      "Orma"
+    ]
+  },
+  "osa": {
+    "code": "osa",
+    "name": "Osage",
+    "status": "current"
+  },
+  "oss": {
+    "code": "oss",
+    "name": "Ossetic",
+    "status": "current",
+    "aliases": [
+      "Āsī",
+      "Oseti",
+      "Ossete",
+      "Ossetian",
+      "Osi",
+      "Ūsatī"
+    ]
+  },
+  "ota": {
+    "code": "ota",
+    "name": "Turkish, Ottoman",
+    "status": "current",
+    "aliases": [
+      "Osmanli",
+      "Ottoman Turkish",
+      "Karamanli"
+    ]
+  },
+  "oto": {
+    "code": "oto",
+    "name": "Otomian languages",
+    "status": "current",
+    "aliases": [
+      "Chichimeca-Jonaz",
+      "Matlatzinca",
+      "Mazahua",
+      "Ocuiltec",
+      "Otomi",
+      "Pame"
+    ]
+  },
+  "paa": {
+    "code": "paa",
+    "name": "Papuan (Other)",
+    "status": "current",
+    "aliases": [
+      "Abau",
+      "Abulas",
+      "Agarabe",
+      "Alamblak",
+      "Ama (Papua New Guinea)",
+      "Amele",
+      "Ampale",
+      "Aneme Wake",
+      "Anggor",
+      "Ankave",
+      "Aomie",
+      "Asaro",
+      "Asmat",
+      "Au",
+      "Auyana",
+      "Awa (Eastern Highlands Province, Papua New Guinea)",
+      "Bahinemo",
+      "Baining",
+      "Barai",
+      "Baruya",
+      "Bauzi",
+      "Benabena",
+      "Berik",
+      "Biangai",
+      "Bimin",
+      "Binumarien",
+      "Bisorio",
+      "Blagar",
+      "Bom",
+      "Buin",
+      "Bunak",
+      "Burum (Papua New Guinea)",
+      "Chuave",
+      "Daga",
+      "Daribi",
+      "Dedua",
+      "Duna",
+      "Eipo",
+      "Enga",
+      "Ese",
+      "Faiwol",
+      "Fasu",
+      "Folopa",
+      "Fore",
+      "Gadsup",
+      "Gahuku",
+      "Galela",
+      "Gimi",
+      "Gogodala",
+      "Golin",
+      "Gope",
+      "Gresi",
+      "Guhu-Samane",
+      "Gwahatike",
+      "Gwedena",
+      "Halopa",
+      "Huli",
+      "Iatmul",
+      "Imbongu",
+      "Inanwatan",
+      "Inoke",
+      "Irumu",
+      "Iwam",
+      "Iyo (Papua New Guinea)",
+      "Kalabra",
+      "Kalam",
+      "Kaluli",
+      "Kamano",
+      "Kamasau",
+      "Kamtuk",
+      "Kanite",
+      "Kapauku",
+      "Kasua",
+      "Kâte",
+      "Kelon",
+      "Ketengban",
+      "Kewa",
+      "Kobon",
+      "Komba",
+      "Komunku",
+      "Kongara",
+      "Korape",
+      "Kosena",
+      "Kovai",
+      "Kunimaipa",
+      "Kwerba",
+      "Lambau",
+      "Lunambe",
+      "Mai Brat",
+      "Manambu",
+      "Mape",
+      "Meax",
+      "Medlpa",
+      "Menya",
+      "Mianmin",
+      "Migabac",
+      "Miyemu",
+      "Monumbo",
+      "Mountain Arapesh",
+      "Mountain Koiari",
+      "Mpur (Indonesia)",
+      "Mugil",
+      "Nabak",
+      "Nankina",
+      "Narak",
+      "Nasioi",
+      "Nek",
+      "Nii",
+      "Notu",
+      "Oksapmin",
+      "Olo",
+      "Ono",
+      "Orokaiva",
+      "Orokolo",
+      "Orya",
+      "Pay",
+      "Pinai-Hagahai",
+      "Purari",
+      "Rawa",
+      "Rotokas",
+      "Saberi",
+      "Sahu",
+      "Samo (Western Province, Papua New Guinea)",
+      "Sawos",
+      "Selepet",
+      "Sentani",
+      "Siane",
+      "Siroi",
+      "Siwai",
+      "Sona (Papua New Guinea)",
+      "Suena",
+      "Sulka",
+      "Tabla",
+      "Tairora",
+      "Tani",
+      "Tauya",
+      "Telefol",
+      "Tepera",
+      "Ternate",
+      "Tewa (Papuan)",
+      "Tifal",
+      "Timbe",
+      "Toaripi",
+      "Tobelo",
+      "Umbu-Ungu",
+      "Urii",
+      "Usarufa",
+      "Waffa",
+      "Wantoat",
+      "Washkuk",
+      "Wasi",
+      "Were",
+      "West Makian",
+      "Wiru",
+      "Woisika",
+      "Yabiyufa",
+      "Yagaria",
+      "Yangoru",
+      "Yareba",
+      "Yau",
+      "Yessan-Mayo",
+      "Yongkom",
+      "Yopno",
+      "Yui",
+      "Zia"
+    ]
+  },
+  "pag": {
+    "code": "pag",
+    "name": "Pangasinan",
+    "status": "current"
+  },
+  "pal": {
+    "code": "pal",
+    "name": "Pahlavi",
+    "status": "current",
+    "aliases": [
+      "Huzvaresh",
+      "Middle Persian (Pahlavi)",
+      "Parsi",
+      "Pazend",
+      "Pehlevi",
+      "Persian, Middle (Pahlavi)"
+    ]
+  },
+  "pam": {
+    "code": "pam",
+    "name": "Pampanga",
+    "status": "current",
+    "aliases": [
+      "Kapampangan"
+    ]
+  },
+  "pan": {
+    "code": "pan",
+    "name": "Panjabi",
+    "status": "current",
+    "aliases": [
+      "Eastern Panjabi",
+      "Punjabi"
+    ]
+  },
+  "pap": {
+    "code": "pap",
+    "name": "Papiamento",
+    "status": "current"
+  },
+  "pau": {
+    "code": "pau",
+    "name": "Palauan",
+    "status": "current",
+    "aliases": [
+      "Pelew"
+    ]
+  },
+  "peo": {
+    "code": "peo",
+    "name": "Old Persian (ca. 600-400 B.C.)",
+    "status": "current",
+    "aliases": [
+      "Persian, Old (ca. 600-400 B.C.)"
+    ]
+  },
+  "per": {
+    "code": "per",
+    "name": "Persian",
+    "status": "current",
+    "iso_t": "fas",
+    "aliases": [
+      "Farsi",
+      "Dari",
+      "prs"
+    ]
+  },
+  "phi": {
+    "code": "phi",
+    "name": "Philippine (Other)",
+    "status": "current",
+    "aliases": [
+      "Abaknon",
+      "Agta",
+      "Agutaynon",
+      "Aklanon",
+      "Alangan",
+      "Amganad Ifugao",
+      "Atta",
+      "Ayangan Ifugao",
+      "Bagobo",
+      "Balangao",
+      "Balangingì",
+      "Banton",
+      "Batad Ifugao",
+      "Bilaan",
+      "Bolinao",
+      "Bontoc",
+      "Botolan Sambal",
+      "Caluyanun",
+      "Central Bontoc",
+      "Central Subanen",
+      "Cuyunon",
+      "Dumagat (Casiguran)",
+      "Dumagat (Umirey)",
+      "Eastern Bontoc",
+      "Eastern Ifugao",
+      "Gaddang",
+      "Ibaloi",
+      "Ibanag",
+      "Ifugao",
+      "Ilongot",
+      "Isinay",
+      "Isneg",
+      "Itawis",
+      "Itbayat",
+      "Ivatan",
+      "Jama Mapun",
+      "Kalamian",
+      "Kalinga languages",
+      "Kankanay",
+      "Kinaray-a",
+      "Lower Tanudan Kalinga",
+      "Magindanao",
+      "Mamanwa",
+      "Mangyan",
+      "Mansaka",
+      "Maranao",
+      "Masbateno",
+      "Mayoyao Ifugao",
+      "Melebuganon",
+      "Northern Kankanay",
+      "Palawano",
+      "Pangutaran Sama",
+      "Sama Sibutu",
+      "Sambali",
+      "Southern Bontoc",
+      "Southern Subanen",
+      "Subanun",
+      "Sulod",
+      "Sulu",
+      "Tagakaolo",
+      "Tagbanua",
+      "Tausug",
+      "Tboli",
+      "Tina Sambal",
+      "Tiruray",
+      "Tuwali",
+      "Western Subanon",
+      "Yakan"
+    ]
+  },
+  "phn": {
+    "code": "phn",
+    "name": "Phoenician",
+    "status": "current",
+    "aliases": [
+      "Punic"
+    ]
+  },
+  "pli": {
+    "code": "pli",
+    "name": "Pali",
+    "status": "current"
+  },
+  "pol": {
+    "code": "pol",
+    "name": "Polish",
+    "status": "current"
+  },
+  "pon": {
+    "code": "pon",
+    "name": "Pohnpeian",
+    "status": "current",
+    "aliases": [
+      "Ponape",
+      "Ponapean"
+    ]
+  },
+  "por": {
+    "code": "por",
+    "name": "Portuguese",
+    "status": "current"
+  },
+  "pra": {
+    "code": "pra",
+    "name": "Prakrit languages",
+    "status": "current",
+    "aliases": [
+      "Gandhari Prakrit",
+      "Magadhi Prakrit",
+      "Maharashtri",
+      "Śaurasēnī"
+    ]
+  },
+  "pro": {
+    "code": "pro",
+    "name": "Provençal (to 1500)",
+    "status": "current",
+    "aliases": [
+      "Occitan, Old (to 1500)",
+      "Old Occitan (to 1500)",
+      "Old Provençal (to 1500)"
+    ]
+  },
+  "pus": {
+    "code": "pus",
+    "name": "Pushto",
+    "status": "current",
+    "aliases": [
+      "Afghan",
+      "Pakhto",
+      "Pakkhto",
+      "Pashto",
+      "Pashtu",
+      "Pukhtu",
+      "Pukkhto",
+      "Pukshto",
+      "Pushtu",
+      "Wanetsi"
+    ]
+  },
+  "que": {
+    "code": "que",
+    "name": "Quechua",
+    "status": "current",
+    "aliases": [
+      "Inca",
+      "Kechua",
+      "Quichua",
+      "Runasimi",
+      "Huanca",
+      "Ingano"
+    ]
+  },
+  "raj": {
+    "code": "raj",
+    "name": "Rajasthani",
+    "status": "current",
+    "aliases": [
+      "Bagri",
+      "Gujuri",
+      "Harauti",
+      "Jaipurī",
+      "Lambadi",
+      "Malvi",
+      "Nimadi",
+      "Sondwari",
+      "Wagdi"
+    ]
+  },
+  "rap": {
+    "code": "rap",
+    "name": "Rapanui",
+    "status": "current"
+  },
+  "rar": {
+    "code": "rar",
+    "name": "Rarotongan",
+    "status": "current",
+    "aliases": [
+      "Cook Islands Maori",
+      "Maori, Cook Islands",
+      "Manihiki Rarotongan"
+    ]
+  },
+  "roa": {
+    "code": "roa",
+    "name": "Romance (Other)",
+    "status": "current",
+    "aliases": [
+      "Anglo-Norman",
+      "Cajun French",
+      "Franco-Provençal",
+      "Franco-Venetian",
+      "Italian, Old (to 1300)",
+      "Ladin",
+      "Portuñol",
+      "Spanish, Old (to 1500)"
+    ]
+  },
+  "roh": {
+    "code": "roh",
+    "name": "Raeto-Romance",
+    "status": "current",
+    "aliases": [
+      "Rhaeto-Romance",
+      "Romansh",
+      "Rumansh"
+    ]
+  },
+  "rom": {
+    "code": "rom",
+    "name": "Romani",
+    "status": "current",
+    "aliases": [
+      "Gipsy",
+      "Gypsy",
+      "Romany",
+      "Rommany",
+      "Caló (Romani)",
+      "Kalderash",
+      "Lovari",
+      "Nuri",
+      "Spoitori"
+    ]
+  },
+  "rum": {
+    "code": "rum",
+    "name": "Romanian",
+    "status": "current",
+    "iso_t": "ron",
+    "aliases": [
+      "Rumanian",
+      "Boyash",
+      "Megleno-Romanian",
+      "Moldovan",
+      "Moldavian"
+    ]
+  },
+  "run": {
+    "code": "run",
+    "name": "Rundi",
+    "status": "current",
+    "aliases": [
+      "Kirundi"
+    ]
+  },
+  "rup": {
+    "code": "rup",
+    "name": "Aromanian",
+    "status": "current",
+    "aliases": [
+      "Macedo-Romanian"
+    ]
+  },
+  "rus": {
+    "code": "rus",
+    "name": "Russian",
+    "status": "current"
+  },
+  "sad": {
+    "code": "sad",
+    "name": "Sandawe",
+    "status": "current",
+    "aliases": [
+      "Kissandaui",
+      "Wassandaui"
+    ]
+  },
+  "sag": {
+    "code": "sag",
+    "name": "Sango (Ubangi Creole)",
+    "status": "current"
+  },
+  "sah": {
+    "code": "sah",
+    "name": "Yakut",
+    "status": "current",
+    "aliases": [
+      "Jakut",
+      "Sakha"
+    ]
+  },
+  "sai": {
+    "code": "sai",
+    "name": "South American Indian (Other)",
+    "status": "current",
+    "aliases": [
+      "Achagua",
+      "Achuar",
+      "Aguaruna",
+      "Alacaluf",
+      "Amahuaca",
+      "Amuesha",
+      "Andoque",
+      "Apalai",
+      "Apinagé",
+      "Arabela",
+      "Araona",
+      "Arecuna",
+      "Arekena",
+      "Bakairi",
+      "Baniwa",
+      "Barasana del Norte",
+      "Barasana del Sur",
+      "Bora",
+      "Bororo (Brazil)",
+      "Cacua",
+      "Caduveo",
+      "Caingua",
+      "Callahuaya",
+      "Campa",
+      "Camsa",
+      "Canamari (Tucanoan)",
+      "Cañari",
+      "Candoshi",
+      "Canella",
+      "Capanahua",
+      "Caquinte",
+      "Caraja",
+      "Carapana (Tucanoan)",
+      "Cashibo",
+      "Cashinawa",
+      "Catio",
+      "Cauqui",
+      "Cavineño",
+      "Cayapa",
+      "Cayapo",
+      "Chacobo",
+      "Chamacoco",
+      "Chamí",
+      "Chamicuro",
+      "Chana (Uruguay)",
+      "Chayahuita",
+      "Chimane",
+      "Chipaya",
+      "Chiquito",
+      "Cholon",
+      "Chontaquiro",
+      "Choroti",
+      "Chulupí",
+      "Cocama",
+      "Cofán",
+      "Colorado",
+      "Coreguaje",
+      "Cuaiquer",
+      "Cubeo",
+      "Cuiba",
+      "Culina",
+      "Cumana",
+      "Cuna",
+      "Damana",
+      "Desana",
+      "Emerillon",
+      "Epena Saija",
+      "Ese Ejja",
+      "Fulnio",
+      "Gavião (Pará, Brazil)",
+      "Goajiro",
+      "Guahibo",
+      "Guanano",
+      "Guarayo",
+      "Guayabero",
+      "Guayaki",
+      "Hixkaryana",
+      "Huambisa",
+      "Huao",
+      "Ica",
+      "Ipurina",
+      "Iquito",
+      "Itonama",
+      "Jaminaua",
+      "Jaruára",
+      "Jupda",
+      "Kagaba",
+      "Kaingang",
+      "Kariri",
+      "Karitiana",
+      "Lengua",
+      "Lule",
+      "Maca",
+      "Machiguenga",
+      "Macuna",
+      "Macusi",
+      "Mamaindê",
+      "Masacali",
+      "Mascoi",
+      "Mashco",
+      "Mataco",
+      "Maue",
+      "Mayoruna",
+      "Moguex",
+      "Mojo",
+      "Moro (South America)",
+      "Moseten",
+      "Motilon",
+      "Muinane",
+      "Munduruku",
+      "Münkü",
+      "Murui",
+      "Nambicuara",
+      "Nomatsiguenga",
+      "Ocaina",
+      "Orejón",
+      "Paez",
+      "Palicur",
+      "Pamoa",
+      "Panare",
+      "Panobo",
+      "Paraujano",
+      "Paressi",
+      "Patamona",
+      "Pemón",
+      "Piapoco",
+      "Piaroa",
+      "Pilaga",
+      "Piratapuyo",
+      "Puinave",
+      "Puquina",
+      "Purupuru",
+      "Resigero",
+      "Rikbaktsa",
+      "Saliva",
+      "Sanapaná",
+      "Secoya",
+      "Sharanahua",
+      "Shipibo-Conibo",
+      "Shuar",
+      "Sicuane",
+      "Sioni",
+      "Siriano",
+      "Tacana (Bolivia)",
+      "Tanimuca-Retuama",
+      "Tapirapé",
+      "Tariana",
+      "Tenetehara",
+      "Tenharim",
+      "Toba (Indian)",
+      "Trio",
+      "Tucano",
+      "Tucuna",
+      "Tunebo",
+      "Tuyuca",
+      "Urarina",
+      "Uru",
+      "Urubu",
+      "Vilela",
+      "Waiwai",
+      "Warao",
+      "Waunana",
+      "Wayampi",
+      "Witoto",
+      "Xavante",
+      "Yagua",
+      "Yahgan",
+      "Yanomamo",
+      "Yaruro",
+      "Yecuana",
+      "Yucuna",
+      "Yunca",
+      "Yupa",
+      "Yuruti",
+      "Zoró"
+    ]
+  },
+  "sal": {
+    "code": "sal",
+    "name": "Salishan languages",
+    "status": "current",
+    "aliases": [
+      "Bella Coola",
+      "Colville",
+      "Comox",
+      "Cowlitz",
+      "Kalispel",
+      "Lillooet",
+      "Ntlakyapamuk",
+      "Okanagan",
+      "Quinault",
+      "Salish",
+      "Sechelt",
+      "Shuswap",
+      "Squawmish",
+      "Stalo"
+    ]
+  },
+  "sam": {
+    "code": "sam",
+    "name": "Samaritan Aramaic",
+    "status": "current"
+  },
+  "san": {
+    "code": "san",
+    "name": "Sanskrit",
+    "status": "current",
+    "aliases": [
+      "Sanscrit",
+      "Buddhist Hybrid Sanskrit",
+      "Epigraphical Hybrid Sanskrit",
+      "Vedic"
+    ]
+  },
+  "sao": {
+    "code": "sao",
+    "name": "Samoan",
+    "status": "discontinued"
+  },
+  "sas": {
+    "code": "sas",
+    "name": "Sasak",
+    "status": "current"
+  },
+  "sat": {
+    "code": "sat",
+    "name": "Santali",
+    "status": "current",
+    "aliases": [
+      "Sonthal"
+    ]
+  },
+  "scc": {
+    "code": "scc",
+    "name": "Serbian",
+    "status": "discontinued",
+    "aliases": [
+      "Serbo-Croatian (Cyrillic)"
+    ]
+  },
+  "scn": {
+    "code": "scn",
+    "name": "Sicilian Italian",
+    "status": "current",
+    "aliases": [
+      "Italian, Sicilian"
+    ]
+  },
+  "sco": {
+    "code": "sco",
+    "name": "Scots",
+    "status": "current",
+    "aliases": [
+      "Lallans",
+      "Lowland Scots",
+      "Scots (English)",
+      "Scottish (Germanic)"
+    ]
+  },
+  "scr": {
+    "code": "scr",
+    "name": "Croatian",
+    "status": "discontinued",
+    "aliases": [
+      "Serbo-Croatian (Roman)"
+    ]
+  },
+  "sel": {
+    "code": "sel",
+    "name": "Selkup",
+    "status": "current",
+    "aliases": [
+      "Ostiak Samoyed"
+    ]
+  },
+  "sem": {
+    "code": "sem",
+    "name": "Semitic (Other)",
+    "status": "current",
+    "aliases": [
+      "Ammonite",
+      "Canaanite",
+      "Eblaite",
+      "Gurage languages",
+      "Harari",
+      "Inor",
+      "Jibbali",
+      "Mahri",
+      "Mandean",
+      "Sabaean",
+      "South Arabic",
+      "Wolane",
+      "Zay"
+    ]
+  },
+  "sga": {
+    "code": "sga",
+    "name": "Irish, Old (to 1100)",
+    "status": "current",
+    "aliases": [
+      "Old Irish"
+    ]
+  },
+  "sgn": {
+    "code": "sgn",
+    "name": "Sign languages",
+    "status": "current",
+    "aliases": [
+      "American Sign Language",
+      "Australasian Signed English",
+      "Austrian Sign Language",
+      "British Sign Language",
+      "Czech Sign Language",
+      "Danish Sign Language",
+      "Estonian Sign Language",
+      "Flemish Sign Language",
+      "French Belgian Sign Language",
+      "Guinea-Bissauan Language",
+      "Icelandic Sign Language",
+      "Jordanian Sign Language",
+      "Mauritian Sign Language",
+      "Quebec Sign Language"
+    ]
+  },
+  "shn": {
+    "code": "shn",
+    "name": "Shan",
+    "status": "current"
+  },
+  "sho": {
+    "code": "sho",
+    "name": "Shona",
+    "status": "discontinued"
+  },
+  "sid": {
+    "code": "sid",
+    "name": "Sidamo",
+    "status": "current"
+  },
+  "sin": {
+    "code": "sin",
+    "name": "Sinhalese",
+    "status": "current",
+    "aliases": [
+      "Cingalese",
+      "Singhala",
+      "Singhalese",
+      "Sinhala"
+    ]
+  },
+  "sio": {
+    "code": "sio",
+    "name": "Siouan (Other)",
+    "status": "current",
+    "aliases": [
+      "Biloxi",
+      "Chiwere",
+      "Crow",
+      "Dhegiha",
+      "Hidatsa",
+      "Mandan",
+      "Ofo",
+      "Omaha",
+      "Oto",
+      "Tutelo",
+      "Winnebago",
+      "Woccon"
+    ]
+  },
+  "sit": {
+    "code": "sit",
+    "name": "Sino-Tibetan (Other)",
+    "status": "current",
+    "aliases": [
+      "Abor",
+      "Achang",
+      "Akha",
+      "Angami",
+      "Ao",
+      "Apatani",
+      "Arakanese",
+      "Bai (China)",
+      "Balti",
+      "Bantawa",
+      "Baram",
+      "Belhariya",
+      "Bodo",
+      "Chamling",
+      "Chang",
+      "Chepang",
+      "Chinbon",
+      "Chino",
+      "Chothe Naga",
+      "Dafla",
+      "Dänjong-kä",
+      "Deori",
+      "Dhimal",
+      "Digaro",
+      "Dimasa",
+      "Dungan",
+      "Gallong",
+      "Garo",
+      "Gurung",
+      "Haka Chin",
+      "Hamr",
+      "Jero",
+      "Kabui",
+      "Khaling",
+      "Khiamniungan",
+      "Kok Borok",
+      "Konyak",
+      "Kuki",
+      "Kusunda",
+      "Ladakhi",
+      "Lahu",
+      "Laizo (Burma)",
+      "Lepcha",
+      "Limbu",
+      "Lisu",
+      "Lopa",
+      "Magar",
+      "Miju",
+      "Mikir",
+      "Mishmi",
+      "Moklum",
+      "Monpa",
+      "Mün Chin",
+      "Naga languages",
+      "Naxi",
+      "Nocte",
+      "Padam",
+      "Paite",
+      "Pānkhū",
+      "Rabha",
+      "Rawang",
+      "Rgyalrong",
+      "Rongmei",
+      "Sampang",
+      "Singpho",
+      "Sunwar",
+      "Tamang",
+      "Tamu",
+      "Tangkhul",
+      "Tangsa",
+      "Tangut",
+      "Tenyidie",
+      "Thādo",
+      "Thakali",
+      "Thami",
+      "Thulung",
+      "Tiddim Chin",
+      "Tshangla",
+      "Vaiphei",
+      "Wambule",
+      "Wayu",
+      "Yao (Southeast Asia)",
+      "Yi",
+      "Zang Zung",
+      "Zangskari"
+    ]
+  },
+  "sla": {
+    "code": "sla",
+    "name": "Slavic (Other)",
+    "status": "current",
+    "aliases": [
+      "Belarusian, Old (to 1700)",
+      "Čakavian",
+      "Carpatho-Rusyn",
+      "Czech, Old (to 1500)",
+      "Polabian",
+      "Russian, Old (to 1300)",
+      "Surzhyk",
+      "Ukrainian, Old (ca. 1300-1700)"
+    ]
+  },
+  "slo": {
+    "code": "slo",
+    "name": "Slovak",
+    "status": "current",
+    "iso_t": "slk"
+  },
+  "slv": {
+    "code": "slv",
+    "name": "Slovenian",
+    "status": "current",
+    "aliases": [
+      "Windic (Slovenian)",
+      "Slovene"
+    ]
+  },
+  "sma": {
+    "code": "sma",
+    "name": "Southern Sami",
+    "status": "current",
+    "aliases": [
+      "Sami, Southern"
+    ]
+  },
+  "sme": {
+    "code": "sme",
+    "name": "Northern Sami",
+    "status": "current",
+    "aliases": [
+      "Sami, Northern"
+    ]
+  },
+  "smi": {
+    "code": "smi",
+    "name": "Sami",
+    "status": "current",
+    "aliases": [
+      "Lapp"
+    ]
+  },
+  "smj": {
+    "code": "smj",
+    "name": "Lule Sami",
+    "status": "current",
+    "aliases": [
+      "Lapp, Swedish",
+      "Sami, Lule",
+      "Swedish Lapp"
+    ]
+  },
+  "smn": {
+    "code": "smn",
+    "name": "Inari Sami",
+    "status": "current",
+    "aliases": [
+      "Finnish Lapp",
+      "Lapp, Finnish",
+      "Sami, Inari"
+    ]
+  },
+  "smo": {
+    "code": "smo",
+    "name": "Samoan",
+    "status": "current"
+  },
+  "sms": {
+    "code": "sms",
+    "name": "Skolt Sami",
+    "status": "current",
+    "aliases": [
+      "Lapp, Russian",
+      "Russian Lapp",
+      "Sami, Skolt"
+    ]
+  },
+  "sna": {
+    "code": "sna",
+    "name": "Shona",
+    "status": "current",
+    "aliases": [
+      "China (Africa)",
+      "Mashona",
+      "Karanga",
+      "Zezuru"
+    ]
+  },
+  "snd": {
+    "code": "snd",
+    "name": "Sindhi",
+    "status": "current",
+    "aliases": [
+      "Kachchhi"
+    ]
+  },
+  "snh": {
+    "code": "snh",
+    "name": "Sinhalese",
+    "status": "discontinued"
+  },
+  "snk": {
+    "code": "snk",
+    "name": "Soninke",
+    "status": "current",
+    "aliases": [
+      "Sarakole"
+    ]
+  },
+  "sog": {
+    "code": "sog",
+    "name": "Sogdian",
+    "status": "current"
+  },
+  "som": {
+    "code": "som",
+    "name": "Somali",
+    "status": "current"
+  },
+  "son": {
+    "code": "son",
+    "name": "Songhai",
+    "status": "current",
+    "aliases": [
+      "Dendi",
+      "Zarma"
+    ]
+  },
+  "sot": {
+    "code": "sot",
+    "name": "Sotho",
+    "status": "current",
+    "aliases": [
+      "Sesuto",
+      "Southern Sotho",
+      "Suto"
+    ]
+  },
+  "spa": {
+    "code": "spa",
+    "name": "Spanish",
+    "status": "current",
+    "aliases": [
+      "Castilian",
+      "Chicano",
+      "Cheso"
+    ]
+  },
+  "srd": {
+    "code": "srd",
+    "name": "Sardinian",
+    "status": "current"
+  },
+  "srn": {
+    "code": "srn",
+    "name": "Sranan",
+    "status": "current",
+    "aliases": [
+      "Taki-Taki"
+    ]
+  },
+  "srp": {
+    "code": "srp",
+    "name": "Serbian",
+    "status": "current"
+  },
+  "srr": {
+    "code": "srr",
+    "name": "Serer",
+    "status": "current"
+  },
+  "ssa": {
+    "code": "ssa",
+    "name": "Nilo-Saharan (Other)",
+    "status": "current",
+    "aliases": [
+      "Sub-Saharan African (Other)",
+      "Adhola",
+      "Alur",
+      "Anuak",
+      "Aringa",
+      "Bagirmi",
+      "Baka",
+      "Bari (Nilotic)",
+      "Birri (Central African Republic)",
+      "Bongo",
+      "Bongo-Bagirmi languages",
+      "Bor (Lwo)",
+      "Dazaga",
+      "Fur",
+      "Gambai",
+      "Ingassana",
+      "Jur Modo",
+      "Kaba (Central Sudanic)",
+      "Kakwa",
+      "Kalenjin",
+      "Kara (Central African Republic and Sudan)",
+      "Karamojong",
+      "Kenga",
+      "Kipsikis",
+      "Kreish",
+      "Kuku",
+      "Kùláál",
+      "Kunama",
+      "Lango (Uganda)",
+      "Lendu",
+      "Lese",
+      "Logo",
+      "Lotuko",
+      "Lugbara",
+      "Lwo (Sudan)",
+      "Maban",
+      "Maʾdi (Uganda and Sudan)",
+      "Majingai",
+      "Mamvu",
+      "Mangbetu",
+      "Mbai (Moissala)",
+      "Moru",
+      "Murle",
+      "Nandi",
+      "Nara",
+      "Ngama",
+      "Ngiti",
+      "Nuer",
+      "Päri (Sudan)",
+      "Proto-Eastern Sudanic",
+      "Sabaot",
+      "Samburu",
+      "Sara",
+      "Suk",
+      "Tedaga",
+      "Teso",
+      "Toposa",
+      "Turkana",
+      "Uduk",
+      "Yulu",
+      "Zaghawa"
+    ]
+  },
+  "sso": {
+    "code": "sso",
+    "name": "Sotho",
+    "status": "discontinued"
+  },
+  "ssw": {
+    "code": "ssw",
+    "name": "Swazi",
+    "status": "current",
+    "aliases": [
+      "Siswati"
+    ]
+  },
+  "suk": {
+    "code": "suk",
+    "name": "Sukuma",
+    "status": "current",
+    "aliases": [
+      "Gwe (Tanzania)",
+      "Kesukuma",
+      "Kisukuma",
+      "Suku (Tanzania)"
+    ]
+  },
+  "sun": {
+    "code": "sun",
+    "name": "Sundanese",
+    "status": "current"
+  },
+  "sus": {
+    "code": "sus",
+    "name": "Susu",
+    "status": "current",
+    "aliases": [
+      "Soso"
+    ]
+  },
+  "sux": {
+    "code": "sux",
+    "name": "Sumerian",
+    "status": "current"
+  },
+  "swa": {
+    "code": "swa",
+    "name": "Swahili",
+    "status": "current",
+    "aliases": [
+      "Kae",
+      "Kingwana"
+    ]
+  },
+  "swe": {
+    "code": "swe",
+    "name": "Swedish",
+    "status": "current"
+  },
+  "swz": {
+    "code": "swz",
+    "name": "Swazi",
+    "status": "discontinued"
+  },
+  "syc": {
+    "code": "syc",
+    "name": "Syriac",
+    "status": "current",
+    "aliases": [
+      "Classifical Syriac"
+    ]
+  },
+  "syr": {
+    "code": "syr",
+    "name": "Syriac, Modern",
+    "status": "current",
+    "aliases": [
+      "Neo-Syriac"
+    ]
+  },
+  "tag": {
+    "code": "tag",
+    "name": "Tagalog",
+    "status": "discontinued"
+  },
+  "tah": {
+    "code": "tah",
+    "name": "Tahitian",
+    "status": "current"
+  },
+  "tai": {
+    "code": "tai",
+    "name": "Tai (Other)",
+    "status": "current",
+    "aliases": [
+      "Ahom",
+      "Baha Buyang",
+      "Be",
+      "Black Tai",
+      "Bouyei",
+      "Cao Lan",
+      "Dong (China)",
+      "Khün",
+      "Lü",
+      "Lungming",
+      "Northeastern Thai",
+      "Northern Thai",
+      "Southern Thai",
+      "Tai Nüa",
+      "Tay-Nung",
+      "Tho",
+      "White Tai",
+      "Ya"
+    ]
+  },
+  "taj": {
+    "code": "taj",
+    "name": "Tajik",
+    "status": "discontinued"
+  },
+  "tam": {
+    "code": "tam",
+    "name": "Tamil",
+    "status": "current"
+  },
+  "tar": {
+    "code": "tar",
+    "name": "Tatar",
+    "status": "discontinued"
+  },
+  "tat": {
+    "code": "tat",
+    "name": "Tatar",
+    "status": "current"
+  },
+  "tel": {
+    "code": "tel",
+    "name": "Telugu",
+    "status": "current",
+    "aliases": [
+      "Andhra",
+      "Gentoo",
+      "Telegu"
+    ]
+  },
+  "tem": {
+    "code": "tem",
+    "name": "Temne",
+    "status": "current",
+    "aliases": [
+      "Timne"
+    ]
+  },
+  "ter": {
+    "code": "ter",
+    "name": "Terena",
+    "status": "current"
+  },
+  "tet": {
+    "code": "tet",
+    "name": "Tetum",
+    "status": "current",
+    "aliases": [
+      "Belu"
+    ]
+  },
+  "tgk": {
+    "code": "tgk",
+    "name": "Tajik",
+    "status": "current",
+    "aliases": [
+      "Tadjik",
+      "Tadzhik"
+    ]
+  },
+  "tgl": {
+    "code": "tgl",
+    "name": "Tagalog",
+    "status": "current",
+    "aliases": [
+      "Filipino (Tagalog)",
+      "Pilipino"
+    ]
+  },
+  "tha": {
+    "code": "tha",
+    "name": "Thai",
+    "status": "current",
+    "aliases": [
+      "Siamese"
+    ]
+  },
+  "tib": {
+    "code": "tib",
+    "name": "Tibetan",
+    "status": "current",
+    "iso_t": "bod",
+    "aliases": [
+      "Bhotanta",
+      "Helambu Sherpa",
+      "Kagate",
+      "Khams Tibetan",
+      "Sherpa"
+    ]
+  },
+  "tig": {
+    "code": "tig",
+    "name": "Tigré",
+    "status": "current"
+  },
+  "tir": {
+    "code": "tir",
+    "name": "Tigrinya",
+    "status": "current",
+    "aliases": [
+      "Tigriña",
+      "Tña"
+    ]
+  },
+  "tiv": {
+    "code": "tiv",
+    "name": "Tiv",
+    "status": "current"
+  },
+  "tkl": {
+    "code": "tkl",
+    "name": "Tokelauan",
+    "status": "current"
+  },
+  "tlh": {
+    "code": "tlh",
+    "name": "Klingon (Artificial language)",
+    "status": "current"
+  },
+  "tli": {
+    "code": "tli",
+    "name": "Tlingit",
+    "status": "current",
+    "aliases": [
+      "Koluschan",
+      "Tongass"
+    ]
+  },
+  "tmh": {
+    "code": "tmh",
+    "name": "Tamashek",
+    "status": "current",
+    "aliases": [
+      "Amazigh",
+      "Kidal",
+      "Kidal Tamasheq",
+      "Tăhăggart",
+      "Tahaggart Tamahaq",
+      "Tahoua",
+      "Tahoua Tamajeq",
+      "Tajag",
+      "Tamachek",
+      "Tamahaq",
+      "Tamajaq",
+      "Tamajeq",
+      "Tamashekin",
+      "Tamasheq",
+      "Tamashiqt",
+      "Tawallammat Tamajaq",
+      "Tawarek",
+      "Tayart Tamajeq",
+      "Temajaq",
+      "Tewellemet",
+      "Timbuktu",
+      "Tomacheck",
+      "Tomachek",
+      "Touareg",
+      "Touarègue",
+      "Tourage",
+      "Toureg",
+      "Tuareg"
+    ]
+  },
+  "tog": {
+    "code": "tog",
+    "name": "Tonga (Nyasa)",
+    "status": "current"
+  },
+  "ton": {
+    "code": "ton",
+    "name": "Tongan",
+    "status": "current",
+    "aliases": [
+      "Tonga (Tonga Islands)"
+    ]
+  },
+  "tpi": {
+    "code": "tpi",
+    "name": "Tok Pisin",
+    "status": "current",
+    "aliases": [
+      "Neo-Melanesian",
+      "Pisin"
+    ]
+  },
+  "tru": {
+    "code": "tru",
+    "name": "Truk",
+    "status": "discontinued"
+  },
+  "tsi": {
+    "code": "tsi",
+    "name": "Tsimshian",
+    "status": "current",
+    "aliases": [
+      "Zimshīan"
+    ]
+  },
+  "tsn": {
+    "code": "tsn",
+    "name": "Tswana",
+    "status": "current",
+    "aliases": [
+      "Bechuana",
+      "Chuana",
+      "Coana",
+      "Cuana",
+      "Cwana",
+      "Sechuana",
+      "Setswana"
+    ]
+  },
+  "tso": {
+    "code": "tso",
+    "name": "Tsonga",
+    "status": "current",
+    "aliases": [
+      "Changana",
+      "Gwamba",
+      "Shangaan",
+      "Thonga",
+      "Tonga (Tsonga)",
+      "Xitsonga"
+    ]
+  },
+  "tsw": {
+    "code": "tsw",
+    "name": "Tswana",
+    "status": "discontinued"
+  },
+  "tuk": {
+    "code": "tuk",
+    "name": "Turkmen",
+    "status": "current",
+    "aliases": [
+      "Turkoman"
+    ]
+  },
+  "tum": {
+    "code": "tum",
+    "name": "Tumbuka",
+    "status": "current",
+    "aliases": [
+      "Tamboka"
+    ]
+  },
+  "tup": {
+    "code": "tup",
+    "name": "Tupi languages",
+    "status": "current",
+    "aliases": [
+      "Parintintin",
+      "Tupi"
+    ]
+  },
+  "tur": {
+    "code": "tur",
+    "name": "Turkish",
+    "status": "current"
+  },
+  "tut": {
+    "code": "tut",
+    "name": "Altaic (Other)",
+    "status": "current",
+    "aliases": [
+      "Turkic (Other)",
+      "Bulgaro-Turkic",
+      "Dagur",
+      "Dolgan",
+      "Even",
+      "Evenki",
+      "Gagauz",
+      "Greek Tatar",
+      "Karaim",
+      "Karakhanid",
+      "Khakass",
+      "Khalaj",
+      "Khitan",
+      "Khorezmian Turkic",
+      "Kipchak",
+      "Moghol",
+      "Mongolian, Middle (13th-16th centuries)",
+      "Mongour",
+      "Nanai",
+      "Northern Altai",
+      "Oghuz",
+      "Olcha",
+      "Old Turkic",
+      "Oroch",
+      "Oroqen",
+      "Salar",
+      "Shor",
+      "Sibo",
+      "Teleut",
+      "Turkish, Old (to 1500)",
+      "Udekhe",
+      "Western Yugur"
+    ]
+  },
+  "tvl": {
+    "code": "tvl",
+    "name": "Tuvaluan",
+    "status": "current",
+    "aliases": [
+      "Ellicean"
+    ]
+  },
+  "twi": {
+    "code": "twi",
+    "name": "Twi",
+    "status": "current",
+    "aliases": [
+      "Akuapem",
+      "Akwapim",
+      "Asante",
+      "Ashanti",
+      "Chwee",
+      "Chwi",
+      "Odschi",
+      "Oji",
+      "Otji",
+      "Tschi",
+      "Tshi",
+      "Tswi"
+    ]
+  },
+  "tyv": {
+    "code": "tyv",
+    "name": "Tuvinian",
+    "status": "current",
+    "aliases": [
+      "Soyot",
+      "Tannu-Tuva",
+      "Tuba",
+      "Uriankhai"
+    ]
+  },
+  "udm": {
+    "code": "udm",
+    "name": "Udmurt",
+    "status": "current",
+    "aliases": [
+      "Votiak",
+      "Votyak"
+    ]
+  },
+  "uga": {
+    "code": "uga",
+    "name": "Ugaritic",
+    "status": "current"
+  },
+  "uig": {
+    "code": "uig",
+    "name": "Uighur",
+    "status": "current",
+    "aliases": [
+      "Eastern Turki",
+      "Kashgar-Yarkend",
+      "Turki, Eastern",
+      "Uigur",
+      "Uyghur",
+      "Wighor",
+      "Yarkend"
+    ]
+  },
+  "ukr": {
+    "code": "ukr",
+    "name": "Ukrainian",
+    "status": "current",
+    "aliases": [
+      "Ruthenian (Ukrainian)"
+    ]
+  },
+  "umb": {
+    "code": "umb",
+    "name": "Umbundu",
+    "status": "current",
+    "aliases": [
+      "Benguela",
+      "Mbundu (Benguela Province, Angola)",
+      "Ovimbundu",
+      "Quimbundo (Benguela Province, Angola)",
+      "South Mbundu"
+    ]
+  },
+  "und": {
+    "code": "und",
+    "name": "Undetermined",
+    "status": "current"
+  },
+  "urd": {
+    "code": "urd",
+    "name": "Urdu",
+    "status": "current",
+    "aliases": [
+      "Bihari (Urdu)",
+      "Gujri (Urdu)",
+      "Gurjari",
+      "Islami",
+      "Moorish (India)",
+      "Undri",
+      "Urudu",
+      "Dakhini"
+    ]
+  },
+  "uzb": {
+    "code": "uzb",
+    "name": "Uzbek",
+    "status": "current"
+  },
+  "vai": {
+    "code": "vai",
+    "name": "Vai",
+    "status": "current",
+    "aliases": [
+      "Vei"
+    ]
+  },
+  "ven": {
+    "code": "ven",
+    "name": "Venda",
+    "status": "current",
+    "aliases": [
+      "Tshivenda",
+      "Wenda"
+    ]
+  },
+  "vie": {
+    "code": "vie",
+    "name": "Vietnamese",
+    "status": "current",
+    "aliases": [
+      "Annamese"
+    ]
+  },
+  "vol": {
+    "code": "vol",
+    "name": "Volapük",
+    "status": "current"
+  },
+  "vot": {
+    "code": "vot",
+    "name": "Votic",
+    "status": "current",
+    "aliases": [
+      "Vatjan",
+      "Vote",
+      "Votian",
+      "Votish"
+    ]
+  },
+  "wak": {
+    "code": "wak",
+    "name": "Wakashan languages",
+    "status": "current",
+    "aliases": [
+      "Bella Bella",
+      "Haisla",
+      "Heiltsuk",
+      "Kwakiutl",
+      "Nitinat",
+      "Nootka"
+    ]
+  },
+  "wal": {
+    "code": "wal",
+    "name": "Wolayta",
+    "status": "current",
+    "aliases": [
+      "Ometo",
+      "Uallamo",
+      "Walamo"
+    ]
+  },
+  "war": {
+    "code": "war",
+    "name": "Waray",
+    "status": "current",
+    "aliases": [
+      "Leytean",
+      "Samar-Leyte",
+      "Samaron"
+    ]
+  },
+  "was": {
+    "code": "was",
+    "name": "Washoe",
+    "status": "current",
+    "aliases": [
+      "Washo",
+      "Washoan"
+    ]
+  },
+  "wel": {
+    "code": "wel",
+    "name": "Welsh",
+    "status": "current",
+    "iso_t": "cym",
+    "aliases": [
+      "Cymric"
+    ]
+  },
+  "wen": {
+    "code": "wen",
+    "name": "Sorbian (Other)",
+    "status": "current",
+    "aliases": [
+      "Wendic (Other)"
+    ]
+  },
+  "wln": {
+    "code": "wln",
+    "name": "Walloon",
+    "status": "current"
+  },
+  "wol": {
+    "code": "wol",
+    "name": "Wolof",
+    "status": "current",
+    "aliases": [
+      "Jaloof",
+      "Jolof",
+      "Ouolof",
+      "Volof",
+      "Yolof",
+      "Lebou"
+    ]
+  },
+  "xal": {
+    "code": "xal",
+    "name": "Oirat",
+    "status": "current",
+    "aliases": [
+      "Oyrat",
+      "Kalmyk",
+      "Zakhchin"
+    ]
+  },
+  "xho": {
+    "code": "xho",
+    "name": "Xhosa",
+    "status": "current",
+    "aliases": [
+      "isiXhosa",
+      "Kafir",
+      "Xosa"
+    ]
+  },
+  "yao": {
+    "code": "yao",
+    "name": "Yao (Africa)",
+    "status": "current",
+    "aliases": [
+      "Adjaua",
+      "Ajawa",
+      "Ayo",
+      "Chi-yao",
+      "Ciyao",
+      "Djao",
+      "Hiao",
+      "Wayao"
+    ]
+  },
+  "yap": {
+    "code": "yap",
+    "name": "Yapese",
+    "status": "current"
+  },
+  "yid": {
+    "code": "yid",
+    "name": "Yiddish",
+    "status": "current",
+    "aliases": [
+      "German Hebrew",
+      "Hebreo-German",
+      "Jewish",
+      "Jiddisch",
+      "Judaeo German (Yiddish)",
+      "Judeo-German (Yiddish)"
+    ]
+  },
+  "yor": {
+    "code": "yor",
+    "name": "Yoruba",
+    "status": "current",
+    "aliases": [
+      "Aku",
+      "Eyo",
+      "Nago",
+      "Yariba"
+    ]
+  },
+  "ypk": {
+    "code": "ypk",
+    "name": "Yupik languages",
+    "status": "current",
+    "aliases": [
+      "Eskimo languages, Western",
+      "Western Eskimo languages",
+      "Central Yupik",
+      "Cup´ig",
+      "Pacific Gulf Yupik",
+      "Sirinek",
+      "Yuit"
+    ]
+  },
+  "zap": {
+    "code": "zap",
+    "name": "Zapotec",
+    "status": "current"
+  },
+  "zbl": {
+    "code": "zbl",
+    "name": "Blissymbolics",
+    "status": "current"
+  },
+  "zen": {
+    "code": "zen",
+    "name": "Zenaga",
+    "status": "current",
+    "aliases": [
+      "Senhadja"
+    ]
+  },
+  "zha": {
+    "code": "zha",
+    "name": "Zhuang",
+    "status": "current",
+    "aliases": [
+      "Chuang"
+    ]
+  },
+  "znd": {
+    "code": "znd",
+    "name": "Zande languages",
+    "status": "current",
+    "aliases": [
+      "Nzakara",
+      "Zande"
+    ]
+  },
+  "zul": {
+    "code": "zul",
+    "name": "Zulu",
+    "status": "current"
+  },
+  "zun": {
+    "code": "zun",
+    "name": "Zuni",
+    "status": "current"
+  },
+  "zxx": {
+    "code": "zxx",
+    "name": "No linguistic content",
+    "status": "current"
+  },
+  "zza": {
+    "code": "zza",
+    "name": "Zaza",
+    "status": "current",
+    "aliases": [
+      "Dimili",
+      "Dimli",
+      "Kirdki",
+      "Kirmanjki",
+      "Zazaki"
+    ]
+  }
+}

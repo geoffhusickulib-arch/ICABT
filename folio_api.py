@@ -79,6 +79,49 @@ for _code, _info in MARC_COUNTRY_CODES.items():
             _MARC_COUNTRY_NAME_INDEX[_al_l] = _code
 
 
+# Complete Authoritative Library of Congress MARC 21 Code List for Languages (516 current & discontinued codes)
+def _load_marc_language_registry():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    json_path = os.path.join(base_dir, "marc_languages.json")
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, dict) and data:
+                return data
+    except Exception as e:
+        print(f"[WARN] Could not load marc_languages.json: {e}", file=sys.stderr)
+    return {}
+
+MARC_LANGUAGE_CODES = _load_marc_language_registry()
+_MARC_LANGUAGE_NAME_INDEX = {}
+for _lcode, _linfo in MARC_LANGUAGE_CODES.items():
+    _lnm = (_linfo.get("name") or "").strip().lower()
+    if _lnm and _lnm not in _MARC_LANGUAGE_NAME_INDEX:
+        _MARC_LANGUAGE_NAME_INDEX[_lnm] = _lcode
+    _liso = (_linfo.get("iso_t") or "").strip().lower()
+    if _liso and _liso not in _MARC_LANGUAGE_NAME_INDEX:
+        _MARC_LANGUAGE_NAME_INDEX[_liso] = _lcode
+    for _lal in (_linfo.get("aliases") or []):
+        _lal_l = _lal.strip().lower()
+        if _lal_l and _lal_l not in _MARC_LANGUAGE_NAME_INDEX:
+            _MARC_LANGUAGE_NAME_INDEX[_lal_l] = _lcode
+
+
+def _load_marc_language_families():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    json_path = os.path.join(base_dir, "marc_language_families.json")
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, list) and data:
+                return data
+    except Exception as e:
+        print(f"[WARN] Could not load marc_language_families.json: {e}", file=sys.stderr)
+    return []
+
+MARC_LANGUAGE_FAMILIES = _load_marc_language_families()
+
+
 def parse_marc_country_input(country_input):
     """
     Parses a user-entered MARC 008/15-17 country filter string (single or multi-code,
