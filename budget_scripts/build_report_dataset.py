@@ -9,7 +9,12 @@ import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
+try:
+    from zoneinfo import ZoneInfo
+    LOCAL_TZ = ZoneInfo("America/Chicago")
+except Exception:
+    LOCAL_TZ = None
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.environ.get("ICABT_DATA_DIR") or os.path.join(PROJECT_ROOT, "budget_data")
@@ -186,6 +191,37 @@ def extract_lc(inst, class_types):
                 sub = m.group(1).upper()
                 return sub[0], sub, num
     return None, None, None
+
+
+def normalize_iso_date(raw_ts):
+    """Normalize a FOLIO ISO-8601 timestamp to YYYY-MM-DD in local/Central time."""
+    if not raw_ts or not isinstance(raw_ts, str):
+        return ""
+    s = raw_ts.strip()
+    if not s:
+        return ""
+    try:
+        iso = s[:-1] + "+00:00" if s.endswith("Z") else s
+        dt = datetime.fromisoformat(iso)
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(LOCAL_TZ) if LOCAL_TZ is not None else dt.astimezone()
+        return dt.strftime("%Y-%m-%d")
+    except Exception:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+        return m.group(1) if m else ""
+
+
+def extract_order_date(po, pol):
+    """Capture order submission date: PO dateOrdered primary, POL metadata.createdDate fallback."""
+    raw_ordered = (po or {}).get("dateOrdered")
+    norm_ordered = normalize_iso_date(raw_ordered)
+    if norm_ordered:
+        return norm_ordered, "dateOrdered"
+    raw_created = ((pol or {}).get("metadata") or {}).get("createdDate")
+    norm_created = normalize_iso_date(raw_created)
+    if norm_created:
+        return norm_created, "createdDate"
+    return "", ""
 
 
 def main():
@@ -430,6 +466,7 @@ def main():
             otype = po.get("orderType", "Unknown")
             wf = po.get("workflowStatus", "Unknown")
             am = acq_methods.get(p.get("acquisitionMethod"), "Unknown")
+            order_date, order_date_source = extract_order_date(po, p)
 
             a_fmts[fmt] += 1
             a_otypes[otype] += 1
@@ -484,9 +521,12 @@ def main():
                 "area": area_name,
                 "area_key": area_key,
                 "fund_code": fcode,
+                "po_line_id": pid or "",
                 "po_line_number": p.get("poLineNumber", ""),
                 "title": (p.get("titleOrPackage") or "").strip()[:140],
                 "vendor": vname,
+                "order_date": order_date,
+                "order_date_source": order_date_source,
                 "order_type": otype,
                 "workflow_status": wf,
                 "payment_status": p.get("paymentStatus", ""),
@@ -500,6 +540,7 @@ def main():
                 "approved_inv_usd": round(pol_inv_approved.get(pid, 0.0), 2),
                 "open_inv_usd": round(pol_inv_open.get(pid, 0.0), 2),
                 "has_instance": "Yes" if inst else "No",
+                "instance_id": iid or "",
                 "instance_hrid": inst.get("hrid", "") if inst else "",
                 "language": lang_name,
                 "lc_class": lc1 or "",

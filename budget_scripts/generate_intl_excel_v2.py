@@ -631,7 +631,7 @@ def build_workbook():
 
     ol_hdrs = [
         "Collection Area", "Sub-Region", "Fund Code", "PO Line #", "Title / Package", "Vendor",
-        "Acquisition Channel", "Order Type", "PO Status", "Payment Status", "Order Format", "FOLIO Acq. Method",
+        "Acquisition Channel", "Order Date", "Order Date Source", "Order Type", "PO Status", "Payment Status", "Order Format", "FOLIO Acq. Method",
         "Orig. Currency", "Orig. Est. Price", "USD Est. Price", "Active Encumbrance (USD)",
         "Paid Inv. (USD)", "Approved Inv. (USD)", "Open Inv. (USD)",
         "Inventory Linked", "Instance HRID", "Language", "LC Class", "LC Subclass",
@@ -645,7 +645,7 @@ def build_workbook():
         r = 5 + idx
         vals = [
             ol["area"], ol["subregion"], ol["fund_code"], ol["po_line_number"], ol["title"], ol["vendor"],
-            ol["acq_channel"], ol["order_type"], ol["workflow_status"], ol["payment_status"], ol["order_format"], ol["acq_method"],
+            ol["acq_channel"], ol.get("order_date", ""), ol.get("order_date_source", ""), ol["order_type"], ol["workflow_status"], ol["payment_status"], ol["order_format"], ol["acq_method"],
             ol["currency"], ol["orig_est_price"], ol["usd_est_price"], ol["active_enc_usd"],
             ol["paid_inv_usd"], ol["approved_inv_usd"], ol["open_inv_usd"],
             ol["has_instance"], ol["instance_hrid"], ol["language"], ol["lc_class"], ol["lc_subclass"],
@@ -654,12 +654,12 @@ def build_workbook():
         for ci, val in enumerate(vals, start=1):
             c = ws6.cell(row=r, column=ci, value=val)
             c.font = FONT_DATA
-            if ci in (14, 15, 16, 17, 18, 19):
+            if ci in (16, 17, 18, 19, 20, 21):
                 c.number_format = FMT_USD
 
     ws6.freeze_panes = "F5"
-    ws6.auto_filter.ref = f"A4:AB{4 + len(d['order_lines'])}"
-    set_widths(ws6, [28, 24, 12, 18, 42, 30, 19, 12, 11, 16, 18, 22, 12, 14, 14, 16, 14, 15, 14, 13, 16, 18, 10, 12, 18, 24, 10, 18])
+    ws6.auto_filter.ref = f"A4:{get_column_letter(len(ol_hdrs))}{4 + len(d['order_lines'])}"
+    set_widths(ws6, [28, 24, 12, 18, 42, 30, 19, 13, 16, 12, 11, 16, 18, 22, 12, 14, 14, 16, 14, 15, 14, 13, 16, 18, 10, 12, 18, 24, 10, 18])
 
     # =========================================================================
     # TAB 9: TRANSFERS & EXPENSE CLASSES

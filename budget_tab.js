@@ -24,6 +24,7 @@
     exChannel: "ALL",
     exFormat: "ALL",
     exPage: 1,
+    orderDateSort: null, // null | "desc" | "asc"
     showLogs: false,
     showPublish: false,
     showCentralEOrders: false,
@@ -473,9 +474,51 @@
         white-space: nowrap;
       }
       #tabBudgetView .bt-lookup-btn:hover { background: #dbeafe; border-color: #93c5fd; }
+      #tabBudgetView .bt-links-cell { white-space: nowrap; }
+      #tabBudgetView .bt-link-btn {
+        display: inline-block;
+        text-decoration: none;
+        margin-right: 4px;
+      }
+      #tabBudgetView .bt-link-btn:last-child { margin-right: 0; }
+      #tabBudgetView .bt-link-folio {
+        color: #334155;
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+      }
+      #tabBudgetView .bt-link-folio:hover {
+        background: #e2e8f0;
+        border-color: #94a3b8;
+        color: #0f172a;
+      }
 
       /* Column header hover info bubbles */
       #tabBudgetView table.bt-table th[data-bt-tip] { cursor: help; }
+      #tabBudgetView table.bt-table th.bt-sortable { cursor: pointer; user-select: none; }
+      #tabBudgetView table.bt-table th.bt-sortable:hover { background: #003e91; }
+      #tabBudgetView .bt-sort-ind {
+        display: inline-block;
+        margin-left: 3px;
+        font-size: 10px;
+        opacity: 0.9;
+      }
+      #tabBudgetView .bt-date-cell {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      #tabBudgetView .bt-date-fb {
+        display: inline-block;
+        margin-left: 3px;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: #92400e;
+        background: #fef3c7;
+        border: 1px solid #fde68a;
+        border-radius: 3px;
+        padding: 0 3px;
+        line-height: 1.25;
+        vertical-align: middle;
+      }
       #tabBudgetView .bt-th-tip {
         display: inline-flex;
         align-items: center;
@@ -579,8 +622,10 @@
     off_app_spend: ["Official _Approvals Spend & Encumbrances", "Official FOLIO Finance payments, pending payments, and active encumbrances tagged to the _Approvals expense class."],
     open_batch_appr: ["Open Blanket Approval Batches", "Queued unapproved country-level blanket approval invoices (e.g., Latin America & Brazil batches in SPLAC/zSTANS)."],
     channel: ["Acquisition Channel", "Whether this order arrived via an Approval Plan, Firm Order, Ongoing/Committed subscription, or Exchange/Other."],
+    order_date: ["Order Date (Click to Sort)", "Purchase Order submission date (PO dateOrdered) normalized to YYYY-MM-DD (Central time). Rows marked with * use the POL metadata.createdDate fallback when dateOrdered is null (e.g., Pending or migrated orders). Click header to sort newest/oldest first."],
     lc: ["Library of Congress Class / Subclass", "LC classification pulled from the linked KU FOLIO Inventory Instance record (blank/dash indicates a brief order stub awaiting receipt cataloging)."],
     est_usd: ["Estimated Order Price (USD)", "Purchase Order Line estimated price normalized to USD using FOLIO's exchange rate (migrated ongoing subscriptions often show $0.00 until invoiced)."],
+    catalog_links: ["Direct Record Links", "Open the linked title in KU Locate (public catalog) or jump straight to the Purchase Order Line in KU FOLIO Orders (requires KU FOLIO sign-in). Shows — if unlinked."],
     e_orders: ["Electronic / P-E Mix Orders (Already Included)", "Count (and share) of Electronic Resource & P/E Mix PO lines funded inside this area's own budget above (zero double-counting). Centrally funded DBASE/JRNLPKG/STREAM databases appear in the separate section below."],
   };
 
@@ -762,12 +807,72 @@
     </table></div>`;
   }
 
+  function sortOrderLinesByDate(ols) {
+    if (!state.orderDateSort) return ols;
+    const dir = state.orderDateSort === "asc" ? 1 : -1;
+    return [...ols].sort((a, b) => {
+      const da = a.od || "";
+      const db = b.od || "";
+      if (!da && !db) return 0;
+      if (!da) return 1;
+      if (!db) return -1;
+      if (da < db) return -1 * dir;
+      if (da > db) return 1 * dir;
+      return String(a.pn || "").localeCompare(String(b.pn || ""));
+    });
+  }
+
+  function thOrderDateSortable() {
+    const ind = state.orderDateSort === "desc" ? "▼" : state.orderDateSort === "asc" ? "▲" : "⇅";
+    const ariaSort = state.orderDateSort === "desc" ? "descending" : state.orderDateSort === "asc" ? "ascending" : "none";
+    return `<th class="bt-sortable" data-bt-tip="order_date" tabindex="0" aria-sort="${ariaSort}" onclick="window.ICABTBudget.toggleOrderDateSort()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.ICABTBudget.toggleOrderDateSort();}"><span class="bt-th-tip">Order Date<span class="bt-sort-ind" aria-hidden="true">${ind}</span><span class="bt-info-dot" aria-hidden="true">i</span></span></th>`;
+  }
+
+  function renderOrderDateCell(o) {
+    if (!o.od) {
+      return `<td class="bt-mono bt-muted bt-date-cell" title="Order date unavailable">—</td>`;
+    }
+    const isFallback = o.ods === "createdDate";
+    const tip = isFallback
+      ? "Fallback date from POL metadata.createdDate (parent PO dateOrdered missing — e.g., Pending or migrated order)"
+      : "Order submission date from parent PO (dateOrdered)";
+    const badge = isFallback ? `<span class="bt-date-fb" title="${esc(tip)}">*</span>` : "";
+    return `<td class="bt-mono bt-date-cell" title="${esc(tip)}">${esc(o.od)}${badge}</td>`;
+  }
+
+  function renderCatalogLinksCell(o) {
+    const locateBase = (typeof window.locateBaseUrl === "string" && window.locateBaseUrl ? window.locateBaseUrl : "https://ku.locate.ebsco.com").replace(/\/+$/, "");
+    const parts = [];
+    if (o.iid) {
+      const hridNote = o.hr ? ` (${o.hr})` : "";
+      parts.push(
+        `<a class="bt-lookup-btn bt-link-btn" href="${locateBase}/instances/${encodeURIComponent(o.iid)}" target="_blank" rel="noopener noreferrer" title="Open this title in KU Locate catalog${esc(hridNote)}">Locate ↗</a>`
+      );
+    }
+    if (o.pid) {
+      parts.push(
+        `<a class="bt-lookup-btn bt-link-btn bt-link-folio" href="https://ku.folio.ebsco.com/orders/lines/view/${encodeURIComponent(o.pid)}" target="_blank" rel="noopener noreferrer" title="Open PO Line ${esc(o.pn || "")} in KU FOLIO Orders">FOLIO ↗</a>`
+      );
+    }
+    if (!parts.length) {
+      return `<td class="bt-muted bt-links-cell" title="No linked Inventory instance or FOLIO order line ID">—</td>`;
+    }
+    return `<td class="bt-links-cell">${parts.join("")}</td>`;
+  }
+
   function renderOrderPreviewTable(ols, title, maxRows) {
     const lim = maxRows || 30;
-    const slice = ols.slice(0, lim);
+    const sorted = sortOrderLinesByDate(ols);
+    currentSliceForCSV = sorted;
+    const slice = sorted.slice(0, lim);
     if (!slice.length) {
       return `<div class="bt-card"><h3>${esc(title)}</h3><div class="bt-muted">No title-level PO Lines in this slice (see blanket approval batches above).</div></div>`;
     }
+    const hasFallback = slice.some((o) => o.od && o.ods === "createdDate");
+    const sortNote = state.orderDateSort
+      ? ` · Sorted by Order Date (${state.orderDateSort === "asc" ? "oldest first" : "newest first"})`
+      : "";
+    const fbNote = hasFallback ? ` · <span class="bt-date-fb">*</span> = POL createdDate fallback` : "";
     const rows = slice
       .map(
         (o) => `<tr>
@@ -775,11 +880,12 @@
         <td>${esc(o.t)}</td>
         <td>${esc(o.v)}</td>
         <td><span class="bt-pill ${o.ch === "Approval Plan" ? "bt-pill-green" : o.ch === "Ongoing / Committed" ? "bt-pill-slate" : "bt-pill-blue"}">${esc(o.ch)}</span></td>
+        ${renderOrderDateCell(o)}
         <td>${esc(o.lg)}</td>
         <td class="bt-mono">${esc(o.ls || o.lc || "—")}</td>
         <td class="num">${fmtUSD(o.eu, true)}</td>
         <td class="num">${o.op > 0 ? fmtUSD(o.op, true) : "—"}</td>
-        <td><button class="bt-lookup-btn" onclick="window.ICABTBudget.searchInTab1(${esc(JSON.stringify(o.cn || o.ls || o.lc || ""))}, ${esc(JSON.stringify(o.lg || ""))}, ${esc(JSON.stringify(o.pp || ""))})" title="Pivot to Tab 1 (Bibliographic Harvester) pre-filled with this order's LC class &amp; language">🔍 Tab 1</button></td>
+        ${renderCatalogLinksCell(o)}
       </tr>`
       )
       .join("");
@@ -787,14 +893,14 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <div>
           <h3 style="margin:0;">${esc(title)} (Showing ${slice.length} of ${fmtInt(ols.length)})</h3>
-          <div class="bt-muted">Click <strong>🔍 Tab 1</strong> on any order to pivot straight into the Bibliographic Harvester.</div>
+          <div class="bt-muted">Click <strong>Order Date</strong> to sort chronologically, or open any record directly in <strong>KU Locate</strong> or <strong>FOLIO</strong>.${sortNote}${fbNote}</div>
         </div>
         <button class="bt-btn bt-btn-primary" onclick="window.ICABTBudget.exportSubsetCSV()">&#8681; Export All ${fmtInt(ols.length)} Rows (CSV)</button>
       </div>
       <div class="bt-table-wrap"><table class="bt-table">
         <thead><tr>
-          <th>Fund</th><th>Title / Package</th><th>Vendor</th>${thTip("Channel", "channel")}
-          <th>Language</th>${thTip("LC", "lc")}${thTip("Est. USD", "est_usd", "num")}${thTip("Open Inv.", "open_inv_all", "num")}<th>Catalog</th>
+          <th>Fund</th><th>Title / Package</th><th>Vendor</th>${thTip("Channel", "channel")}${thOrderDateSortable()}
+          <th>Language</th>${thTip("LC", "lc")}${thTip("Est. USD", "est_usd", "num")}${thTip("Open Inv.", "open_inv_all", "num")}${thTip("Record", "catalog_links")}
         </tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
@@ -1658,20 +1764,22 @@
           o.fc.toLowerCase().includes(q) ||
           o.sr.toLowerCase().includes(q) ||
           o.cn.toLowerCase().includes(q) ||
-          o.pp.toLowerCase().includes(q)
+          o.pp.toLowerCase().includes(q) ||
+          (o.od || "").toLowerCase().includes(q)
         )
       )
         return false;
       return true;
     });
-    currentSliceForCSV = filtered;
+    const sortedFiltered = sortOrderLinesByDate(filtered);
+    currentSliceForCSV = sortedFiltered;
     currentSliceFilename = "ku_intl_filtered_orders.csv";
 
     const perPage = 30;
-    const maxPage = Math.max(1, Math.ceil(filtered.length / perPage));
+    const maxPage = Math.max(1, Math.ceil(sortedFiltered.length / perPage));
     if (state.exPage > maxPage) state.exPage = 1;
     const start = (state.exPage - 1) * perPage;
-    const pageRows = filtered.slice(start, start + perPage);
+    const pageRows = sortedFiltered.slice(start, start + perPage);
 
     const areaOpts = ['<option value="ALL">All 9 Areas (incl. Linguistics)</option>']
       .concat(
@@ -1712,7 +1820,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
             <h3 style="margin:0;">Interactive Order &amp; Bibliographic Explorer</h3>
-            <div class="bt-muted">Filter by title, vendor, language, sub-region, LC call number, or city—or click <strong>🔍 Tab 1</strong> to investigate holdings in Tab 1.</div>
+            <div class="bt-muted">Filter by title, vendor, language, sub-region, LC call number, date, or city—or open any record directly in <strong>KU Locate</strong> or <strong>FOLIO</strong>.</div>
           </div>
           <button class="bt-btn bt-btn-primary" onclick="window.ICABTBudget.exportSubsetCSV()">&#8681; Export ${fmtInt(filtered.length)} Matching Rows (CSV)</button>
         </div>
@@ -1735,8 +1843,8 @@
         </div>
         <div class="bt-table-wrap"><table class="bt-table">
           <thead><tr>
-            <th>Sub-Region</th><th>Fund</th><th>Title / Package</th><th>Vendor</th>${thTip("Channel", "channel")}<th>Language</th>${thTip("LC", "lc")}
-            ${thTip("Est. USD", "est_usd", "num")}${thTip("Paid", "paid", "num")}${thTip("Open Inv.", "open_inv_all", "num")}<th>Catalog</th>
+            <th>Sub-Region</th><th>Fund</th><th>Title / Package</th><th>Vendor</th>${thTip("Channel", "channel")}${thOrderDateSortable()}<th>Language</th>${thTip("LC", "lc")}
+            ${thTip("Est. USD", "est_usd", "num")}${thTip("Paid", "paid", "num")}${thTip("Open Inv.", "open_inv_all", "num")}${thTip("Record", "catalog_links")}
           </tr></thead>
           <tbody>
             ${pageRows
@@ -1747,12 +1855,13 @@
                 <td>${esc(o.t)}</td>
                 <td>${esc(o.v)}</td>
                 <td><span class="bt-pill ${o.ch === "Approval Plan" ? "bt-pill-green" : o.ch === "Ongoing / Committed" ? "bt-pill-slate" : "bt-pill-blue"}">${esc(o.ch)}</span></td>
+                ${renderOrderDateCell(o)}
                 <td>${esc(o.lg)}</td>
                 <td class="bt-mono">${esc(o.ls || o.lc || "—")}</td>
                 <td class="num">${fmtUSD(o.eu, true)}</td>
                 <td class="num">${o.pd > 0 ? fmtUSD(o.pd, true) : "—"}</td>
                 <td class="num">${o.op > 0 ? fmtUSD(o.op, true) : "—"}</td>
-                <td><button class="bt-lookup-btn" onclick="window.ICABTBudget.searchInTab1(${esc(JSON.stringify(o.cn || o.ls || o.lc || ""))}, ${esc(JSON.stringify(o.lg || ""))}, ${esc(JSON.stringify(o.pp || ""))})">🔍 Tab 1</button></td>
+                ${renderCatalogLinksCell(o)}
               </tr>`
               )
               .join("")}
@@ -2191,6 +2300,7 @@
     if (!currentSliceForCSV || !currentSliceForCSV.length) return;
     const headers = [
       "Area", "Sub-Region", "Fund", "PO Line", "Title", "Vendor", "Channel",
+      "order_date", "order_date_source",
       "Format", "Language", "LC Class", "LC Subclass", "Call Number", "Pub Place",
       "Pub Year", "Est USD", "Paid USD", "Open Inv USD",
     ];
@@ -2198,7 +2308,7 @@
     const lines = [headers.join(",")];
     currentSliceForCSV.forEach((o) => {
       lines.push(
-        [o.a, o.sr, o.fc, o.pn, o.t, o.v, o.ch, o.fm, o.lg, o.lc, o.ls, o.cn, o.pp, o.py, o.eu, o.pd, o.op]
+        [o.a, o.sr, o.fc, o.pn, o.t, o.v, o.ch, o.od || "", o.ods || "", o.fm, o.lg, o.lc, o.ls, o.cn, o.pp, o.py, o.eu, o.pd, o.op]
           .map(q)
           .join(",")
       );
@@ -2245,6 +2355,7 @@
       placeEl.value = pubPlace.split(/[;:,]/)[0].trim();
       placeEl.dispatchEvent(new Event("input", { bubbles: true }));
     }
+    if (typeof window.closeAllMarcAcMenus === "function") window.closeAllMarcAcMenus();
     if (typeof window.updateCqlPreview === "function") window.updateCqlPreview();
     if (typeof window.updateFieldHighlights === "function") window.updateFieldHighlights();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2272,6 +2383,11 @@
     },
     setExPage: function (p) {
       state.exPage = Math.max(1, p);
+      render();
+    },
+    toggleOrderDateSort: function () {
+      state.orderDateSort = state.orderDateSort === "desc" ? "asc" : "desc";
+      state.exPage = 1;
       render();
     },
     toggleLogs: function () {

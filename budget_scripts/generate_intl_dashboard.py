@@ -33,10 +33,13 @@ def build_dashboard():
             "a": ol["area"],
             "sr": ol["subregion"],
             "fc": ol["fund_code"],
+            "pid": ol.get("po_line_id", ""),
             "pn": ol["po_line_number"],
             "t": ol["title"],
             "v": ol["vendor"],
             "ch": ol["acq_channel"],
+            "od": ol.get("order_date", ""),
+            "ods": ol.get("order_date_source", ""),
             "ot": ol["order_type"],
             "wf": ol["workflow_status"],
             "ps": ol["payment_status"],
@@ -49,6 +52,7 @@ def build_dashboard():
             "ap": ol["approved_inv_usd"],
             "op": ol["open_inv_usd"],
             "lk": ol["has_instance"] == "Yes",
+            "iid": ol.get("instance_id", ""),
             "hr": ol["instance_hrid"],
             "lg": ol["language"],
             "lc": ol["lc_class"],
@@ -490,6 +494,36 @@ def build_dashboard():
     nav.tab-bar, .hero-actions, .filter-bar {{ display: none !important; }}
   }}
   th[data-bt-tip] {{ cursor: help; }}
+  th.bt-sortable {{ cursor: pointer; user-select: none; }}
+  th.bt-sortable:hover {{ background: #e2e8f0; }}
+  .bt-sort-ind {{ display: inline-block; margin-left: 3px; font-size: 10px; opacity: 0.85; }}
+  .bt-date-cell {{ white-space: nowrap; font-variant-numeric: tabular-nums; }}
+  .bt-link-pill {{
+    display: inline-block;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0051ba;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }}
+  .bt-link-pill:hover {{ background: #dbeafe; border-color: #93c5fd; }}
+  .bt-date-fb {{
+    display: inline-block;
+    margin-left: 3px;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 3px;
+    padding: 0 3px;
+    line-height: 1.25;
+    vertical-align: middle;
+  }}
   .bt-th-tip {{
     display: inline-flex;
     align-items: center;
@@ -611,7 +645,8 @@ let state = {{
   exArea: "ALL",
   exChannel: "ALL",
   exFormat: "ALL",
-  exPage: 1
+  exPage: 1,
+  orderDateSort: null
 }};
 
 const fmtUSD = (v, cents=false) => {{
@@ -641,9 +676,9 @@ function downloadExcel() {{
 }}
 
 function downloadFilteredCSV(rows, filename) {{
-  const hdrs = ["Area","SubRegion","Fund","POL","Title","Vendor","Channel","OrderType","Format","Currency","EstUSD","PaidUSD","ApprovedUSD","OpenInvUSD","Language","LC_Class","CallNumber","PubPlace","PubYear"];
+  const hdrs = ["Area","SubRegion","Fund","POL","Title","Vendor","Channel","order_date","order_date_source","OrderType","Format","Currency","EstUSD","PaidUSD","ApprovedUSD","OpenInvUSD","Language","LC_Class","CallNumber","PubPlace","PubYear"];
   const csv = [hdrs.join(",")].concat(rows.map(r => [
-    r.a, r.sr, r.fc, r.pn, r.t, r.v, r.ch, r.ot, r.fm, r.cur, r.eu, r.pd, r.ap, r.op, r.lg, r.ls || r.lc, r.cn, r.pp, r.py
+    r.a, r.sr, r.fc, r.pn, r.t, r.v, r.ch, r.od || "", r.ods || "", r.ot, r.fm, r.cur, r.eu, r.pd, r.ap, r.op, r.lg, r.ls || r.lc, r.cn, r.pp, r.py
   ].map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(","))).join("\\n");
   const blob = new Blob([csv], {{ type: "text/csv;charset=utf-8;" }});
   const url = URL.createObjectURL(blob);
@@ -736,6 +771,7 @@ const COL_TIPS = {{
   off_app_spend: ["Official _Approvals Spend & Encumbrances", "Official FOLIO Finance payments, pending payments, and active encumbrances tagged to the _Approvals expense class."],
   open_batch_appr: ["Open Blanket Approval Batches", "Queued unapproved country-level blanket approval invoices (e.g., Latin America & Brazil batches in SPLAC/zSTANS)."],
   channel: ["Acquisition Channel", "Whether this order arrived via an Approval Plan, Firm Order, Ongoing/Committed subscription, or Exchange/Other."],
+  order_date: ["Order Date (Click to Sort)", "Purchase Order submission date (PO dateOrdered) normalized to YYYY-MM-DD (Central time). Rows marked with * use the POL metadata.createdDate fallback when dateOrdered is null (e.g., Pending or migrated orders). Click header to sort newest/oldest first."],
   lc: ["Library of Congress Class / Subclass", "LC classification pulled from the linked KU FOLIO Inventory Instance record (dash indicates a brief order stub awaiting receipt cataloging)."],
   est_usd: ["Estimated Order Price (USD)", "Purchase Order Line estimated price normalized to USD using FOLIO's exchange rate (migrated ongoing subscriptions often show $0.00 until invoiced)."]
 }};
@@ -818,28 +854,81 @@ function renderFundTable(funds) {{
     </tbody></table></div>`;
 }}
 
+function sortOrderLinesByDate(ols) {{
+  if (!state.orderDateSort) return ols;
+  const dir = state.orderDateSort === "asc" ? 1 : -1;
+  return [...ols].sort((a, b) => {{
+    const da = a.od || "";
+    const db = b.od || "";
+    if (!da && !db) return 0;
+    if (!da) return 1;
+    if (!db) return -1;
+    if (da < db) return -1 * dir;
+    if (da > db) return 1 * dir;
+    return String(a.pn || "").localeCompare(String(b.pn || ""));
+  }});
+}}
+
+function toggleOrderDateSort() {{
+  state.orderDateSort = state.orderDateSort === "desc" ? "asc" : "desc";
+  state.exPage = 1;
+  render();
+}}
+
+function thOrderDateSortable() {{
+  const ind = state.orderDateSort === "desc" ? "▼" : (state.orderDateSort === "asc" ? "▲" : "⇅");
+  const ariaSort = state.orderDateSort === "desc" ? "descending" : (state.orderDateSort === "asc" ? "ascending" : "none");
+  return `<th class="bt-sortable" data-bt-tip="order_date" tabindex="0" aria-sort="${{ariaSort}}" onclick="toggleOrderDateSort()" onkeydown="if(event.key==='Enter'||event.key===' '){{event.preventDefault();toggleOrderDateSort();}}"><span class="bt-th-tip">Order Date<span class="bt-sort-ind" aria-hidden="true">${{ind}}</span><span class="bt-info-dot" aria-hidden="true">i</span></span></th>`;
+}}
+
+function renderOrderDateCell(o) {{
+  if (!o.od) return `<td class="mono muted bt-date-cell" title="Order date unavailable">—</td>`;
+  const isFallback = o.ods === "createdDate";
+  const tip = isFallback
+    ? "Fallback date from POL metadata.createdDate (parent PO dateOrdered missing — e.g., Pending or migrated order)"
+    : "Order submission date from parent PO (dateOrdered)";
+  const badge = isFallback ? `<span class="bt-date-fb" title="${{esc(tip)}}">*</span>` : "";
+  return `<td class="mono bt-date-cell" title="${{esc(tip)}}">${{esc(o.od)}}${{badge}}</td>`;
+}}
+
+function renderCatalogLinkCell(o) {{
+  if (!o.iid) return `<td class="muted">—</td>`;
+  const hridNote = o.hr ? ` (${{o.hr}})` : "";
+  return `<td><a class="bt-link-pill" href="https://ku.locate.ebsco.com/instances/${{encodeURIComponent(o.iid)}}" target="_blank" rel="noopener noreferrer" title="Open in KU Locate${{esc(hridNote)}}">Locate ↗</a></td>`;
+}}
+
 function renderOrderPreviewTable(ols, title="Recent & Representative FY2027 Orders", maxRows=25) {{
-  const sorted = [...ols].sort((a, b) => (b.op + b.pd + b.eu) - (a.op + a.pd + a.eu));
+  const sorted = state.orderDateSort
+    ? sortOrderLinesByDate(ols)
+    : [...ols].sort((a, b) => (b.op + b.pd + b.eu) - (a.op + a.pd + a.eu));
+  currentSliceForCSV = sorted;
   const slice = sorted.slice(0, maxRows);
   if (!slice.length) return `<div class="card"><h3>${{esc(title)}}</h3><div class="muted">No title-level PO Lines in this slice.</div></div>`;
+  const hasFallback = slice.some(o => o.od && o.ods === "createdDate");
+  const sortLabel = state.orderDateSort
+    ? `sorted by Order Date (${{state.orderDateSort === "asc" ? "oldest first" : "newest first"}})`
+    : "sorted by dollar activity";
+  const fbNote = hasFallback ? ' · <span class="bt-date-fb">*</span> = POL createdDate fallback' : '';
   const rows = slice.map(o => `<tr>
     <td class="mono">${{esc(o.fc)}}</td>
     <td class="bold">${{esc(o.t)}}</td>
     <td>${{esc(o.v)}}</td>
     <td><span class="pill ${{o.ch==='Approval Plan' ? 'pill-green' : (o.ch==='Ongoing / Committed' ? 'pill-slate' : 'pill-blue')}}">${{esc(o.ch)}}</span></td>
+    ${{renderOrderDateCell(o)}}
     <td>${{esc(o.lg)}}</td>
     <td class="mono">${{esc(o.ls || o.lc || '—')}}</td>
     <td class="num">${{o.eu > 0 ? fmtUSD(o.eu, true) : (o.ot==='Ongoing' ? '<span class="muted">$0 (Ongoing)</span>' : '$0.00')}}</td>
     <td class="num">${{o.pd > 0 ? fmtUSD(o.pd, true) : '—'}}</td>
     <td class="num">${{o.op > 0 ? fmtUSD(o.op, true) : '—'}}</td>
+    ${{renderCatalogLinkCell(o)}}
   </tr>`).join("");
   return `<div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
-      <div><h3 style="margin:0;">${{esc(title)}}</h3><div class="muted">Showing top ${{slice.length}} of ${{fmtInt(ols.length)}} FY2027 orders (sorted by dollar activity). Use the <em>Approval Plans &amp; Explorer</em> tab to search all records.</div></div>
+      <div><h3 style="margin:0;">${{esc(title)}}</h3><div class="muted">Showing top ${{slice.length}} of ${{fmtInt(ols.length)}} FY2027 orders (${{sortLabel}}). Click <strong>Order Date</strong> to sort chronologically.${{fbNote}}</div></div>
       <button class="btn" onclick="exportSubsetCSV()">&#8681; Export This Slice (CSV)</button>
     </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Fund</th><th>Title / Package</th><th>Vendor</th>${{thTip("Channel", "channel")}}<th>Language</th>${{thTip("LC", "lc")}}${{thTip("Est. USD", "est_usd", "num")}}${{thTip("Paid Inv.", "paid", "num")}}${{thTip("Open Inv.", "open_inv_all", "num")}}</tr></thead>
+      <thead><tr><th>Fund</th><th>Title / Package</th><th>Vendor</th>${{thTip("Channel", "channel")}}${{thOrderDateSortable()}}<th>Language</th>${{thTip("LC", "lc")}}${{thTip("Est. USD", "est_usd", "num")}}${{thTip("Paid Inv.", "paid", "num")}}${{thTip("Open Inv.", "open_inv_all", "num")}}<th>Catalog</th></tr></thead>
       <tbody>${{rows}}</tbody>
     </table></div>
   </div>`;
@@ -1379,18 +1468,20 @@ function renderApprovalsExplorer() {{
       o.fc.toLowerCase().includes(q) ||
       o.sr.toLowerCase().includes(q) ||
       o.cn.toLowerCase().includes(q) ||
-      o.pp.toLowerCase().includes(q)
+      o.pp.toLowerCase().includes(q) ||
+      (o.od || "").toLowerCase().includes(q)
     )) return false;
     return true;
   }});
-  currentSliceForCSV = filtered;
+  const sortedFiltered = sortOrderLinesByDate(filtered);
+  currentSliceForCSV = sortedFiltered;
   currentSliceFilename = "ku_intl_filtered_orders.csv";
 
   const perPage = 30;
-  const maxPage = Math.max(1, Math.ceil(filtered.length / perPage));
+  const maxPage = Math.max(1, Math.ceil(sortedFiltered.length / perPage));
   if (state.exPage > maxPage) state.exPage = 1;
   const start = (state.exPage - 1) * perPage;
-  const pageRows = filtered.slice(start, start + perPage);
+  const pageRows = sortedFiltered.slice(start, start + perPage);
 
   const areaOpts = ['<option value="ALL">All 9 Areas (incl. Linguistics)</option>']
     .concat(DATA.area_summaries.map(a => `<option value="${{a.area_key}}" ${{state.exArea===a.area_key?'selected':''}}>${{esc(a.area_name)}}</option>`)).join("");
@@ -1448,7 +1539,7 @@ function renderApprovalsExplorer() {{
       </div>
       <div class="table-wrap"><table>
         <thead><tr>
-          <th>Sub-Region</th><th>Fund</th><th>Title / Package</th><th>Vendor</th>${{thTip("Channel", "channel")}}<th>Format</th><th>Language</th>${{thTip("LC", "lc")}}${{thTip("Est. USD", "est_usd", "num")}}${{thTip("Paid", "paid", "num")}}${{thTip("Open Inv.", "open_inv_all", "num")}}
+          <th>Sub-Region</th><th>Fund</th><th>Title / Package</th><th>Vendor</th>${{thTip("Channel", "channel")}}${{thOrderDateSortable()}}<th>Format</th><th>Language</th>${{thTip("LC", "lc")}}${{thTip("Est. USD", "est_usd", "num")}}${{thTip("Paid", "paid", "num")}}${{thTip("Open Inv.", "open_inv_all", "num")}}<th>Catalog</th>
         </tr></thead>
         <tbody>
           ${{pageRows.map(o => `<tr>
@@ -1457,12 +1548,14 @@ function renderApprovalsExplorer() {{
             <td>${{esc(o.t)}}</td>
             <td>${{esc(o.v)}}</td>
             <td><span class="pill ${{o.ch==='Approval Plan'?'pill-green':(o.ch==='Ongoing / Committed'?'pill-slate':'pill-blue')}}">${{esc(o.ch)}}</span></td>
+            ${{renderOrderDateCell(o)}}
             <td class="muted">${{esc(o.fm.replace(' Resource',''))}}</td>
             <td>${{esc(o.lg)}}</td>
             <td class="mono">${{esc(o.ls || o.lc || '—')}}</td>
             <td class="num">${{fmtUSD(o.eu, true)}}</td>
             <td class="num">${{o.pd > 0 ? fmtUSD(o.pd, true) : '—'}}</td>
             <td class="num">${{o.op > 0 ? fmtUSD(o.op, true) : '—'}}</td>
+            ${{renderCatalogLinkCell(o)}}
           </tr>`).join("")}}
         </tbody>
       </table></div>
